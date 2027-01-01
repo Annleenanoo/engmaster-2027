@@ -1,0 +1,306 @@
+================================================================================
+   សៀវភៅណែនាំប្រើប្រាស់ GOOGLE CLOUD & FIRESTORE ដោយដៃ (ភាសាខ្មែរ)
+   សម្រាប់គម្រោង EngMaster 2027 (Starter Tier • ឥតគិតថ្លៃ)
+================================================================================
+កាលបរិច្ឆេទរៀបចំ៖ 01 មករា 2027
+គម្រោងឧទាហរណ៍៖ EngMaster 2027 (https://engmaster-kh.cloud.run)
+
+
+================================================================================
+ផ្នែកទី ១៖ ស្វែងយល់ពីប្រព័ន្ធ CLOUD របស់បង (និយាយបែបងាយយល់)
+================================================================================
+
+កម្មវិធី EngMaster 2027 របស់បងដំណើរការដោយប្រើសេវាកម្មសំខាន់ៗ ៤ ផ្នែក៖
+
+1. Google Cloud Run (ម៉ាស៊ីន Server បង្ហោះវេបសាយ/App)
+   - ជាកន្លែងដាក់ឯកសារកម្មវិធី (server.js + public/index.html + public/cloud-sync.js)
+     ឱ្យដំណើរការ 24 ម៉ោងលើអ៊ីនធឺណិត។
+   - ពេលមានអ្នកបើកលីង វាបើក Server ភ្លាមៗ; ពេលអត់មានអ្នកប្រើ វាគេងស្វ័យប្រវត្តិ (Scale to 0)
+     ដើម្បីសន្សំធនធាន និងឥតគិតថ្លៃ។
+
+2. Cloud Firestore (ឃ្លាំងទិន្នន័យ Database លើ Cloud)
+   - ជាកន្លែងរក្សាទុកទិន្នន័យរៀនរបស់អ្នកប្រើប្រាស់ ដូចជា៖ ពិន្ទុ XP, មេរៀនដែលរៀនចប់,
+     Flashcards ដែលរក្សាទុក, និងទំព័រសៀវភៅដែលកំពុងអាន។
+   - ពេលបងបើកលើទូរសព្ទផ្សេង ឬកុំព្យូទ័រផ្សេង ហើយ Sign in ជាមួយគណនី Google ដដែល
+     ទិន្នន័យនឹង Sync លោតមកវិញដោយស្វ័យប្រវត្តិ។
+
+3. Firebase Authentication (ប្រព័ន្ធចូលគណនី Google Sign-In)
+   - ជួយបញ្ជាក់អត្តសញ្ញាណអ្នកប្រើប្រាស់ (Sign in with Google) ដោយមិនបាច់បង្កើត
+     Password ថ្មី និងផ្តល់លេខកូដសម្គាល់ផ្ទាល់ខ្លួន (UID) ឱ្យអ្នកប្រើម្នាក់ៗ។
+
+4. GitHub & Google Drive (កន្លែងរក្សាទុកកូដដើម / Backup)
+   - GitHub រក្សាទុកកូដប្រភព (Source Code) និងប្រវត្តិនៃការកែប្រែគ្រប់កំណែ។
+   - Google Drive រក្សាទុកឯកសារបម្រុងសម្រាប់បើក ឬដោនឡូតងាយៗលើទូរសព្ទ។
+
+--------------------------------------------------------------------------------
+ព័ត៌មានគម្រោងជាក់ស្តែងរបស់បង (សូមរក្សាទុកមើលពេលអនុវត្ត)៖
+--------------------------------------------------------------------------------
+- Google Cloud Project ID : imagined-host-5tpdm
+- គម្រោងកម្រិត (Tier)       : Google Cloud Starter Tier (ឥតគិតថ្លៃ • គ្មាន Billing)
+- តំបន់ (Region)           : asia-south1
+- ឈ្មោះ Cloud Run Service  : engmaster-2027
+- URL ខ្លីស្អាត (Custom)    : https://engmaster-kh.cloud.run
+- URL ដើម (Default)        : https://engmaster-2027-982508230690.asia-south1.run.app
+- ឈ្មោះ Firestore Database : engmaster-2027-db
+- Firebase Web App ID      : 1:982508230690:web:d6310dc6af084e734f527b
+- GitHub Repository        : https://github.com/Annleenanoo/engmaster-2027
+- Google Drive Folder      : https://drive.google.com/drive/folders/1CRBUZCCQHMXypMdP8U9OVCoBzgHqU6QE
+
+
+================================================================================
+ផ្នែកទី ២៖ របៀបចូលមើល និងគ្រប់គ្រង GOOGLE CLOUD ដោយដៃ (Cloud Console)
+================================================================================
+
+បងអាចបើកមើល Google Cloud តាម Browser (Chrome លើទូរសព្ទ ឬកុំព្យូទ័រ) ដោយ Sign in
+ជាមួយគណនី Google ផ្ទាល់ខ្លួនរបស់បង (annkbaltom@gmail.com)៖
+
+1. ទំព័រដើម Google Cloud Console៖
+   https://console.cloud.google.com/welcome?project=imagined-host-5tpdm
+
+2. ទំព័រ Cloud Run (មើលកម្មវិធីដែលកំពុងដំណើរការ)៖
+   https://console.cloud.google.com/run?project=imagined-host-5tpdm
+
+   នៅក្នុងទំព័រ Cloud Run នេះ បងអាចចុចលើឈ្មោះ "engmaster-2027" ដើម្បីមើល៖
+   - [METRICS]    : មើលក្រាហ្វិកចំនួនអ្នកចូលបើកកម្មវិធី (Request count) និងល្បឿនឆ្លើយតប។
+   - [LOGS]       : មើលកំណត់ត្រា Error បើពេលណាមួយកម្មវិធីមានបញ្ហា។
+   - [REVISIONS]  : មើលកំណែចាស់ៗ និងកំណែថ្មីដែលបងបាន Deploy (ឧ. engmaster-2027-00003-g6m)។
+                    បើកំណែថ្មីមានបញ្ហា បងអាចចុចត្រឡប់ទៅប្រើកំណែចាស់វិញបាន (Manage Traffic)។
+   - [NETWORKING] : មើល Custom Domain (engmaster-kh.cloud.run)។
+   - [SECURITY]   : ពិនិត្យថា "Allow unauthenticated invocations" បើក (ដើម្បីឱ្យសាធារណៈចូលបើក App បាន)។
+
+   គន្លឹះលើទូរសព្ទ៖ បើអេក្រង់តូចពិបាកមើល សូមចុចចំណុចបី (⋮) ក្នុង Chrome ហើយធីក "Desktop site"។
+
+
+================================================================================
+ផ្នែកទី ៣៖ របៀបប្រើប្រាស់ និងគ្រប់គ្រង FIRESTORE DATABASE ដោយដៃ
+================================================================================
+
+៣.១ តើ Firestore រៀបចំទិន្នន័យយ៉ាងដូចម្តេច?
+Firestore មិនដូច Excel មានជួរដេក/ជួរឈរទេ តែវារៀបជា ៣ ថ្នាក់ងាយៗ៖
+  Collection (ថតឯកសារ)  --->  Document (សន្លឹកឯកសារ)  --->  Fields (ទិន្នន័យខាងក្នុង)
+
+ឧទាហរណ៍ជាក់ស្តែងក្នុងកម្មវិធី EngMaster 2027 របស់បង៖
+  - Collection: users
+      └── Document: {uid}  (លេខកូដសម្គាល់អ្នកប្រើម្នាក់ៗ ឧ. អាខោន Google របស់បង)
+            ├── Fields: displayName, xp, streak, completedLessons, updatedAt, createdAt
+            ├── Subcollection: flashcards
+            │     └── Document: {cardId} (ពាក្យ/ប្រយោគនីមួយៗ៖ en, kh, ipa, level, box, nextReview)
+            └── Subcollection: bookProgress
+                  └── Document: {bookId} (សៀវភៅនីមួយៗ៖ page, totalPages, updatedAt)
+
+៣.២ របៀបចូលមើល និងកែទិន្នន័យ Firestore ដោយដៃ
+បើកលីងនេះក្នុង Chrome៖
+  https://console.cloud.google.com/firestore/databases?project=imagined-host-5tpdm
+
+ជំហានប្រើប្រាស់៖
+  1. ចុចលើឈ្មោះ Database៖ engmaster-2027-db
+  2. នៅខាងឆ្វេង ចុច [Data]៖
+     - ជួរឈរទី ១៖ បង្ហាញ Collections (ឧ. users)
+     - ជួរឈរទី ២៖ បង្ហាញ Documents (លេខ UID របស់អ្នកប្រើដែលបាន Sign in)
+     - ជួរឈរទី ៣៖ បង្ហាញ Fields (ពិន្ទុ xp, streak, completedLessons...) និង Subcollections
+  3. របៀបកែទិន្នន័យដោយដៃ៖
+     - ចុចរូបខ្មៅដៃ (Edit) ក្បែរ Field ណាមួយ ឧ. កែ xp ឬ streak រួចចុច Update។
+     - កម្មវិធីលើទូរសព្ទនឹងអាប់ដេតលេខថ្មីភ្លាមៗ (Real-time sync)!
+  4. របៀបបន្ថែម ឬលុប៖
+     - ចុច "+ Start collection" ឬ "+ Add document" ដើម្បីបង្កើតទិន្នន័យថ្មី។
+     - ចុចចំណុចបី (⋮) លើ Document → Delete document ដើម្បីលុប (ប្រយ័ត្ន៖ លុបហើយមិនអាចយកវិញបានទេ!)។
+
+៣.៣ ស្វែងយល់ពី Firestore Security Rules (ច្បាប់សុវត្ថិភាព)
+Firestore Rules មានតួនាទីការពារទិន្នន័យកុំឱ្យអ្នកដទៃលួចមើល ឬលុបទិន្នន័យរបស់បង។
+បងអាចមើល Rules ក្នុងឯកសារ firestore.rules របស់គម្រោង ឬក្នុង Cloud Console → Firestore → Rules។
+
+គោលការណ៍សុវត្ថិភាពដែលយើងបានដាក់ក្នុង EngMaster 2027៖
+  - លុះត្រាតែអ្នកប្រើបាន Sign in (request.auth != null) ទើបអាចអាន/សរសេរបាន។
+  - អ្នកប្រើម្នាក់អាចអាន និងកែបានតែទិន្នន័យក្នុងថត users/{userId} របស់ខ្លួនឯងប៉ុណ្ណោះ
+    (request.auth.uid == userId) — មិនអាចចូលមើលទិន្នន័យអ្នកផ្សេងបានទេ។
+  - ពិនិត្យប្រភេទទិន្នន័យ (ឧ. xp ត្រូវជាលេខ, មិនអាចកែ createdAt ដើមបានទេ)។
+  - រាល់ទីតាំងផ្សេងទៀតដែលមិនបានបើកសិទ្ធិ គឺបិទទាំងអស់ (allow read, write: if false)។
+
+ចំណាំសំខាន់៖ កុំដាក់ "allow read, write: if true;" ជាដាច់ខាត ព្រោះអ្នកណាក៏អាចចូលលុប
+ទិន្នន័យរបស់បងបានដែរ!
+
+
+================================================================================
+ផ្នែកទី ៤៖ របៀបគ្រប់គ្រង FIREBASE AUTHENTICATION (Google Sign-In)
+================================================================================
+
+បើក Firebase Console៖
+  https://console.firebase.google.com/project/imagined-host-5tpdm/authentication/users
+
+នៅទីនេះបងអាច៖
+  1. [Users] : មើលបញ្ជីអ្នកប្រើដែលបាន Sign in ជាមួយ Google, មើលអ៊ីមែល, UID និងថ្ងៃចូលចុងក្រោយ។
+  2. [Sign-in method] : ពិនិត្យថា Google Provider បើក (Enabled)។
+  3. [Settings → Authorized domains] : បញ្ជីឈ្មោះវេបសាយដែលអនុញ្ញាតឱ្យប្រើប៊ូតុង Google Sign-In។
+     បច្ចុប្បន្នយើងបានអនុញ្ញាតរួចហើយ៖
+     - engmaster-kh.cloud.run
+     - engmaster-2027-982508230690.asia-south1.run.app
+     - engmaster-2027-fdav4aldia-el.a.run.app
+     - localhost
+
+   ចំណាំ៖ បើថ្ងៃក្រោយបងបង្កើត URL ថ្មីមួយទៀត ហើយចុច Google Sign-In លោត Error
+   "auth/unauthorized-domain" សូមចូលមកបន្ថែមឈ្មោះ URL ថ្មីនោះក្នុង Authorized domains នេះ!
+
+
+================================================================================
+ផ្នែកទី ៥៖ របៀបកែកូដ និង DEPLOY ឡើង CLOUD RUN ដោយដៃ (Step-by-Step)
+================================================================================
+
+វិធីងាយបំផុត (ប្រើបានទាំងលើទូរសព្ទ និងកុំព្យូទ័រ មិនបាច់ដំឡើងកម្មវិធីអ្វីទាំងអស់)៖
+ប្រើ "Google Cloud Shell" ដោយបើកលីងនេះក្នុង Chrome៖
+  https://shell.cloud.google.com/?project=imagined-host-5tpdm
+
+(បើប្រើលើកុំព្យូទ័រផ្ទាល់ បងត្រូវដំឡើង Git, Python 3, Node.js 22 និង gcloud CLI ជាមុនសិន
+ហើយរត់ "gcloud auth login" ម្តងដំបូង)
+
+--------------------------------------------------------------------------------
+ជំហានទី ១៖ ទាញកូដកម្មវិធីពី GitHub (ធ្វើតែម្តងដំបូង)
+--------------------------------------------------------------------------------
+  git clone https://github.com/Annleenanoo/engmaster-2027.git
+  cd engmaster-2027
+
+(បើមាន Folder engmaster-2027 រួចហើយ គ្រាន់តែទាញកំណែចុងក្រោយ៖)
+  cd engmaster-2027
+  git pull origin main
+
+--------------------------------------------------------------------------------
+ជំហានទី ២៖ ដំឡើងកញ្ចប់ Node.js សម្រាប់ Server (ធ្វើតែពេលខ្វះ node_modules)
+--------------------------------------------------------------------------------
+  npm install --omit=dev
+
+(ចំណាំ៖ យើងដំឡើងតែ express និង compression ដើម្បីឱ្យ Folder តូចលឿន ~5.6 MB)
+
+--------------------------------------------------------------------------------
+ជំហានទី ៣៖ កែកូដ និង Build កម្មវិធីឡើងវិញ
+--------------------------------------------------------------------------------
+- បើបងកែមេរៀន, ពាក្យ, សៀវភៅ, ឬមុខងារក្នុងឯកសារ app_template.html
+  បន្ទាប់ពីកែរួច សូមរត់ពាក្យបញ្ជានេះដើម្បីបង្កើត public/index.html ថ្មី៖
+
+  python3 build.py
+
+- (បើបងកែឯកសារ src/firebase-sync.js ត្រូវដំឡើង devDependencies ហើយរត់ build cloud-sync.js
+  រួច prune វិញ៖ npm install && npm run build && npm prune --omit=dev)
+
+--------------------------------------------------------------------------------
+ជំហានទី ៤៖ Deploy ឡើង Google Cloud Run (កំណែថ្មីនឹងឡើង Live ភ្លាម!)
+--------------------------------------------------------------------------------
+ចម្លងពាក្យបញ្ជាទាំងអស់នេះទៅរត់ក្នុង Terminal (Starter Tier)៖
+
+  CLOUDSDK_CORE_INTERACTIVE_UX_STYLE=OFF gcloud alpha run deploy engmaster-2027 \
+    --project=imagined-host-5tpdm \
+    --billing-project=imagined-host-5tpdm \
+    --source . \
+    --no-build \
+    --base-image=nodejs22 \
+    --run-upload \
+    --region=asia-south1 \
+    --allow-unauthenticated \
+    --max=1 \
+    --no-cpu-boost \
+    --labels=managed-by=antigravity \
+    --quiet
+
+ពន្យល់ពាក្យបញ្ជាសំខាន់ៗ (ដើម្បីបងយល់ច្បាស់ មិនមែនគ្រាន់តែចម្លង)៖
+  - engmaster-2027          : ឈ្មោះ Service ដដែល (ដើម្បីអាប់ដេតលើ URL ដដែល មិនបង្កើតថ្មី)
+  - --source . --no-build   : បង្ហោះកូដផ្ទាល់ដោយមិនបាច់ប្រើ Dockerfile / Cloud Build
+  - --base-image=nodejs22   : ប្រើម៉ាស៊ីន Node.js 22 របស់ Google Cloud
+  - --run-upload            : បង្ហោះផ្ទាល់ទៅ Cloud Run (ត្រូវការសម្រាប់ Starter Tier)
+  - --region=asia-south1    : តំបន់ដាក់ Server (Starter Tier ប្រើបានតែតំបន់ដើមនេះ)
+  - --allow-unauthenticated : អនុញ្ញាតឱ្យគ្រប់គ្នាបើកវេបសាយតាម URL បាន
+  - --max=1 --no-cpu-boost  : លក្ខខណ្ឌចាំបាច់របស់ Starter Tier (បើភ្លេច វានឹង Error)
+
+--------------------------------------------------------------------------------
+ជំហានទី ៥៖ ពិនិត្យថា Cloud Run ដំណើរការជោគជ័យ (Ready: True)
+--------------------------------------------------------------------------------
+  gcloud run services describe engmaster-2027 \
+    --project=imagined-host-5tpdm \
+    --billing-project=imagined-host-5tpdm \
+    --region=asia-south1 \
+    --format="yaml(status.conditions)" \
+    --quiet
+
+បើឃើញ type: Ready និង status: 'True' មានន័យថាជោគជ័យ ១០០%!
+
+--------------------------------------------------------------------------------
+ជំហានទី ៦៖ រក្សាទុកការកែប្រែឡើង GitHub (Backup)
+--------------------------------------------------------------------------------
+  git add app_template.html index.html public/index.html
+  git commit -m "Update EngMaster 2027"
+  git push origin main
+
+--------------------------------------------------------------------------------
+ជំហានបន្ថែម៖ របៀបគ្រប់គ្រង Custom URL (.cloud.run) ដោយដៃ
+--------------------------------------------------------------------------------
+- មើលបញ្ជី Services និង Custom URLs ទាំងអស់៖
+  gcloud run services list --project=imagined-host-5tpdm --region=asia-south1 --limit=20 --quiet
+  gcloud alpha run domain-mappings list --project=imagined-host-5tpdm --region=asia-south1 --limit=20 --quiet
+
+- បន្ថែម Custom URL ថ្មី (ឧ. my-app-kh.cloud.run — ត្រូវការពេល ៨-១០ វិនាទីដើម្បីដំណើរការ)៖
+  gcloud alpha run domain-mappings create \
+    --service=engmaster-2027 \
+    --domain=my-app-kh.cloud.run \
+    --project=imagined-host-5tpdm \
+    --billing-project=imagined-host-5tpdm \
+    --region=asia-south1 \
+    --quiet
+
+- លុប Custom URL (ប្រយ័ត្ន៖ លុបហើយអ្នកដទៃអាចយកឈ្មោះនោះប្រើបានភ្លាម!)៖
+  gcloud alpha run domain-mappings delete \
+    --domain=my-app-kh.cloud.run \
+    --project=imagined-host-5tpdm \
+    --billing-project=imagined-host-5tpdm \
+    --region=asia-south1 \
+    --quiet
+
+- អាប់ដេត Firestore Security Rules (បើបងកែឯកសារ firestore.rules)៖
+  បងអាចចម្លងកូដក្នុង firestore.rules ទៅដាក់ផ្ទាល់ក្នុង៖
+  Firebase Console → Firestore Database → (ជ្រើស engmaster-2027-db) → Rules → ចុច Publish។
+
+
+================================================================================
+ផ្នែកទី ៦៖ ការដោះស្រាយបញ្ហាញឹកញាប់ (TROUBLESHOOTING) & សុវត្ថិភាព
+================================================================================
+
+1. ចុច "Sign in with Google" មិនចូល ឬលោត "unauthorized-domain"៖
+   -> ដំណោះស្រាយ៖ ចូល Firebase Console → Authentication → Settings → Authorized domains
+      ហើយបន្ថែមឈ្មោះ Domain វេបសាយនោះចូល (រង់ចាំប្រហែល ១ នាទីរួច Refresh)។
+
+2. Firestore លោត Error "PERMISSION_DENIED"៖
+   -> ដំណោះស្រាយ៖ ពិនិត្យថាបងបាន Sign in ជាមួយ Google រួចឬនៅ និងពិនិត្យថាឈ្មោះ
+      Database ក្នុង firebase-applet-config.json គឺ "engmaster-2027-db" ត្រឹមត្រូវ។
+
+3. Deploy ឡើង Cloud Run លោត Error "enforceCloudRunServiceMaxScaleOne" ឬ "disallowCloudRunStartupCpuBoost"៖
+   -> ដំណោះស្រាយ៖ ត្រូវតែដាក់ "--max=1 --no-cpu-boost" ជានិច្ចសម្រាប់ Starter Tier។
+
+4. ប្រើ Starter Tier កុំរត់ពាក្យបញ្ជា "gcloud services enable" និងកុំបង្កើត "Dockerfile"៖
+   -> ព្រោះ Starter Tier បើក APIs ចាំបាច់ឱ្យស្រាប់ហើយ ហើយប្រើ "--no-build --run-upload"។
+
+5. AI Chat លោត "API Error"៖
+   -> ពិនិត្យថាបងប្រើម៉ូដែលថ្មី "gemini-3.5-flash-lite" ឬ "gemini-3.5-flash"
+      (កុំប្រើម៉ូដែលចាស់ gemini-2.5-flash) និងពិនិត្យ API Key ក្នុង Google AI Studio៖
+      https://aistudio.google.com/apikey
+
+6. គន្លឹះសុវត្ថិភាពដាច់ខាត៖
+   - កុំសរសេរ Gemini API Key ចូលក្នុងកូដ GitHub ឬឯកសារសាធារណៈ។
+   - កុំចែករំលែក API Key ជាសាធារណៈ។ បើធ្លាប់ផ្ញើចេញ សូមចូល Google AI Studio
+     បង្កើត Key ថ្មីហើយលុប Key ចាស់ចោល។
+   - កុំភ្ជាប់កាតធនាគារ (Upgrade Billing) បើបងនៅចង់ប្រើឥតគិតថ្លៃ Starter Tier ($0)។
+
+
+================================================================================
+ផ្នែកទី ៧៖ វចនានុក្រមពាក្យបច្ចេកទេសខ្លីៗ (GLOSSARY)
+================================================================================
+
+- Project        : ថតធំមួយក្នុង Google Cloud ដែលផ្ទុក Server, Database និង Auth របស់បង។
+- Region         : ទីតាំងម៉ាស៊ីន Server របស់ Google (ឧ. asia-south1 នៅអាស៊ី លឿនសម្រាប់កម្ពុជា)។
+- Deploy         : ការបង្ហោះកូដថ្មីឡើង Server ឱ្យអ្នកប្រើប្រាស់ឃើញការផ្លាស់ប្តូរ។
+- Revision       : កំណែនីមួយៗនៃការ Deploy (រាល់ពេល Deploy ម្តង វាបង្កើត Revision ថ្មីមួយ)។
+- Collection     : ក្រុមនៃទិន្នន័យក្នុង Firestore (ដូច Folder) ឧ. users, flashcards។
+- Document       : ឯកសារមួយក្នុង Collection (ដូច File មួយ) ឧ. ព័ត៌មានរបស់អ្នកប្រើម្នាក់។
+- Field          : ទិន្នន័យលម្អិតខាងក្នុង Document ឧ. xp: 120, streak: 5។
+- Security Rules : ច្បាប់កំណត់ថាអ្នកណាអាចអាន ឬកែទិន្នន័យក្នុង Firestore បាន។
+- UID            : លេខកូដសម្គាល់តែមួយគត់របស់អ្នកប្រើម្នាក់ៗក្រោយពេល Sign in។
+- Starter Tier   : គម្រោងឥតគិតថ្លៃរបស់ Google Cloud (គ្មានកាតធនាគារ, រហូតដល់ 10 Apps)។
+
+================================================================================
+   ជូនពរបងជោគជ័យក្នុងការរៀនភាសាអង់គ្លេស និងការរៀនបង្កើតកម្មវិធីលើ Cloud!
+================================================================================
