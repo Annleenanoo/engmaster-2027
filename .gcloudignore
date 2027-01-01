@@ -17,10 +17,10 @@ data/books.json
 data/curriculum.json
 data/phonics.json
 data/topic_packs.json
-app_template.html
-build.py
-index.html
-README.md
-firestore.rules
-firebase-blueprint.json
-eslint.config.js
+/app_template.html
+/build.py
+/index.html
+/README.md
+/firestore.rules
+/firebase-blueprint.json
+/eslint.config.js
