@@ -297,10 +297,35 @@
     // ===== Persistent State (v2.0 with SRS Flashcards, Daily Streak & Mission) =====
     const STORAGE_KEY = "engmaster_2027_state_v2";
     const LEGACY_KEY = "engmaster_2027_state_v1";
+    const CHAT_HISTORY_KEY = "engmaster_2027_chat_history_v1";
+
+    function dateToDayKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
 
     function todayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      return dateToDayKey(new Date());
+    }
+
+    function nowTimeLabel(d = new Date()) {
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function normalizeChatMessage(m, fallbackDay) {
+      if (!m || typeof m !== "object") return null;
+      let dk = m.dayKey;
+      let tm = m.time || "";
+      if (!dk || !/^\d{4}-\d{2}-\d{2}$/.test(dk)) {
+        const tsMatch = String(m.id || "").match(/(\d{13})$/);
+        if (tsMatch) {
+          const dt = new Date(Number(tsMatch[1]));
+          if (!Number.isNaN(dt.getTime())) {
+            dk = dateToDayKey(dt);
+            if (!tm) tm = nowTimeLabel(dt);
+          }
+        }
+      }
+      return { ...m, dayKey: dk || fallbackDay, time: tm || "" };
     }
 
     function loadState() {
@@ -309,11 +334,14 @@
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
         if (raw) base = JSON.parse(raw);
       } catch (e) {}
+      const tkInit = todayKey();
       const defaultWelcome = [{
         id: "msg-welcome",
         role: "ai",
         mode: "offline",
-        introKh: "សួស្តីបង! ខ្ញុំជាគ្រូ AI Tutor (Gemini Hybrid)។ បងអាចវាយសុំពាក្យថ្មី ប្រយោគជីវិតពិត ឬសួរវេយ្យាករណ៍ជាភាសាខ្មែរ/អង់គ្លេស — រាល់ប្រយោគមានប៊ូតុងស្តាប់សំឡេង និងរក្សាទុក Flashcard ស្រាប់!",
+        dayKey: tkInit,
+        time: nowTimeLabel(),
+        introKh: "សួស្តីបង! ខ្ញុំជាគ្រូ AI Tutor (Gemini Hybrid)។ បងអាចវាយសុំពាក្យថ្មី ប្រយោគជីវិតពិត ឬសួរវេយ្យាករណ៍ជាភាសាខ្មែរ/អង់គ្លេស/ចិន/កូរ៉េ — ប្រវត្តិឆាតនឹងបែងចែកតាមថ្ងៃខែដោយស្វ័យប្រវត្តិ!",
         items: [
           { level: "A1", en: "How has your day been so far?", ipa: "/haʊ hæz jʊr deɪ biːn soʊ fɑːr/", kh: "តើថ្ងៃនេះរបស់អ្នកយ៉ាងណាដែរមកទល់ពេលនេះ?", grammar: "Present Perfect ('has ... been') + 'so far' សួរសុខទុក្ខធម្មជាតិ។" },
           { level: "B1", en: "I have been trying to build a daily English habit.", ipa: "/aɪ hæv biːn ˈtraɪɪŋ tuː bɪld ə ˈdeɪli ˈɪŋɡlɪʃ ˈhæbɪt/", kh: "ខ្ញុំបាននឹងកំពុងព្យាយាមបង្កើតទម្លាប់រៀនភាសាអង់គ្លេសប្រចាំថ្ងៃ។", grammar: "Present Perfect Continuous ('have been trying') បង្ហាញការព្យាយាមបន្ត។" }
@@ -338,8 +366,8 @@
         accent: "en-US",
         speed: 1.0,
         streak: 1,
-        lastActiveDay: todayKey(),
-        daily: { day: todayKey(), lessonsDone: 0, cardsReviewed: 0, shadowsDone: 0 },
+        lastActiveDay: tkInit,
+        daily: { day: tkInit, lessonsDone: 0, cardsReviewed: 0, shadowsDone: 0 },
         ...(base || {})
       };
       try {
@@ -347,6 +375,12 @@
         if (gCfg && typeof gCfg === "object") {
           if (gCfg.apiKey && !s.geminiApiKey) s.geminiApiKey = gCfg.apiKey;
           if (gCfg.model) s.geminiModel = gCfg.model;
+        }
+      } catch (e) {}
+      try {
+        const savedChat = JSON.parse(localStorage.getItem(CHAT_HISTORY_KEY) || "null");
+        if (Array.isArray(savedChat) && savedChat.length > 0) {
+          s.chatHistory = savedChat;
         }
       } catch (e) {}
       if (!s.geminiModel || s.geminiModel === "gemini-2.5-flash" || s.geminiModel === "gemini-2.0-flash") {
@@ -357,6 +391,8 @@
       }
       if (!Array.isArray(s.chatHistory) || s.chatHistory.length === 0) {
         s.chatHistory = defaultWelcome;
+      } else {
+        s.chatHistory = s.chatHistory.map(m => normalizeChatMessage(m, tkInit)).filter(Boolean);
       }
       if (!s.bookProgress || typeof s.bookProgress !== "object") s.bookProgress = {};
       if (!Array.isArray(s.customBooks)) s.customBooks = [];
@@ -470,6 +506,9 @@
     };
 
     function saveState() {
+      try {
+        localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify((state.chatHistory || []).slice(-300)));
+      } catch (e) {}
       if (!window.EngMasterCloud) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       } else if (cloudAuth.user) {
@@ -529,6 +568,8 @@
     let bookTouchStartX = null;
     let searchQuery = "";
     let chatDraft = "";
+    let chatSelectedDay = "";          // "" (latest/today) | "YYYY-MM-DD" | "ALL"
+    let chatSearchQuery = "";
     let chatLoading = false;
     let showGeminiSettings = false;
     let chatOffset = 0;
@@ -3905,13 +3946,78 @@
       throw lastErr || new Error("No available Gemini model");
     }
 
+    const KHMER_MONTHS = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
+
+    function formatKhmerDate(dayKey, includeYear = false) {
+      const m = String(dayKey || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return dayKey || "";
+      const yr = m[1];
+      const mo = KHMER_MONTHS[Math.max(0, Math.min(11, parseInt(m[2], 10) - 1))] || m[2];
+      const dd = m[3];
+      return includeYear ? `${dd} ${mo} ${yr}` : `${dd} ${mo}`;
+    }
+
+    function getChatDaysMeta() {
+      const tk = todayKey();
+      const map = new Map();
+      for (const msg of (state.chatHistory || [])) {
+        const dk = msg.dayKey || tk;
+        if (!map.has(dk)) map.set(dk, { dayKey: dk, msgCount: 0, itemCount: 0 });
+        const entry = map.get(dk);
+        entry.msgCount += 1;
+        if (Array.isArray(msg.items)) entry.itemCount += msg.items.length;
+      }
+      if (!map.has(tk)) {
+        map.set(tk, { dayKey: tk, msgCount: 0, itemCount: 0 });
+      }
+      const chronological = Array.from(map.values()).sort((a, b) => a.dayKey.localeCompare(b.dayKey));
+      chronological.forEach((d, idx) => {
+        d.dayNum = idx + 1;
+        d.isToday = d.dayKey === tk;
+        d.shortDate = formatKhmerDate(d.dayKey, false);
+        d.fullDate = formatKhmerDate(d.dayKey, true);
+      });
+      return chronological;
+    }
+
+    function getActiveChatDay(daysMeta) {
+      if (chatSelectedDay === "ALL") return "ALL";
+      if (chatSelectedDay && daysMeta.some(d => d.dayKey === chatSelectedDay)) return chatSelectedDay;
+      const todayEntry = daysMeta.find(d => d.isToday);
+      return todayEntry ? todayEntry.dayKey : (daysMeta.length ? daysMeta[daysMeta.length - 1].dayKey : todayKey());
+    }
+
+    function selectChatDay(dayKey) {
+      chatSelectedDay = dayKey;
+      render();
+    }
+
+    function updateChatSearch(val) {
+      chatSearchQuery = val || "";
+      const box = document.getElementById("chat-messages");
+      if (box) box.innerHTML = renderChatMessagesHtml();
+      const clearBtn = document.getElementById("chat-search-clear");
+      if (clearBtn) clearBtn.style.display = chatSearchQuery.trim() ? "inline-flex" : "none";
+    }
+
+    function clearChatSearch() {
+      chatSearchQuery = "";
+      const inp = document.getElementById("chat-search-input");
+      if (inp) inp.value = "";
+      updateChatSearch("");
+    }
+
     async function sendChatMessage(overrideText = null) {
       const inputEl = document.getElementById("chat-input");
       const text = (overrideText !== null ? overrideText : (inputEl ? inputEl.value : chatDraft)).trim();
       if (!text || chatLoading) return;
 
+      const tk = todayKey();
+      const tm = nowTimeLabel();
       chatDraft = "";
-      state.chatHistory.push({ id: "u-" + Date.now(), role: "user", text });
+      chatSearchQuery = "";
+      chatSelectedDay = tk;
+      state.chatHistory.push({ id: "u-" + Date.now(), role: "user", text, dayKey: tk, time: tm });
       chatLoading = true;
       saveState();
       render();
@@ -3947,10 +4053,12 @@
         id: "ai-" + Date.now(),
         role: "ai",
         mode: reply.mode,
+        dayKey: todayKey(),
+        time: nowTimeLabel(),
         introKh: reply.introKh,
         items: reply.items || []
       });
-      if (state.chatHistory.length > 30) state.chatHistory = state.chatHistory.slice(-30);
+      if (state.chatHistory.length > 300) state.chatHistory = state.chatHistory.slice(-300);
       chatLoading = false;
       state.xp += 3;
       saveState();
@@ -3976,17 +4084,164 @@
       render();
     }
 
+    function clearChatDay(dayKey) {
+      if (!dayKey || dayKey === "ALL") return;
+      state.chatHistory = (state.chatHistory || []).filter(m => (m.dayKey || todayKey()) !== dayKey);
+      if (state.chatHistory.length === 0) {
+        const tk = todayKey();
+        state.chatHistory = [{
+          id: "msg-reset-" + Date.now(),
+          role: "ai",
+          mode: "offline",
+          dayKey: tk,
+          time: nowTimeLabel(),
+          introKh: "បានលុបសារថ្ងៃនេះរួចហើយ! បងចង់សុំពាក្យ ឬប្រយោគអំពីប្រធានបទអ្វីដែរ?",
+          items: []
+        }];
+      }
+      chatSelectedDay = "";
+      saveState();
+      showToast(`បានលុបប្រវត្តិឆាតថ្ងៃ ${formatKhmerDate(dayKey, false)}`, "delete");
+      render();
+    }
+
     function clearChatHistory() {
       chatOffset = 0;
+      chatSelectedDay = todayKey();
+      chatSearchQuery = "";
       state.chatHistory = [{
         id: "msg-reset-" + Date.now(),
         role: "ai",
         mode: "offline",
-        introKh: "បានសម្អាតឆាតរួចហើយ! បងចង់សុំពាក្យ ឬប្រយោគអំពីប្រធានបទអ្វីដែរ?",
+        dayKey: todayKey(),
+        time: nowTimeLabel(),
+        introKh: "បានសម្អាតឆាតទាំងអស់រួចហើយ! បងចង់សុំពាក្យ ឬប្រយោគអំពីប្រធានបទអ្វីដែរ?",
         items: []
       }];
       saveState();
       render();
+    }
+
+    function renderChatMessagesHtml() {
+      const daysMeta = getChatDaysMeta();
+      const dayMetaMap = new Map(daysMeta.map(d => [d.dayKey, d]));
+      const activeDay = getActiveChatDay(daysMeta);
+      const q = (chatSearchQuery || "").trim().toLowerCase();
+
+      const visibleMsgs = (state.chatHistory || []).filter(msg => {
+        if (q) {
+          const itemHay = (msg.items || []).map(it => `${it.en || ""} ${it.ipa || ""} ${it.kh || ""} ${it.grammar || ""}`).join(" ");
+          const hay = `${msg.text || ""} ${msg.introKh || ""} ${itemHay}`.toLowerCase();
+          return hay.includes(q);
+        }
+        if (activeDay === "ALL") return true;
+        return (msg.dayKey || todayKey()) === activeDay;
+      });
+
+      const showDayBadge = Boolean(q) || activeDay === "ALL";
+      const activeMeta = dayMetaMap.get(activeDay);
+
+      const bannerHtml = q ? `
+        <div class="px-3 py-2 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold flex items-center justify-between gap-2">
+          <span>🔍 រកឃើញ ${visibleMsgs.length} សារដែលត្រូវនឹង «${escapeHtml(chatSearchQuery.trim())}» គ្រប់ថ្ងៃ</span>
+          <button onclick="clearChatSearch()" class="underline shrink-0">បិទ</button>
+        </div>
+      ` : (activeDay !== "ALL" && activeMeta ? `
+        <div class="px-3 py-2 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs flex items-center justify-between gap-2">
+          <div class="font-bold min-w-0">
+            📅 ថ្ងៃទី ${activeMeta.dayNum} • ${escapeHtml(activeMeta.fullDate)}${activeMeta.isToday ? " (ថ្ងៃនេះ)" : ""}
+            <span class="text-[var(--muted-foreground)] font-semibold"> • ${activeMeta.itemCount} ពាក្យ/ប្រយោគ</span>
+          </div>
+          ${activeMeta.msgCount > 0 ? `
+            <button onclick="clearChatDay('${escapeHtml(activeMeta.dayKey)}')" class="px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">
+              លុបថ្ងៃនេះ
+            </button>
+          ` : ""}
+        </div>
+      ` : "");
+
+      const emptyHtml = !visibleMsgs.length ? `
+        <div class="p-6 rounded-3xl bg-[var(--card)] border border-[var(--border)] text-center space-y-1.5">
+          <div class="text-sm font-bold">${q ? "រកមិនឃើញពាក្យ ឬប្រយោគនេះទេ" : "មិនទាន់មានសារសម្រាប់ថ្ងៃនេះទេ"}</div>
+          <p class="text-xs text-[var(--muted-foreground)]">${q ? "សាកវាយពាក្យផ្សេង ឬចុច «បិទ» ដើម្បីត្រឡប់ទៅមើលតាមថ្ងៃ" : "បងអាចវាយសុំពាក្យ ឬប្រយោគខាងក្រោម វានឹងរក្សាទុកក្នុងថ្ងៃនេះដោយស្វ័យប្រវត្តិ!"}</p>
+        </div>
+      ` : "";
+
+      const msgsHtml = visibleMsgs.map(msg => {
+        const meta = dayMetaMap.get(msg.dayKey || todayKey());
+        const dayTag = showDayBadge && meta ? `ថ្ងៃទី ${meta.dayNum} • ${meta.shortDate}` : "";
+        const timeTag = msg.time ? msg.time : "";
+        const stamp = [dayTag, timeTag].filter(Boolean).join(" • ");
+
+        return msg.role === "user" ? `
+          <div class="flex flex-col items-end gap-0.5">
+            <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-md bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium">
+              ${escapeHtml(msg.text)}
+            </div>
+            ${stamp ? `<span class="text-[11px] text-[var(--muted-foreground)] px-1">${escapeHtml(stamp)}</span>` : ""}
+          </div>
+        ` : `
+          <div class="flex justify-start">
+            <div class="w-full bg-[var(--card)] border border-[var(--border)] rounded-3xl rounded-tl-md p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs font-bold text-[var(--primary)]">
+                <div class="flex items-center gap-1.5">
+                  ${mIcon("auto_awesome", "w-4 h-4")}
+                  <span>${msg.mode === "gemini" ? "Gemini Live AI" : "EngMaster AI Tutor"}</span>
+                </div>
+                ${stamp ? `<span class="text-[11px] font-semibold text-[var(--muted-foreground)]">${escapeHtml(stamp)}</span>` : ""}
+              </div>
+              <p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(msg.introKh)}</p>
+              ${(msg.items && msg.items.length) ? `
+                <div class="space-y-2 pt-0.5">
+                  ${msg.items.map(it => {
+                    const saved = isSavedFlashcard(it.en);
+                    return `
+                      <div class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="space-y-0.5 min-w-0">
+                            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(it.level || "EN")}</span>
+                            <p class="text-sm font-bold leading-snug pt-0.5">${escapeHtml(it.en)}</p>
+                            ${it.ipa ? `<p class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(it.ipa)}</p>` : ""}
+                          </div>
+                          <div class="flex items-center gap-1 shrink-0">
+                            <button data-speak="${escapeHtml(it.en)}" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេង">
+                              ${mIcon("volume_up", "w-4 h-4")}
+                            </button>
+                            <button data-speak="${escapeHtml(it.en)}" onclick="speakBtn(this, 0.6)" class="p-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]" title="អានយឺត 0.6x">
+                              ${mIcon("speed", "w-4 h-4")}
+                            </button>
+                          </div>
+                        </div>
+                        <div class="text-xs font-semibold">${escapeHtml(it.kh)}</div>
+                        ${it.grammar ? `<div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(it.grammar)}</div>` : ""}
+                        <div class="flex flex-wrap gap-1.5 pt-0.5">
+                          <button data-en="${escapeHtml(it.en)}" data-kh="${escapeHtml(it.kh)}" data-ipa="${escapeHtml(it.ipa || '')}" data-note="${escapeHtml(it.grammar || '')}" data-level="${escapeHtml(it.level || 'Chat')}"
+                            onclick="saveCardFromBtn(this)" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] inline-flex items-center gap-1 ${saved ? "bg-[var(--secondary)] text-[var(--primary)]" : "bg-[var(--card)]"}">
+                            ${mIcon(saved ? "check_circle" : "add_circle", "w-3.5 h-3.5")} ${saved ? "រក្សាទុករួច" : "រក្សាទុក Flashcard"}
+                          </button>
+                          <button data-speak="${escapeHtml(it.en)}" onclick="openInShadowing(this.dataset.speak)" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--border)] inline-flex items-center gap-1">
+                            ${mIcon("repeat", "w-3.5 h-3.5")} Shadowing
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const loadingHtml = chatLoading ? `
+        <div class="flex justify-start">
+          <div class="px-4 py-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex items-center gap-2">
+            ${mIcon("auto_awesome", "w-4 h-4")} កំពុងរៀបចំចម្លើយពី Gemini...
+          </div>
+        </div>
+      ` : "";
+
+      return `${bannerHtml}${emptyHtml}${msgsHtml}${loadingHtml}`;
     }
 
     function renderChatTab() {
@@ -4012,6 +4267,10 @@
         statusColor = "var(--success)";
       }
 
+      const daysMeta = getChatDaysMeta();
+      const activeDay = getActiveChatDay(daysMeta);
+      const newestFirstDays = [...daysMeta].reverse();
+
       return `
         <div class="fade-in space-y-3">
           <!-- Gemini AI Tutor Header -->
@@ -4028,14 +4287,14 @@
                       ${statusLabel}
                     </span>
                   </div>
-                  <p class="text-xs text-[var(--muted-foreground)] leading-snug">ឆាតសុំពាក្យ ប្រយោគថ្មីៗមិនជាន់គ្នា វេយ្យាករណ៍ + សំឡេង HD</p>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-snug">បែងចែកតាមថ្ងៃខែ (${daysMeta.length} ថ្ងៃ) • សំឡេង HD ៣ ភាសា</p>
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button onclick="showGeminiSettings=!showGeminiSettings; render();" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--background)] border border-[var(--border)] inline-flex items-center gap-1">
                   ${mIcon("key", "w-3.5 h-3.5")} Gemini
                 </button>
-                <button onclick="clearChatHistory()" class="p-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]" title="សម្អាតឆាត">
+                <button onclick="clearChatHistory()" class="p-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]" title="សម្អាតឆាតទាំងអស់">
                   ${mIcon("delete", "w-4 h-4")}
                 </button>
               </div>
@@ -4045,6 +4304,40 @@
               <button onclick="setChatLang('en')" class="py-1.5 px-1 rounded-xl text-xs font-bold whitespace-nowrap transition ${chatLang === "en" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">🇬🇧 អង់គ្លេស</button>
               <button onclick="setChatLang('zh')" class="py-1.5 px-1 rounded-xl text-xs font-bold whitespace-nowrap transition ${chatLang === "zh" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">🇨🇳 ចិន 中文</button>
               <button onclick="setChatLang('ko')" class="py-1.5 px-1 rounded-xl text-xs font-bold whitespace-nowrap transition ${chatLang === "ko" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">🇰🇷 កូរ៉េ 한국</button>
+            </div>
+
+            <!-- Daily Date Tabs (ថ្ងៃទី ១, ថ្ងៃទី ២, ថ្ងៃទី ៣...) -->
+            <div class="space-y-2 pt-0.5">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                ${newestFirstDays.map(d => {
+                  const isSel = !chatSearchQuery.trim() && activeDay === d.dayKey;
+                  return `
+                    <button onclick="selectChatDay('${escapeHtml(d.dayKey)}')"
+                      class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${isSel ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]"}">
+                      📅 ថ្ងៃទី ${d.dayNum} • ${escapeHtml(d.shortDate)}${d.isToday ? " (ថ្ងៃនេះ)" : ""} (${d.itemCount})
+                    </button>
+                  `;
+                }).join("")}
+                ${daysMeta.length > 1 ? `
+                  <button onclick="selectChatDay('ALL')"
+                    class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${!chatSearchQuery.trim() && activeDay === "ALL" ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]"}">
+                    ទាំងអស់ (${daysMeta.length} ថ្ងៃ)
+                  </button>
+                ` : ""}
+              </div>
+
+              <!-- Search Across All Chat Days -->
+              <div class="relative flex items-center">
+                <span class="absolute left-3 text-[var(--muted-foreground)] pointer-events-none">${mIcon("search", "w-4 h-4")}</span>
+                <input id="chat-search-input" type="text" value="${escapeHtml(chatSearchQuery)}" oninput="updateChatSearch(this.value)"
+                  placeholder="ស្វែងរកពាក្យ ឬប្រយោគក្នុងប្រវត្តិគ្រប់ថ្ងៃ..."
+                  class="w-full pl-9 pr-14 py-2 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+                <button id="chat-search-clear" type="button" onclick="clearChatSearch()"
+                  style="display:${chatSearchQuery.trim() ? "inline-flex" : "none"}"
+                  class="absolute right-2 px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-[11px] font-bold">
+                  លុប
+                </button>
+              </div>
             </div>
 
             ${showGeminiSettings ? `
@@ -4067,70 +4360,9 @@
             ` : ""}
           </section>
 
-          <!-- Chat Message Stream -->
+          <!-- Chat Message Stream (Filtered by Selected Day or Search) -->
           <div id="chat-messages" class="space-y-3">
-            ${state.chatHistory.map(msg => msg.role === "user" ? `
-              <div class="flex justify-end">
-                <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-md bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium">
-                  ${escapeHtml(msg.text)}
-                </div>
-              </div>
-            ` : `
-              <div class="flex justify-start">
-                <div class="w-full bg-[var(--card)] border border-[var(--border)] rounded-3xl rounded-tl-md p-3.5 space-y-2.5">
-                  <div class="flex items-center gap-1.5 text-xs font-bold text-[var(--primary)]">
-                    ${mIcon("auto_awesome", "w-4 h-4")}
-                    <span>${msg.mode === "gemini" ? "Gemini Live AI" : "EngMaster AI Tutor"}</span>
-                  </div>
-                  <p class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(msg.introKh)}</p>
-                  ${(msg.items && msg.items.length) ? `
-                    <div class="space-y-2 pt-0.5">
-                      ${msg.items.map(it => {
-                        const saved = isSavedFlashcard(it.en);
-                        return `
-                          <div class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
-                            <div class="flex items-start justify-between gap-2">
-                              <div class="space-y-0.5 min-w-0">
-                                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(it.level || "EN")}</span>
-                                <p class="text-sm font-bold leading-snug pt-0.5">${escapeHtml(it.en)}</p>
-                                ${it.ipa ? `<p class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(it.ipa)}</p>` : ""}
-                              </div>
-                              <div class="flex items-center gap-1 shrink-0">
-                                <button data-speak="${escapeHtml(it.en)}" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេង">
-                                  ${mIcon("volume_up", "w-4 h-4")}
-                                </button>
-                                <button data-speak="${escapeHtml(it.en)}" onclick="speakBtn(this, 0.6)" class="p-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]" title="អានយឺត 0.6x">
-                                  ${mIcon("speed", "w-4 h-4")}
-                                </button>
-                              </div>
-                            </div>
-                            <div class="text-xs font-semibold">${escapeHtml(it.kh)}</div>
-                            ${it.grammar ? `<div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(it.grammar)}</div>` : ""}
-                            <div class="flex flex-wrap gap-1.5 pt-0.5">
-                              <button data-en="${escapeHtml(it.en)}" data-kh="${escapeHtml(it.kh)}" data-ipa="${escapeHtml(it.ipa || '')}" data-note="${escapeHtml(it.grammar || '')}" data-level="${escapeHtml(it.level || 'Chat')}"
-                                onclick="saveCardFromBtn(this)" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] inline-flex items-center gap-1 ${saved ? "bg-[var(--secondary)] text-[var(--primary)]" : "bg-[var(--card)]"}">
-                                ${mIcon(saved ? "check_circle" : "add_circle", "w-3.5 h-3.5")} ${saved ? "រក្សាទុករួច" : "រក្សាទុក Flashcard"}
-                              </button>
-                              <button data-speak="${escapeHtml(it.en)}" onclick="openInShadowing(this.dataset.speak)" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--border)] inline-flex items-center gap-1">
-                                ${mIcon("repeat", "w-3.5 h-3.5")} Shadowing
-                              </button>
-                            </div>
-                          </div>
-                        `;
-                      }).join("")}
-                    </div>
-                  ` : ""}
-                </div>
-              </div>
-            `).join("")}
-
-            ${chatLoading ? `
-              <div class="flex justify-start">
-                <div class="px-4 py-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex items-center gap-2">
-                  ${mIcon("auto_awesome", "w-4 h-4")} កំពុងរៀបចំចម្លើយពី Gemini...
-                </div>
-              </div>
-            ` : ""}
+            ${renderChatMessagesHtml()}
           </div>
 
           <!-- Quick Prompts + Chat Input Composer -->
