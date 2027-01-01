@@ -1,0 +1,11 @@
+{
+  "name": "EngMaster 2027 — រៀនភាសាអង់គ្លេស A1–C2",
+  "short_name": "EngMaster 2027",
+  "description": "កម្មវិធីរៀនភាសាអង់គ្លេសពីថ្នាក់ដំបូង (A1) ដល់កម្រិតខ្ពស់ (C2) មានវេយ្យាករណ៍ សំឡេងអាន បកប្រែ និងតេស្ត។",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "lang": "km",
+  "icons": []
+}

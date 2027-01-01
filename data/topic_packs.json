@@ -1,0 +1,58 @@
+[
+  {
+    "id": "daily",
+    "nameEn": "Daily Conversation",
+    "nameKh": "សន្ទនាប្រចាំថ្ងៃ",
+    "icon": "chat",
+    "items": [
+      { "id": "tp-d1", "level": "A1", "en": "How has your day been so far?", "ipa": "/haʊ hæz jʊr deɪ biːn soʊ fɑːr/", "kh": "តើថ្ងៃនេះរបស់អ្នកយ៉ាងណាដែរមកទល់ពេលនេះ?", "grammar": "Present Perfect ('has ... been') + 'so far' (មកទល់ពេលនេះ) — ជាសំណួរសួរសុខទុក្ខបែបជនជាតិដើម។" },
+      { "id": "tp-d2", "level": "A2", "en": "I am running a little late, so please start without me.", "ipa": "/aɪ æm ˈrʌnɪŋ ə ˈlɪtəl leɪt soʊ pliːz stɑːrt wɪˈðaʊt miː/", "kh": "ខ្ញុំមកយឺតបន្តិចហើយ ដូច្នេះសូមចាប់ផ្តើមមុនខ្ញុំចុះ។", "grammar": "ឃ្លា 'be running late' = កំពុងមកយឺត (ធម្មជាតិជាង I am late) + 'so' (ដូច្នេះ) + Imperative ('please start')។" },
+      { "id": "tp-d3", "level": "A2", "en": "Would you mind repeating that one more time?", "ipa": "/wʊd juː maɪnd rɪˈpiːtɪŋ ðæt wʌn mɔːr taɪm/", "kh": "តើអ្នករំខានទេ បើខ្ញុំសុំឲ្យនិយាយម្តងទៀត?", "grammar": "'Would you mind + V-ing' ជាទម្រង់សំណើសុំគួរសមបំផុត (ត្រូវប្រើ V-ing 'repeating')។" },
+      { "id": "tp-d4", "level": "B1", "en": "I have been trying to build a daily English habit.", "ipa": "/aɪ hæv biːn ˈtraɪɪŋ tuː bɪld ə ˈdeɪli ˈɪŋɡlɪʃ ˈhæbɪt/", "kh": "ខ្ញុំបាននឹងកំពុងព្យាយាមបង្កើតទម្លាប់រៀនភាសាអង់គ្លេសប្រចាំថ្ងៃ។", "grammar": "Present Perfect Continuous ('have been trying') + 'to build' (Infinitive) បង្ហាញការព្យាយាមបន្តរហូតដល់ឥឡូវ។" },
+      { "id": "tp-d5", "level": "B1", "en": "That makes a lot of sense now. Thank you for explaining!", "ipa": "/ðæt meɪks ə lɑːt əv sens naʊ θæŋk juː fɔːr ɪkˈspleɪnɪŋ/", "kh": "ឥឡូវនេះស្តាប់ទៅសមហេតុផល និងយល់ច្បាស់ហើយ។ អរគុណដែលបានពន្យល់!", "grammar": "ឃ្លា 'make sense' = យល់ច្បាស់/សមហេតុផល + ក្រោយធ្នាក់ 'for' ប្រើ Gerund ('explaining')។" },
+      { "id": "tp-d6", "level": "B2", "en": "Let us catch up over coffee whenever you are free.", "ipa": "/let ʌs kætʃ ʌp ˈoʊvər ˈkɑːfi wenˈevər juː ɑːr friː/", "kh": "ចាំពួកយើងណាត់ជួបជជែកគ្នាលេងពេលផឹកកាហ្វេ ពេលណាអ្នកទំនេរ។", "grammar": "Phrasal Verb 'catch up' = ជួបសួរសុខទុក្ខគ្នាបន្ទាប់ពីបែកគ្នាយូរ + 'whenever' (ពេលណាក៏បាន)។" }
+    ]
+  },
+  {
+    "id": "work",
+    "nameEn": "Work & Interviews",
+    "nameKh": "សម្ភាសន៍ និងការងារ",
+    "icon": "work",
+    "items": [
+      { "id": "tp-w1", "level": "A2", "en": "I am a fast learner and I enjoy working in a team.", "ipa": "/aɪ æm ə fæst ˈlɜːrnər ænd aɪ ɪnˈdʒɔɪ ˈwɜːrkɪŋ ɪn ə tiːm/", "kh": "ខ្ញុំជាមនុស្សឆាប់ចេះ ហើយខ្ញុំចូលចិត្តធ្វើការជាក្រុម។", "grammar": "ក្រោយកិរិយាសព្ទ 'enjoy' ត្រូវតែប្រើ V-ing ('working') — ឃ្លាពេញនិយមពេលសម្ភាសន៍ការងារ។" },
+      { "id": "tp-w2", "level": "B1", "en": "Could you tell me more about the daily responsibilities of this role?", "ipa": "/kʊd juː tel miː mɔːr əˈbaʊt ðə ˈdeɪli rɪˌspɑːnsəˈbɪlətiz əv ðɪs roʊl/", "kh": "តើអ្នកអាចប្រាប់ខ្ញុំបន្ថែមអំពីទំនួលខុសត្រូវប្រចាំថ្ងៃនៃតួនាទីនេះបានទេ?", "grammar": "Modal 'Could you + V1 (tell)' + កម្មបទ 'me' (មិនប្រើ 'to me' ទេ)។" },
+      { "id": "tp-w3", "level": "B1", "en": "In my previous job, I was responsible for managing client projects.", "ipa": "/ɪn maɪ ˈpriːviəs dʒɑːb aɪ wəz rɪˈspɑːnsəbəl fɔːr ˈmænɪdʒɪŋ ˈklaɪənt ˈprɑːdʒekts/", "kh": "ក្នុងការងារមុនរបស់ខ្ញុំ ខ្ញុំទទួលខុសត្រូវលើការគ្រប់គ្រងគម្រោងអតិថិជន។", "grammar": "Past Simple ('was responsible for') + Gerund ('managing') ក្រោយធ្នាក់ 'for'។" },
+      { "id": "tp-w4", "level": "B2", "en": "One of my key strengths is staying calm under pressure.", "ipa": "/wʌn əv maɪ kiː streŋθs ɪz ˈsteɪɪŋ kɑːm ˈʌndər ˈpreʃər/", "kh": "ចំណុចខ្លាំងសំខាន់មួយរបស់ខ្ញុំ គឺការរក្សាភាពស្ងប់ស្ងាត់ក្រោមសម្ពាធ។", "grammar": "'One of + Plural Noun (strengths)' ប្រើកិរិយាសព្ទឯកវចនៈ ('is') + Gerund ('staying')។" },
+      { "id": "tp-w5", "level": "C1", "en": "I take initiative to solve problems before they escalate.", "ipa": "/aɪ teɪk ɪˈnɪʃətɪv tuː sɑːlv ˈprɑːbləmz bɪˈfɔːr ðeɪ ˈeskəleɪt/", "kh": "ខ្ញុំតែងផ្តួចផ្តើមដោះស្រាយបញ្ហាជាមុន មុនពេលវារីកធំឡើង។", "grammar": "Collocation 'take initiative' = ម្ចាស់ការផ្តួចផ្តើម + 'escalate' (C1: រីករាលដាលធំឡើង)។" },
+      { "id": "tp-w6", "level": "C1", "en": "Thank you for considering my application. I look forward to your feedback.", "ipa": "/θæŋk juː fɔːr kənˈsɪdərɪŋ maɪ ˌæplɪˈkeɪʃən aɪ lʊk ˈfɔːrwərd tuː jʊr ˈfiːdbæk/", "kh": "សូមអរគុណដែលបានពិចារណាពាក្យស្នើសុំរបស់ខ្ញុំ។ ខ្ញុំទន្ទឹងរង់ចាំមតិឆ្លើយតបពីអ្នក។", "grammar": "'Thank you for + V-ing (considering)' + 'look forward to + Noun (feedback)'។" }
+    ]
+  },
+  {
+    "id": "travel",
+    "nameEn": "Travel & Dining",
+    "nameKh": "ធ្វើដំណើរ និងភោជនីយដ្ឋាន",
+    "icon": "flight",
+    "items": [
+      { "id": "tp-t1", "level": "A1", "en": "Excuse me, how do I get to the nearest train station?", "ipa": "/ɪkˈskjuːz miː haʊ duː aɪ ɡet tuː ðə ˈnɪrɪst treɪn ˈsteɪʃən/", "kh": "សុំទោស តើខ្ញុំត្រូវទៅស្ថានីយ៍រថភ្លើងដែលជិតបំផុតតាមផ្លូវណា?", "grammar": "'How do I get to...?' = សួរផ្លូវទៅណាមួយ + Superlative 'the nearest' (ជិតបំផុត)។" },
+      { "id": "tp-t2", "level": "A1", "en": "I would like a table for two near the window, please.", "ipa": "/aɪ wʊd laɪk ə ˈteɪbəl fɔːr tuː nɪər ðə ˈwɪndoʊ pliːz/", "kh": "ខ្ញុំសុំតុសម្រាប់មនុស្ស ២ នាក់នៅជិតបង្អួច។", "grammar": "'I would like + Noun' ជាទម្រង់សុំយ៉ាងគួរសម (សុភាពជាង 'I want')។" },
+      { "id": "tp-t3", "level": "A2", "en": "Could we have the bill when you get a chance?", "ipa": "/kʊd wiː hæv ðə bɪl wen juː ɡet ə tʃæns/", "kh": "តើពួកយើងអាចសុំវិក្កយបត្រគិតលុយបានទេ ពេលអ្នកទំនេរ?", "grammar": "'Could we have...' (សំណើគួរសម) + 'when you get a chance' (ឃ្លាធម្មជាតិពេលនិយាយជាមួយបុគ្គលិក)។" },
+      { "id": "tp-t4", "level": "B1", "en": "My flight was delayed because of the heavy storm.", "ipa": "/maɪ flaɪt wəz dɪˈleɪd bɪˈkɔːz əv ðə ˈhevi stɔːrm/", "kh": "ជើងហោះហើររបស់ខ្ញុំត្រូវបានពន្យារពេលដោយសារព្យុះភ្លៀងខ្លាំង។", "grammar": "Past Simple Passive ('was delayed') + 'because of + Noun Phrase' (ខុសពី 'because + Clause')។" },
+      { "id": "tp-t5", "level": "B1", "en": "I have a reservation under the name Sokha for three nights.", "ipa": "/aɪ hæv ə ˌrezərˈveɪʃən ˈʌndər ðə neɪm ˈsoʊkɑː fɔːr θriː naɪts/", "kh": "ខ្ញុំបានកក់បន្ទប់ក្រោមឈ្មោះ សុខា សម្រាប់រយៈពេល ៣ យប់។", "grammar": "ឃ្លា 'under the name...' = ក្រោមឈ្មោះ (ប្រើពេល Check-in សណ្ឋាគារ ឬភោជនីយដ្ឋាន)។" },
+      { "id": "tp-t6", "level": "B2", "en": "Do you happen to know where I can exchange currency nearby?", "ipa": "/duː juː ˈhæpən tuː noʊ wer aɪ kæn ɪksˈtʃeɪndʒ ˈkɜːrənsi ˈnɪrbaɪ/", "kh": "តើអ្នកដឹងទេថា ខ្ញុំអាចប្តូរប្រាក់នៅម្តុំនេះត្រង់ណា?", "grammar": "Indirect Question ('Do you happen to know where I can...') — រៀបលំដាប់ 'I can' មិនមែន 'can I' ទេ!" }
+    ]
+  },
+  {
+    "id": "business",
+    "nameEn": "Business & Tech",
+    "nameKh": "ជំនួញ និងបច្ចេកវិទ្យា",
+    "icon": "business",
+    "items": [
+      { "id": "tp-b1", "level": "B1", "en": "Let us review the main goals before we begin the meeting.", "ipa": "/let ʌs rɪˈvjuː ðə meɪn ɡoʊlz bɪˈfɔːr wiː bɪˈɡɪn ðə ˈmiːtɪŋ/", "kh": "តោះពួកយើងពិនិត្យគោលដៅសំខាន់ៗមុនពេលចាប់ផ្តើមកិច្ចប្រជុំ។", "grammar": "'Let us + V1' បង្ហាញសំណើរួម + ឃ្លាពេលវេលា 'before + Present Simple'។" },
+      { "id": "tp-b2", "level": "B2", "en": "We need to prioritize features that deliver real value to users.", "ipa": "/wiː niːd tuː praɪˈɔːrətaɪz ˈfiːtʃərz ðæt dɪˈlɪvər rɪəl ˈvæljuː tuː ˈjuːzərz/", "kh": "ពួកយើងត្រូវផ្តល់អាទិភាពលើមុខងារដែលផ្តល់តម្លៃពិតដល់អ្នកប្រើប្រាស់។", "grammar": "'need to + V1' + Relative Clause ('that deliver...') ពង្រីកន័យ 'features'។" },
+      { "id": "tp-b3", "level": "B2", "en": "Could you share an update on the timeline by Friday afternoon?", "ipa": "/kʊd juː ʃer ən ˈʌpdeɪt ɑːn ðə ˈtaɪmlaɪn baɪ ˈfraɪdeɪ ˌæftərˈnuːn/", "kh": "តើអ្នកអាចផ្តល់ព័ត៌មានអាប់ដេតអំពីកាលវិភាគត្រឹមរសៀលថ្ងៃសុក្របានទេ?", "grammar": "ប្រើ 'an update' (សូរស្រៈ /ʌ/) + ធ្នាក់ 'by Friday' (មិនឲ្យលើសពីថ្ងៃសុក្រ)។" },
+      { "id": "tp-b4", "level": "C1", "en": "Although the budget is tight, we can still launch on schedule.", "ipa": "/ɔːlˈðoʊ ðə ˈbʌdʒɪt ɪz taɪt wiː kæn stɪl lɔːntʃ ɑːn ˈskedʒuːl/", "kh": "ទោះបីជាថវិកាមានកំណត់ក៏ដោយ ក៏ពួកយើងនៅតែអាចដាក់ឲ្យដំណើរការទាន់កាលវិភាគបាន។", "grammar": "'Although + Clause' (មិនប្រើ 'but' ផ្គួបជាមួយ 'Although' ទេ!) + 'on schedule' (ទាន់ពេលកំណត់)។" },
+      { "id": "tp-b5", "level": "C1", "en": "This strategy will significantly boost both engagement and retention.", "ipa": "/ðɪs ˈstrætədʒi wɪl sɪɡˈnɪfɪkəntli buːst boʊθ ɪnˈɡeɪdʒmənt ænd rɪˈtenʃən/", "kh": "យុទ្ធសាស្ត្រនេះនឹងជួយជំរុញទាំងការចូលរួម និងការចងចាំយ៉ាងខ្លាំង។", "grammar": "Future Simple + Adverb ('significantly boost') + Correlative Conjunction ('both ... and ...')។" },
+      { "id": "tp-b6", "level": "C2", "en": "Not only does this platform streamline learning, but it also adapts to every learner.", "ipa": "/nɑːt ˈoʊnli dʌz ðɪs ˈplætfɔːrm ˈstriːmlaɪn ˈlɜːrnɪŋ bʌt ɪt ˈɔːlsoʊ əˈdæpts tuː ˈevri ˈlɜːrnər/", "kh": "មិនត្រឹមតែវេទិកានេះជួយឲ្យការរៀនរលូនលឿនប៉ុណ្ណោះទេ ថែមទាំងបត់បែនតាមអ្នកសិក្សាគ្រប់រូបទៀតផង។", "grammar": "C2 Negative Inversion ('Not only does + S + V1') + 'streamline' (ធ្វើឲ្យរលូន និងមានប្រសិទ្ធភាព)។" }
+    ]
+  }
+]

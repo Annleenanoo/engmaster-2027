@@ -1,0 +1,207 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// 1. Collection learnerProgress (ID: {userId} == request.auth.uid)
+//    -> fields: ownerId (string, immutable, == userId), displayName (string <= 100),
+//       xp (number 0..1000000), streak (number 0..36500), kidStars (number 0..100000),
+//       accent ('en-US'|'en-GB'), speed (number 0.5..2.0), completedIds (list <= 200),
+//       bookmarkedIds (list <= 200), bookProgress (map <= 100 keys),
+//       createdAt (timestamp, immutable), updatedAt (timestamp)
+// 2. Collection flashcards (ID: {cardId})
+//    -> fields: ownerId (string, immutable), en (string 1..300), kh (string 1..400),
+//       ipa (string <= 200), note (string <= 600), level (string 1..20),
+//       intervalDays (number 0..3650), nextReviewAt (number >= 0),
+//       createdAt (timestamp, immutable), updatedAt (timestamp)
+// 3. Collection customBooks (ID: {bookId})
+//    -> fields: ownerId (string, immutable), titleEn (string 1..150), titleKh (string 1..150),
+//       category ('english'|'conversation'|'trading'|'classic'), level (string 1..20),
+//       pages (list 1..50), createdAt (timestamp, immutable), updatedAt (timestamp)
+// 4. Collection customLessons (ID: {lessonId})
+//    -> fields: ownerId (string, immutable), level (string 1..20), category (string 1..40),
+//       titleEn (string 1..150), titleKh (string 1..150), summaryKh (string <= 500),
+//       formula (string <= 200), explanationKh (string <= 1500), examples (list <= 20),
+//       createdAt (timestamp, immutable), updatedAt (timestamp)
+//
+// Access Matrix:
+// - learnerProgress/{userId}: get/delete: owner (request.auth.uid == userId); list: denied;
+//   create: owner with ownerId == userId && isValidLearnerProgress;
+//   update: owner with isValidLearnerProgress && immutable [ownerId, createdAt]
+// - flashcards/{cardId}: get/list/delete: owner (resource.data.ownerId == request.auth.uid);
+//   create: authenticated with ownerId == request.auth.uid && isValidFlashcard;
+//   update: owner with isValidFlashcard && immutable [ownerId, createdAt]
+// - customBooks/{bookId}: get/list/delete: owner (resource.data.ownerId == request.auth.uid);
+//   create: authenticated with ownerId == request.auth.uid && isValidCustomBook;
+//   update: owner with isValidCustomBook && immutable [ownerId, createdAt]
+// - customLessons/{lessonId}: get/list/delete: owner (resource.data.ownerId == request.auth.uid);
+//   create: authenticated with ownerId == request.auth.uid && isValidCustomLesson;
+//   update: owner with isValidCustomLesson && immutable [ownerId, createdAt]
+// - All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidLearnerProgress(data) {
+      return hasRequiredFields(data, [
+          'ownerId', 'displayName', 'xp', 'streak', 'kidStars',
+          'accent', 'speed', 'completedIds', 'bookmarkedIds',
+          'bookProgress', 'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'ownerId', 'displayName', 'xp', 'streak', 'kidStars',
+          'accent', 'speed', 'completedIds', 'bookmarkedIds',
+          'bookProgress', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.displayName is string && data.displayName.size() <= 100
+        && data.xp is number && data.xp >= 0 && data.xp <= 1000000
+        && data.streak is number && data.streak >= 0 && data.streak <= 36500
+        && data.kidStars is number && data.kidStars >= 0 && data.kidStars <= 100000
+        && data.accent is string && (data.accent == 'en-US' || data.accent == 'en-GB')
+        && data.speed is number && data.speed >= 0.5 && data.speed <= 2.0
+        && data.completedIds is list && data.completedIds.size() <= 200
+        && data.bookmarkedIds is list && data.bookmarkedIds.size() <= 200
+        && data.bookProgress is map && data.bookProgress.keys().size() <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFlashcard(data) {
+      return hasRequiredFields(data, [
+          'ownerId', 'en', 'kh', 'ipa', 'note', 'level',
+          'intervalDays', 'nextReviewAt', 'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'ownerId', 'en', 'kh', 'ipa', 'note', 'level',
+          'intervalDays', 'nextReviewAt', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.en is string && data.en.size() >= 1 && data.en.size() <= 300
+        && data.kh is string && data.kh.size() >= 1 && data.kh.size() <= 400
+        && data.ipa is string && data.ipa.size() <= 200
+        && data.note is string && data.note.size() <= 600
+        && data.level is string && data.level.size() >= 1 && data.level.size() <= 20
+        && data.intervalDays is number && data.intervalDays >= 0 && data.intervalDays <= 3650
+        && data.nextReviewAt is number && data.nextReviewAt >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomBook(data) {
+      return hasRequiredFields(data, [
+          'ownerId', 'titleEn', 'titleKh', 'category', 'level',
+          'pages', 'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'ownerId', 'titleEn', 'titleKh', 'category', 'level',
+          'pages', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 150
+        && data.titleKh is string && data.titleKh.size() >= 1 && data.titleKh.size() <= 150
+        && data.category is string && (
+          data.category == 'english'
+          || data.category == 'conversation'
+          || data.category == 'trading'
+          || data.category == 'classic'
+        )
+        && data.level is string && data.level.size() >= 1 && data.level.size() <= 20
+        && data.pages is list && data.pages.size() >= 1 && data.pages.size() <= 50
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomLesson(data) {
+      return hasRequiredFields(data, [
+          'ownerId', 'level', 'category', 'titleEn', 'titleKh',
+          'summaryKh', 'formula', 'explanationKh', 'examples',
+          'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'ownerId', 'level', 'category', 'titleEn', 'titleKh',
+          'summaryKh', 'formula', 'explanationKh', 'examples',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.level is string && data.level.size() >= 1 && data.level.size() <= 20
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 40
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 150
+        && data.titleKh is string && data.titleKh.size() >= 1 && data.titleKh.size() <= 150
+        && data.summaryKh is string && data.summaryKh.size() <= 500
+        && data.formula is string && data.formula.size() <= 200
+        && data.explanationKh is string && data.explanationKh.size() <= 1500
+        && data.examples is list && data.examples.size() <= 20
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /learnerProgress/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && request.resource.data.ownerId == userId
+        && isValidLearnerProgress(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidLearnerProgress(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+    }
+
+    match /flashcards/{cardId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidFlashcard(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidFlashcard(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /customBooks/{bookId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidCustomBook(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidCustomBook(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /customLessons/{lessonId} {
+      allow get, list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidCustomLesson(request.resource.data);
+      allow update: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && isValidCustomLesson(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

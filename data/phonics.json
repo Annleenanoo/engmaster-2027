@@ -1,0 +1,1215 @@
+{
+  "alphabet": [
+    {
+      "letter": "A",
+      "lower": "a",
+      "type": "vowel",
+      "nameKh": "អេ",
+      "ipa": "/æ/ • /eɪ/",
+      "khSound": "អ៊ែ (ខ្លី) • អេ (វែង)",
+      "mouthTipKh": "ស្រៈខ្លី /æ/ បើកមាត់ធំដូចអាន «អ៊ែ» (cat)។ ស្រៈវែង /eɪ/ អានដូចឈ្មោះអក្សរ «អេ» (cake)។",
+      "word": "apple",
+      "wordKh": "ផ្លែប៉ោម",
+      "emoji": "🍎",
+      "longWord": "cake",
+      "longWordKh": "នំខេក",
+      "longEmoji": "🎂"
+    },
+    {
+      "letter": "B",
+      "lower": "b",
+      "type": "consonant",
+      "nameKh": "ប៊ី",
+      "ipa": "/b/",
+      "khSound": "បឹ (ប)",
+      "mouthTipKh": "បិទបបូរមាត់ទាំងពីរ រួចបញ្ចេញសំឡេងញ័រក ដូច «ប» ខ្មែរ។",
+      "word": "ball",
+      "wordKh": "បាល់",
+      "emoji": "⚽"
+    },
+    {
+      "letter": "C",
+      "lower": "c",
+      "type": "consonant",
+      "nameKh": "ស៊ី",
+      "ipa": "/k/ • /s/",
+      "khSound": "ខឹ (ក/ខ) • សឹ",
+      "mouthTipKh": "ភាគច្រើនអាន /k/ ដូច «ខឹ» (cat, cup)។ បើនៅមុខ e, i, y អាន /s/ ដូច «ស» (city)។",
+      "word": "cat",
+      "wordKh": "ឆ្មា",
+      "emoji": "🐱"
+    },
+    {
+      "letter": "D",
+      "lower": "d",
+      "type": "consonant",
+      "nameKh": "ឌី",
+      "ipa": "/d/",
+      "khSound": "ដឹ (ដ)",
+      "mouthTipKh": "ដាក់ចុងអណ្តាតប៉ះអញ្ចាញធ្មេញលើ ហើយបញ្ចេញសំឡេង ដូច «ដ» ខ្មែរ។",
+      "word": "dog",
+      "wordKh": "ឆ្កែ",
+      "emoji": "🐶"
+    },
+    {
+      "letter": "E",
+      "lower": "e",
+      "type": "vowel",
+      "nameKh": "អ៊ី",
+      "ipa": "/e/ • /iː/",
+      "khSound": "អេ (ខ្លី) • អ៊ី (វែង)",
+      "mouthTipKh": "ស្រៈខ្លី /e/ អានខ្លីៗ «អេ» (bed, pen)។ ស្រៈវែង /iː/ អាន «អ៊ី» (tree)។",
+      "word": "egg",
+      "wordKh": "ស៊ុត",
+      "emoji": "🥚",
+      "longWord": "tree",
+      "longWordKh": "ដើមឈើ",
+      "longEmoji": "🌳"
+    },
+    {
+      "letter": "F",
+      "lower": "f",
+      "type": "consonant",
+      "nameKh": "អេហ្វ",
+      "ipa": "/f/",
+      "khSound": "ហ្វឹ (ខ្យល់)",
+      "mouthTipKh": "សំឡេងពិសេស! ដាក់ធ្មេញលើប៉ះបបូរមាត់ក្រោម រួចផ្លុំខ្យល់ចេញ «ហ្វ...» (អត់ញ័រក)។",
+      "word": "fish",
+      "wordKh": "ត្រី",
+      "emoji": "🐟"
+    },
+    {
+      "letter": "G",
+      "lower": "g",
+      "type": "consonant",
+      "nameKh": "ជី",
+      "ipa": "/g/ • /dʒ/",
+      "khSound": "ហ្គឹ (ហ្គ) • ជឹ",
+      "mouthTipKh": "ភាគច្រើនអាន /g/ ដូច «ហ្គឹ» (go, girl)។ បើមុខ e, i ជួនកាលអាន «ជ» (giraffe)។",
+      "word": "goat",
+      "wordKh": "ពពែ",
+      "emoji": "🐐"
+    },
+    {
+      "letter": "H",
+      "lower": "h",
+      "type": "consonant",
+      "nameKh": "អេច",
+      "ipa": "/h/",
+      "khSound": "ហឹ (ហ)",
+      "mouthTipKh": "ផ្លុំខ្យល់ក្តៅចេញពីបំពង់កថ្នមៗ ដូច «ហ» ខ្មែរ។",
+      "word": "hat",
+      "wordKh": "មួក",
+      "emoji": "🎩"
+    },
+    {
+      "letter": "I",
+      "lower": "i",
+      "type": "vowel",
+      "nameKh": "អាយ",
+      "ipa": "/ɪ/ • /aɪ/",
+      "khSound": "អ៊ិ (ខ្លី) • អាយ (វែង)",
+      "mouthTipKh": "ស្រៈខ្លី /ɪ/ អានខ្លីកាត់ «អ៊ិ» (pig, sit)។ ស្រៈវែង /aɪ/ អាន «អាយ» (kite)។",
+      "word": "igloo",
+      "wordKh": "ផ្ទះទឹកកក",
+      "emoji": "🏔️",
+      "longWord": "kite",
+      "longWordKh": "ខ្លែង",
+      "longEmoji": "🪁"
+    },
+    {
+      "letter": "J",
+      "lower": "j",
+      "type": "consonant",
+      "nameKh": "ជេ",
+      "ipa": "/dʒ/",
+      "khSound": "ជឹ (ជ ធ្ងន់)",
+      "mouthTipKh": "ស្រួចបបូរមាត់បន្តិច រួចបញ្ចេញសំឡេង «ជឹ» ឱ្យធ្ងន់ជាង «ច»។",
+      "word": "jam",
+      "wordKh": "ដំណាប់",
+      "emoji": "🍓"
+    },
+    {
+      "letter": "K",
+      "lower": "k",
+      "type": "consonant",
+      "nameKh": "ខេ",
+      "ipa": "/k/",
+      "khSound": "ខឹ (ខ មានខ្យល់)",
+      "mouthTipKh": "លើកគល់អណ្តាតប៉ះក្រអូមមាត់ ហើយផ្លុំខ្យល់ «ខឹ» ដូច «ខ»។",
+      "word": "king",
+      "wordKh": "ស្តេច",
+      "emoji": "👑"
+    },
+    {
+      "letter": "L",
+      "lower": "l",
+      "type": "consonant",
+      "nameKh": "អែល",
+      "ipa": "/l/",
+      "khSound": "លឹ (ល)",
+      "mouthTipKh": "ដាក់ចុងអណ្តាតប៉ះអញ្ចាញធ្មេញលើជាប់ ដូច «ល» ខ្មែរ (កុំមូរអណ្តាតដូច R)។",
+      "word": "lion",
+      "wordKh": "តោ",
+      "emoji": "🦁"
+    },
+    {
+      "letter": "M",
+      "lower": "m",
+      "type": "consonant",
+      "nameKh": "អឹម",
+      "ipa": "/m/",
+      "khSound": "មឹ (ម)",
+      "mouthTipKh": "បិទបបូរមាត់ជិត ហើយបញ្ចេញសំឡេងតាមច្រមុះ ដូច «ម» ខ្មែរ។",
+      "word": "moon",
+      "wordKh": "ព្រះច័ន្ទ",
+      "emoji": "🌙"
+    },
+    {
+      "letter": "N",
+      "lower": "n",
+      "type": "consonant",
+      "nameKh": "អ៊ិន",
+      "ipa": "/n/",
+      "khSound": "នឹ (ន)",
+      "mouthTipKh": "ចុងអណ្តាតប៉ះលើអញ្ចាញធ្មេញ រួចបញ្ចេញសំឡេងតាមច្រមុះ ដូច «ន»។",
+      "word": "nest",
+      "wordKh": "សំបុកចាប",
+      "emoji": "🪺"
+    },
+    {
+      "letter": "O",
+      "lower": "o",
+      "type": "vowel",
+      "nameKh": "អូ",
+      "ipa": "/ɒ/ • /oʊ/",
+      "khSound": "អ (ខ្លី) • អូ (វែង)",
+      "mouthTipKh": "ស្រៈខ្លី /ɒ/ បើកមាត់មូលអាន «អ» (dog, box)។ ស្រៈវែង /oʊ/ អាន «អូ» (boat)។",
+      "word": "octopus",
+      "wordKh": "មឹកយក្ស",
+      "emoji": "🐙",
+      "longWord": "boat",
+      "longWordKh": "ទូក",
+      "longEmoji": "⛵"
+    },
+    {
+      "letter": "P",
+      "lower": "p",
+      "type": "consonant",
+      "nameKh": "ភី",
+      "ipa": "/p/",
+      "khSound": "ផឹ (ផ ផ្លុំខ្យល់)",
+      "mouthTipKh": "បិទបបូរមាត់ រួចផ្ទុះខ្យល់ចេញខ្លាំង «ផឹ» (ខុសពី B ដែលញ័រក)។",
+      "word": "pig",
+      "wordKh": "ជ្រូក",
+      "emoji": "🐷"
+    },
+    {
+      "letter": "Q",
+      "lower": "q",
+      "type": "consonant",
+      "nameKh": "ឃ្យូ",
+      "ipa": "/kw/",
+      "khSound": "ឃ្វឹ (ក្វ)",
+      "mouthTipKh": "អក្សរ Q ស្ទើរតែតែងតែដើរគូជាមួយ U (qu) អានថា «ឃ្វឹ» (queen)។",
+      "word": "queen",
+      "wordKh": "ម្ចាស់ក្សត្រី",
+      "emoji": "👸"
+    },
+    {
+      "letter": "R",
+      "lower": "r",
+      "type": "consonant",
+      "nameKh": "អា",
+      "ipa": "/r/",
+      "khSound": "រឹ (មូរអណ្តាត)",
+      "mouthTipKh": "សំខាន់! មូរចុងអណ្តាតថយក្រោយបន្តិច **កុំឱ្យប៉ះក្រអូមមាត់** (ខុសពី L)។",
+      "word": "rain",
+      "wordKh": "ភ្លៀង",
+      "emoji": "🌧️"
+    },
+    {
+      "letter": "S",
+      "lower": "s",
+      "type": "consonant",
+      "nameKh": "អេស",
+      "ipa": "/s/",
+      "khSound": "សឹ (ស ខ្យល់ពស់)",
+      "mouthTipKh": "ខាំធ្មេញស្រាលៗ រួចផ្លុំខ្យល់ដូចសំឡេងពស់ «ស៊្ស...»។",
+      "word": "sun",
+      "wordKh": "ព្រះអាទិត្យ",
+      "emoji": "☀️"
+    },
+    {
+      "letter": "T",
+      "lower": "t",
+      "type": "consonant",
+      "nameKh": "ធី",
+      "ipa": "/t/",
+      "khSound": "ធឹ (ថ/ទ ខ្យល់)",
+      "mouthTipKh": "ចុងអណ្តាតប៉ះលើធ្មេញ រួចផ្ទុះខ្យល់ «ធឹ» — នៅចុងពាក្យកុំភ្លេចបញ្ចេញសំឡេង -t!",
+      "word": "tiger",
+      "wordKh": "ខ្លា",
+      "emoji": "🐯"
+    },
+    {
+      "letter": "U",
+      "lower": "u",
+      "type": "vowel",
+      "nameKh": "យូ",
+      "ipa": "/ʌ/ • /juː/",
+      "khSound": "អាក់ (ខ្លី) • យូ (វែង)",
+      "mouthTipKh": "ស្រៈខ្លី /ʌ/ អានខ្លីៗ «អាក់/អឹ» (sun, cup, bus)។ ស្រៈវែងអាន «យូ» (cube)។",
+      "word": "umbrella",
+      "wordKh": "ឆត្រ",
+      "emoji": "☂️",
+      "longWord": "cube",
+      "longWordKh": "គូប",
+      "longEmoji": "🧊"
+    },
+    {
+      "letter": "V",
+      "lower": "v",
+      "type": "consonant",
+      "nameKh": "វី",
+      "ipa": "/v/",
+      "khSound": "វឹ (ធ្មេញប៉ះបបូរមាត់)",
+      "mouthTipKh": "សំឡេងពិសេស! ដាក់ធ្មេញលើប៉ះបបូរមាត់ក្រោមដូច F តែ **ញ័រក** (កុំអានដូច W)។",
+      "word": "van",
+      "wordKh": "ឡានវ៉ែន",
+      "emoji": "🚐"
+    },
+    {
+      "letter": "W",
+      "lower": "w",
+      "type": "consonant",
+      "nameKh": "ដាប់ប៊លយូ",
+      "ipa": "/w/",
+      "khSound": "វឹ (ស្រួចបបូរមាត់)",
+      "mouthTipKh": "ស្រួចបបូរមាត់មូលដូចអាន «អ៊ូ» រួចបើកចេញ (ធ្មេញមិនប៉ះបបូរមាត់ដូច V ទេ)។",
+      "word": "water",
+      "wordKh": "ទឹក",
+      "emoji": "💧"
+    },
+    {
+      "letter": "X",
+      "lower": "x",
+      "type": "consonant",
+      "nameKh": "អិច",
+      "ipa": "/ks/",
+      "khSound": "ក់សឹ (ក្ស)",
+      "mouthTipKh": "ចុងពាក្យអានផ្សំ /k/ + /s/ ថា «ក់សឹ» ដូចក្នុងពាក្យ box, fox។",
+      "word": "box",
+      "wordKh": "ប្រអប់",
+      "emoji": "📦"
+    },
+    {
+      "letter": "Y",
+      "lower": "y",
+      "type": "consonant",
+      "nameKh": "វ៉ាយ",
+      "ipa": "/j/",
+      "khSound": "យឹ (យ)",
+      "mouthTipKh": "ដើមពាក្យអាន «យឹ» (yes, yellow)។ ចុងពាក្យខ្លះអានជាស្រៈ /i/ ឬ /aɪ/ (happy, sky)។",
+      "word": "yellow",
+      "wordKh": "ពណ៌លឿង",
+      "emoji": "💛"
+    },
+    {
+      "letter": "Z",
+      "lower": "z",
+      "type": "consonant",
+      "nameKh": "ហ្ស៊ី / ហ្សិត",
+      "ipa": "/z/",
+      "khSound": "ហ្សឹ (សំឡេងឃ្មុំ)",
+      "mouthTipKh": "សំឡេងពិសេស! ដូច S តែ **ញ័រកខ្លាំងដូចសំឡេងឃ្មុំហើរ** «ហ្ស៊្ស...» (zoo, zebra)។",
+      "word": "zebra",
+      "wordKh": "សេះបង្កង់",
+      "emoji": "🦓"
+    }
+  ],
+  "wordFamilies": [
+    {
+      "id": "at",
+      "ending": "-at",
+      "vowel": "a",
+      "khPattern": "អ៊ែត (/æt/)",
+      "tipKh": "រៀនផ្សំស្រៈខ្លី a (/æ/) + ចុង -t (/t/) — ចេះតែ -at អានបានភ្លាម ៥ ពាក្យ!",
+      "words": [
+        {
+          "w": "cat",
+          "parts": [
+            "c",
+            "a",
+            "t"
+          ],
+          "khParts": [
+            "ខឹ /k/",
+            "អ៊ែ /æ/",
+            "ធឹ /t/"
+          ],
+          "ipa": "/kæt/",
+          "kh": "ឆ្មា",
+          "emoji": "🐱"
+        },
+        {
+          "w": "bat",
+          "parts": [
+            "b",
+            "a",
+            "t"
+          ],
+          "khParts": [
+            "បឹ /b/",
+            "អ៊ែ /æ/",
+            "ធឹ /t/"
+          ],
+          "ipa": "/bæt/",
+          "kh": "ប្រចៀវ",
+          "emoji": "🦇"
+        },
+        {
+          "w": "hat",
+          "parts": [
+            "h",
+            "a",
+            "t"
+          ],
+          "khParts": [
+            "ហឹ /h/",
+            "អ៊ែ /æ/",
+            "ធឹ /t/"
+          ],
+          "ipa": "/hæt/",
+          "kh": "មួក",
+          "emoji": "🎩"
+        },
+        {
+          "w": "mat",
+          "parts": [
+            "m",
+            "a",
+            "t"
+          ],
+          "khParts": [
+            "មឹ /m/",
+            "អ៊ែ /æ/",
+            "ធឹ /t/"
+          ],
+          "ipa": "/mæt/",
+          "kh": "កន្ទេលជូតជើង",
+          "emoji": "🧶"
+        },
+        {
+          "w": "rat",
+          "parts": [
+            "r",
+            "a",
+            "t"
+          ],
+          "khParts": [
+            "រឹ /r/",
+            "អ៊ែ /æ/",
+            "ធឹ /t/"
+          ],
+          "ipa": "/ræt/",
+          "kh": "កណ្តុរ",
+          "emoji": "🐀"
+        }
+      ]
+    },
+    {
+      "id": "an",
+      "ending": "-an",
+      "vowel": "a",
+      "khPattern": "អ៊ែន (/æn/)",
+      "tipKh": "ស្រៈខ្លី a (/æ/) + ចុង -n (/n/) ដាក់ចុងអណ្តាតប៉ះលើពេលបញ្ចប់។",
+      "words": [
+        {
+          "w": "can",
+          "parts": [
+            "c",
+            "a",
+            "n"
+          ],
+          "khParts": [
+            "ខឹ /k/",
+            "អ៊ែ /æ/",
+            "នឹ /n/"
+          ],
+          "ipa": "/kæn/",
+          "kh": "កំប៉ុង / អាច",
+          "emoji": "🥫"
+        },
+        {
+          "w": "fan",
+          "parts": [
+            "f",
+            "a",
+            "n"
+          ],
+          "khParts": [
+            "ហ្វឹ /f/",
+            "អ៊ែ /æ/",
+            "នឹ /n/"
+          ],
+          "ipa": "/fæn/",
+          "kh": "កង្ហារ",
+          "emoji": "🪭"
+        },
+        {
+          "w": "man",
+          "parts": [
+            "m",
+            "a",
+            "n"
+          ],
+          "khParts": [
+            "មឹ /m/",
+            "អ៊ែ /æ/",
+            "នឹ /n/"
+          ],
+          "ipa": "/mæn/",
+          "kh": "បុរស",
+          "emoji": "👨"
+        },
+        {
+          "w": "pan",
+          "parts": [
+            "p",
+            "a",
+            "n"
+          ],
+          "khParts": [
+            "ផឹ /p/",
+            "អ៊ែ /æ/",
+            "នឹ /n/"
+          ],
+          "ipa": "/pæn/",
+          "kh": "ខ្ទះ",
+          "emoji": "🍳"
+        },
+        {
+          "w": "van",
+          "parts": [
+            "v",
+            "a",
+            "n"
+          ],
+          "khParts": [
+            "វឹ /v/",
+            "អ៊ែ /æ/",
+            "នឹ /n/"
+          ],
+          "ipa": "/væn/",
+          "kh": "ឡានវ៉ែន",
+          "emoji": "🚐"
+        }
+      ]
+    },
+    {
+      "id": "ed",
+      "ending": "-ed / -en",
+      "vowel": "e",
+      "khPattern": "អេដ / អេន (/ed/, /en/)",
+      "tipKh": "ស្រៈខ្លី e អានខ្លី «អេ» កុំអូសវែង — ហើយបញ្ចេញចុង -d ឬ -n ឱ្យច្បាស់។",
+      "words": [
+        {
+          "w": "bed",
+          "parts": [
+            "b",
+            "e",
+            "d"
+          ],
+          "khParts": [
+            "បឹ /b/",
+            "អេ /e/",
+            "ដឹ /d/"
+          ],
+          "ipa": "/bed/",
+          "kh": "គ្រែ",
+          "emoji": "🛏️"
+        },
+        {
+          "w": "red",
+          "parts": [
+            "r",
+            "e",
+            "d"
+          ],
+          "khParts": [
+            "រឹ /r/",
+            "អេ /e/",
+            "ដឹ /d/"
+          ],
+          "ipa": "/red/",
+          "kh": "ពណ៌ក្រហម",
+          "emoji": "🔴"
+        },
+        {
+          "w": "pen",
+          "parts": [
+            "p",
+            "e",
+            "n"
+          ],
+          "khParts": [
+            "ផឹ /p/",
+            "អេ /e/",
+            "នឹ /n/"
+          ],
+          "ipa": "/pen/",
+          "kh": "ប៊ិក",
+          "emoji": "🖊️"
+        },
+        {
+          "w": "hen",
+          "parts": [
+            "h",
+            "e",
+            "n"
+          ],
+          "khParts": [
+            "ហឹ /h/",
+            "អេ /e/",
+            "នឹ /n/"
+          ],
+          "ipa": "/hen/",
+          "kh": "មេមាន់",
+          "emoji": "🐔"
+        },
+        {
+          "w": "ten",
+          "parts": [
+            "t",
+            "e",
+            "n"
+          ],
+          "khParts": [
+            "ធឹ /t/",
+            "អេ /e/",
+            "នឹ /n/"
+          ],
+          "ipa": "/ten/",
+          "kh": "លេខ ១០",
+          "emoji": "🔟"
+        }
+      ]
+    },
+    {
+      "id": "ig",
+      "ending": "-ig / -it",
+      "vowel": "i",
+      "khPattern": "អ៊ិហ្គ / អ៊ិត (/ɪg/, /ɪt/)",
+      "tipKh": "ស្រៈខ្លី i អានខ្លីកាត់ «អ៊ិ» (ខុសពី ee ដែលអាន «អ៊ី» វែង)។",
+      "words": [
+        {
+          "w": "pig",
+          "parts": [
+            "p",
+            "i",
+            "g"
+          ],
+          "khParts": [
+            "ផឹ /p/",
+            "អ៊ិ /ɪ/",
+            "ហ្គឹ /g/"
+          ],
+          "ipa": "/pɪg/",
+          "kh": "ជ្រូក",
+          "emoji": "🐷"
+        },
+        {
+          "w": "big",
+          "parts": [
+            "b",
+            "i",
+            "g"
+          ],
+          "khParts": [
+            "បឹ /b/",
+            "អ៊ិ /ɪ/",
+            "ហ្គឹ /g/"
+          ],
+          "ipa": "/bɪg/",
+          "kh": "ធំ",
+          "emoji": "🐘"
+        },
+        {
+          "w": "sit",
+          "parts": [
+            "s",
+            "i",
+            "t"
+          ],
+          "khParts": [
+            "សឹ /s/",
+            "អ៊ិ /ɪ/",
+            "ធឹ /t/"
+          ],
+          "ipa": "/sɪt/",
+          "kh": "អង្គុយ",
+          "emoji": "🪑"
+        },
+        {
+          "w": "kit",
+          "parts": [
+            "k",
+            "i",
+            "t"
+          ],
+          "khParts": [
+            "ខឹ /k/",
+            "អ៊ិ /ɪ/",
+            "ធឹ /t/"
+          ],
+          "ipa": "/kɪt/",
+          "kh": "ប្រអប់ឧបករណ៍",
+          "emoji": "🧰"
+        },
+        {
+          "w": "six",
+          "parts": [
+            "s",
+            "i",
+            "x"
+          ],
+          "khParts": [
+            "សឹ /s/",
+            "អ៊ិ /ɪ/",
+            "ក់សឹ /ks/"
+          ],
+          "ipa": "/sɪks/",
+          "kh": "លេខ ៦",
+          "emoji": "6️⃣"
+        }
+      ]
+    },
+    {
+      "id": "og",
+      "ending": "-og / -ox",
+      "vowel": "o",
+      "khPattern": "អហ្គ / អក់សឹ (/ɒg/, /ɒks/)",
+      "tipKh": "ស្រៈខ្លី o បើកមាត់មូលអាន «អ» ដូចក្នុង dog, box, fox។",
+      "words": [
+        {
+          "w": "dog",
+          "parts": [
+            "d",
+            "o",
+            "g"
+          ],
+          "khParts": [
+            "ដឹ /d/",
+            "អ /ɒ/",
+            "ហ្គឹ /g/"
+          ],
+          "ipa": "/dɒg/",
+          "kh": "ឆ្កែ",
+          "emoji": "🐶"
+        },
+        {
+          "w": "log",
+          "parts": [
+            "l",
+            "o",
+            "g"
+          ],
+          "khParts": [
+            "លឹ /l/",
+            "អ /ɒ/",
+            "ហ្គឹ /g/"
+          ],
+          "ipa": "/lɒg/",
+          "kh": "កំណាត់ឈើ",
+          "emoji": "🪵"
+        },
+        {
+          "w": "hop",
+          "parts": [
+            "h",
+            "o",
+            "p"
+          ],
+          "khParts": [
+            "ហឹ /h/",
+            "អ /ɒ/",
+            "ផឹ /p/"
+          ],
+          "ipa": "/hɒp/",
+          "kh": "លោតកង្កែប",
+          "emoji": "🐇"
+        },
+        {
+          "w": "box",
+          "parts": [
+            "b",
+            "o",
+            "x"
+          ],
+          "khParts": [
+            "បឹ /b/",
+            "អ /ɒ/",
+            "ក់សឹ /ks/"
+          ],
+          "ipa": "/bɒks/",
+          "kh": "ប្រអប់",
+          "emoji": "📦"
+        },
+        {
+          "w": "fox",
+          "parts": [
+            "f",
+            "o",
+            "x"
+          ],
+          "khParts": [
+            "ហ្វឹ /f/",
+            "អ /ɒ/",
+            "ក់សឹ /ks/"
+          ],
+          "ipa": "/fɒks/",
+          "kh": "កញ្ជ្រោង",
+          "emoji": "🦊"
+        }
+      ]
+    },
+    {
+      "id": "un",
+      "ending": "-un / -us",
+      "vowel": "u",
+      "khPattern": "អាន់ / អាស់ (/ʌn/, /ʌs/)",
+      "tipKh": "ស្រៈខ្លី u អាន «អាក់/អឹ» មិនមែនអាន «អ៊ូ» ទេ (sun = សាន់, bus = បាស់)!",
+      "words": [
+        {
+          "w": "sun",
+          "parts": [
+            "s",
+            "u",
+            "n"
+          ],
+          "khParts": [
+            "សឹ /s/",
+            "អាក់ /ʌ/",
+            "នឹ /n/"
+          ],
+          "ipa": "/sʌn/",
+          "kh": "ព្រះអាទិត្យ",
+          "emoji": "☀️"
+        },
+        {
+          "w": "run",
+          "parts": [
+            "r",
+            "u",
+            "n"
+          ],
+          "khParts": [
+            "រឹ /r/",
+            "អាក់ /ʌ/",
+            "នឹ /n/"
+          ],
+          "ipa": "/rʌn/",
+          "kh": "រត់",
+          "emoji": "🏃"
+        },
+        {
+          "w": "fun",
+          "parts": [
+            "f",
+            "u",
+            "n"
+          ],
+          "khParts": [
+            "ហ្វឹ /f/",
+            "អាក់ /ʌ/",
+            "នឹ /n/"
+          ],
+          "ipa": "/fʌn/",
+          "kh": "សប្បាយ",
+          "emoji": "🎉"
+        },
+        {
+          "w": "bus",
+          "parts": [
+            "b",
+            "u",
+            "s"
+          ],
+          "khParts": [
+            "បឹ /b/",
+            "អាក់ /ʌ/",
+            "សឹ /s/"
+          ],
+          "ipa": "/bʌs/",
+          "kh": "ឡានក្រុង",
+          "emoji": "🚌"
+        },
+        {
+          "w": "cup",
+          "parts": [
+            "c",
+            "u",
+            "p"
+          ],
+          "khParts": [
+            "ខឹ /k/",
+            "អាក់ /ʌ/",
+            "ផឹ /p/"
+          ],
+          "ipa": "/kʌp/",
+          "kh": "ពែង",
+          "emoji": "☕"
+        }
+      ]
+    }
+  ],
+  "digraphs": [
+    {
+      "pat": "sh",
+      "ipa": "/ʃ/",
+      "khSound": "ស៊្ស (ស្រួចមាត់ដូចឱ្យស្ងាត់)",
+      "word": "ship",
+      "wordKh": "កប៉ាល់",
+      "emoji": "🚢",
+      "tipKh": "ស្រួចបបូរមាត់ រួចផ្លុំខ្យល់ «ស៊្ស!» ដូចពេលប្រាប់ឱ្យស្ងាត់។"
+    },
+    {
+      "pat": "ch",
+      "ipa": "/tʃ/",
+      "khSound": "ឆឹ (មានខ្យល់ខ្លាំង)",
+      "word": "chair",
+      "wordKh": "កៅអី",
+      "emoji": "🪑",
+      "tipKh": "ដាក់អណ្តាតប៉ះក្រអូមមាត់ រួចផ្ទុះខ្យល់ «ឆឹ»។"
+    },
+    {
+      "pat": "th (ខ្យល់)",
+      "ipa": "/θ/",
+      "khSound": "ធឹ-ស៊្ស (លៀនអណ្តាត)",
+      "word": "think",
+      "wordKh": "គិត",
+      "emoji": "💭",
+      "tipKh": "លៀនចុងអណ្តាតបន្តិចនៅចន្លោះធ្មេញ រួចផ្លុំខ្យល់ (អត់ញ័រក)។"
+    },
+    {
+      "pat": "th (ញ័រ)",
+      "ipa": "/ð/",
+      "khSound": "ដឹ-ហ្ស (លៀនអណ្តាតញ័រ)",
+      "word": "this",
+      "wordKh": "នេះ",
+      "emoji": "👉",
+      "tipKh": "លៀនចុងអណ្តាតនៅចន្លោះធ្មេញដូចគ្នា តែញ័របំពង់ក (this, that, the)។"
+    },
+    {
+      "pat": "ph",
+      "ipa": "/f/",
+      "khSound": "ហ្វឹ (ដូច F)",
+      "word": "phone",
+      "wordKh": "ទូរសព្ទ",
+      "emoji": "📱",
+      "tipKh": "p + h ផ្គួបគ្នា អានដូចអក្សរ F (/f/) តែម្តង!"
+    },
+    {
+      "pat": "ng",
+      "ipa": "/ŋ/",
+      "khSound": "ងឹ (ង ចុងពាក្យ)",
+      "word": "king",
+      "wordKh": "ស្តេច",
+      "emoji": "👑",
+      "tipKh": "បញ្ចេញសំឡេង «ង» តាមច្រមុះ ដូចពាក្យខ្មែរ «បង, កុង»។"
+    }
+  ],
+  "blends": [
+    {
+      "pat": "bl",
+      "word": "blue",
+      "wordKh": "ពណ៌ខៀវ",
+      "emoji": "🔵",
+      "tipKh": "ផ្សំ /b/ + /l/ លឿនជាប់គ្នា «ប្ល៊ូ»"
+    },
+    {
+      "pat": "st",
+      "word": "star",
+      "wordKh": "ផ្កាយ",
+      "emoji": "⭐",
+      "tipKh": "ផ្សំ /s/ + /t/ ថា «ស្តា» (កុំបំបែកជា ស៊ឹ-តា)"
+    },
+    {
+      "pat": "tr",
+      "word": "tree",
+      "wordKh": "ដើមឈើ",
+      "emoji": "🌳",
+      "tipKh": "ផ្សំ /t/ + /r/ មូរអណ្តាតថា «ទ្រី»"
+    },
+    {
+      "pat": "fr",
+      "word": "frog",
+      "wordKh": "កង្កែប",
+      "emoji": "🐸",
+      "tipKh": "ផ្សំ /f/ + /r/ ថា «ហ្វ្រហ្គ»"
+    },
+    {
+      "pat": "pl",
+      "word": "play",
+      "wordKh": "លេង",
+      "emoji": "🎮",
+      "tipKh": "ផ្សំ /p/ + /l/ ថា «ផ្លេ»"
+    },
+    {
+      "pat": "cr",
+      "word": "crab",
+      "wordKh": "ក្តាម",
+      "emoji": "🦀",
+      "tipKh": "ផ្សំ /k/ + /r/ ថា «ក្រែប»"
+    }
+  ],
+  "magicE": [
+    {
+      "shortW": "cap",
+      "shortIpa": "/kæp/",
+      "shortKh": "មួកកាតឹប",
+      "shortEmoji": "🧢",
+      "longW": "cape",
+      "longIpa": "/keɪp/",
+      "longKh": "អាវឃ្លុំវីរបុរស",
+      "longEmoji": "🦸",
+      "ruleKh": "ថែម e ចុងពាក្យ → a ប្តូរពី «អ៊ែ» ទៅជា «អេ» (e មិនបញ្ចេញសំឡេង)"
+    },
+    {
+      "shortW": "kit",
+      "shortIpa": "/kɪt/",
+      "shortKh": "ប្រអប់ឧបករណ៍",
+      "shortEmoji": "🧰",
+      "longW": "kite",
+      "longIpa": "/kaɪt/",
+      "longKh": "ខ្លែង",
+      "longEmoji": "🪁",
+      "ruleKh": "ថែម e ចុងពាក្យ → i ប្តូរពី «អ៊ិ» ទៅជា «អាយ»"
+    },
+    {
+      "shortW": "hop",
+      "shortIpa": "/hɒp/",
+      "shortKh": "លោត",
+      "shortEmoji": "🐇",
+      "longW": "hope",
+      "longIpa": "/hoʊp/",
+      "longKh": "ក្តីសង្ឃឹម",
+      "longEmoji": "✨",
+      "ruleKh": "ថែម e ចុងពាក្យ → o ប្តូរពី «អ» ទៅជា «អូ»"
+    },
+    {
+      "shortW": "tub",
+      "shortIpa": "/tʌb/",
+      "shortKh": "អាងងូតទឹក",
+      "shortEmoji": "🛁",
+      "longW": "tube",
+      "longIpa": "/tuːb/",
+      "longKh": "បំពង់",
+      "longEmoji": "🧪",
+      "ruleKh": "ថែម e ចុងពាក្យ → u ប្តូរពី «អាក់» ទៅជា «អ៊ូ/យូ»"
+    }
+  ],
+  "vowelTeams": [
+    {
+      "pat": "ee / ea",
+      "ipa": "/iː/",
+      "khSound": "អ៊ី (វែង)",
+      "word": "see",
+      "wordKh": "មើលឃើញ",
+      "word2": "tea",
+      "word2Kh": "តែ",
+      "emoji": "👀",
+      "tipKh": "ស្រៈ ២ ដើរជាមួយគ្នា ភាគច្រើនអានសំឡេងស្រៈទី ១ វែង (see, tea)។"
+    },
+    {
+      "pat": "oo",
+      "ipa": "/ʊ/ • /uː/",
+      "khSound": "អ៊ុ (ខ្លី) • អ៊ូ (វែង)",
+      "word": "book",
+      "wordKh": "សៀវភៅ",
+      "word2": "moon",
+      "word2Kh": "ព្រះច័ន្ទ",
+      "emoji": "📖",
+      "tipKh": "oo អាចខ្លី (book) ឬវែង (moon) — ចុចស្តាប់ប្រៀបធៀប!"
+    },
+    {
+      "pat": "ai / ay",
+      "ipa": "/eɪ/",
+      "khSound": "អេ (វែង)",
+      "word": "rain",
+      "wordKh": "ភ្លៀង",
+      "word2": "play",
+      "word2Kh": "លេង",
+      "emoji": "🌧️",
+      "tipKh": "ai នៅកណ្តាលពាក្យ (rain) • ay នៅចុងពាក្យ (play)។"
+    },
+    {
+      "pat": "oa",
+      "ipa": "/oʊ/",
+      "khSound": "អូ (វែង)",
+      "word": "boat",
+      "wordKh": "ទូក",
+      "word2": "goat",
+      "word2Kh": "ពពែ",
+      "emoji": "⛵",
+      "tipKh": "o + a ផ្សំគ្នាអាន «អូ» វែងដូច boat, goat, coat។"
+    }
+  ],
+  "endingSounds": [
+    {
+      "end": "-t",
+      "word": "cat",
+      "ipa": "/kæt/",
+      "kh": "ឆ្មា",
+      "emoji": "🐱",
+      "tipKh": "បញ្ចេញខ្យល់ «ធឹ» ស្រាលៗនៅចុងពាក្យ (ca-t) កុំអានកាត់ជា ca!"
+    },
+    {
+      "end": "-d",
+      "word": "bed",
+      "ipa": "/bed/",
+      "kh": "គ្រែ",
+      "emoji": "🛏️",
+      "tipKh": "ដាក់អណ្តាតបញ្ចប់ដោយ «ដឹ» (be-d) កុំឱ្យច្រឡំជាពាក្យ bet!"
+    },
+    {
+      "end": "-s",
+      "word": "bus",
+      "ipa": "/bʌs/",
+      "kh": "ឡានក្រុង",
+      "emoji": "🚌",
+      "tipKh": "ផ្លុំខ្យល់ «ស៊្ស» នៅចុងពាក្យឱ្យច្បាស់ (bu-s)។"
+    },
+    {
+      "end": "-k",
+      "word": "book",
+      "ipa": "/bʊk/",
+      "kh": "សៀវភៅ",
+      "emoji": "📖",
+      "tipKh": "បញ្ចប់ដោយខ្យល់ «ខឹ» ស្រាលៗ (boo-k) ទើបស្តាប់ច្បាស់ដូចជនជាតិដើម។"
+    },
+    {
+      "end": "-p",
+      "word": "cup",
+      "ipa": "/kʌp/",
+      "kh": "ពែង",
+      "emoji": "☕",
+      "tipKh": "បិទបបូរមាត់រួចផ្ទុះខ្យល់ «ផឹ» ស្រាលៗនៅចុងពាក្យ (cu-p)។"
+    },
+    {
+      "end": "-l",
+      "word": "ball",
+      "ipa": "/bɔːl/",
+      "kh": "បាល់",
+      "emoji": "⚽",
+      "tipKh": "លើកចុងអណ្តាតប៉ះអញ្ចាញធ្មេញលើពេលចប់ពាក្យ (ba-ll)។"
+    },
+    {
+      "end": "-n",
+      "word": "sun",
+      "ipa": "/sʌn/",
+      "kh": "ព្រះអាទិត្យ",
+      "emoji": "☀️",
+      "tipKh": "បញ្ចប់សំឡេង «ន» តាមច្រមុះឱ្យពេញលេញ (su-n)។"
+    }
+  ],
+  "sightWords": [
+    {
+      "w": "the",
+      "ipa": "/ðə/ • /ðiː/",
+      "kh": "នោះ (ពាក្យនាំមុខនាម)",
+      "tipKh": "ពាក្យប្រើញឹកញាប់បំផុតក្នុងភាសាអង់គ្លេស!"
+    },
+    {
+      "w": "said",
+      "ipa": "/sed/",
+      "kh": "បាននិយាយ",
+      "tipKh": "សរសេរ ai តែអានខ្លីថា «សិត» (/sed/) — ត្រូវចាំ!"
+    },
+    {
+      "w": "was",
+      "ipa": "/wɒz/",
+      "kh": "គឺជា (អតីតកាល)",
+      "tipKh": "អាន «វ៉ស» មិនមែន «វ៉ាស» ទេ។"
+    },
+    {
+      "w": "you",
+      "ipa": "/juː/",
+      "kh": "អ្នក / បង / អូន",
+      "tipKh": "អានថា «យូ» ងាយចាំបំផុត។"
+    },
+    {
+      "w": "one",
+      "ipa": "/wʌn/",
+      "kh": "លេខ ១",
+      "tipKh": "សរសេរ o តែអានឡើងសំឡេង «វ៉ាន់» (/wʌn/)!"
+    },
+    {
+      "w": "two",
+      "ipa": "/tuː/",
+      "kh": "លេខ ២",
+      "tipKh": "អក្សរ w ស្ងាត់មិនអានទេ — អានត្រឹម «ធូ» (/tuː/)។"
+    },
+    {
+      "w": "come",
+      "ipa": "/kʌm/",
+      "kh": "មក",
+      "tipKh": "ទោះមាន e ចុង តែអានខ្លី «ខាំ» (/kʌm/)។"
+    },
+    {
+      "w": "friend",
+      "ipa": "/frend/",
+      "kh": "មិត្តភក្តិ",
+      "tipKh": "អក្សរ i ស្ងាត់ — អានថា «ហ្វ្រេនដ៍» (/frend/)។"
+    },
+    {
+      "w": "have",
+      "ipa": "/hæv/",
+      "kh": "មាន",
+      "tipKh": "អានស្រៈខ្លី «ហ៊ែវ» មិនអាន «ហេវ» ទេ។"
+    },
+    {
+      "w": "they",
+      "ipa": "/ðeɪ/",
+      "kh": "ពួកគេ",
+      "tipKh": "អាន «ដេ» ដោយលៀនអណ្តាតបន្តិចត្រង់ th។"
+    },
+    {
+      "w": "where",
+      "ipa": "/weər/",
+      "kh": "នៅឯណា",
+      "tipKh": "អាន «វែរ» ប្រើសម្រាប់សួររកទីកន្លែង។"
+    },
+    {
+      "w": "here",
+      "ipa": "/hɪər/",
+      "kh": "នៅទីនេះ",
+      "tipKh": "អាន «ហៀរ» ផ្ទុយពី there (នៅទីនោះ)។"
+    },
+    {
+      "w": "what",
+      "ipa": "/wɒt/",
+      "kh": "អ្វី",
+      "tipKh": "អាន «វ៉ត់» ប្រើសួររកវត្ថុ ឬរឿងរ៉ាវ។"
+    },
+    {
+      "w": "does",
+      "ipa": "/dʌz/",
+      "kh": "ធ្វើ (សម្រាប់ he/she/it)",
+      "tipKh": "អាន «ដាស់ហ្ស» មិនមែន «ដូស» ទេ!"
+    },
+    {
+      "w": "could",
+      "ipa": "/kʊd/",
+      "kh": "អាច (គួរសម/អតីត)",
+      "tipKh": "អក្សរ l ស្ងាត់ — អានថា «ឃុដ» (/kʊd/)។"
+    },
+    {
+      "w": "people",
+      "ipa": "/ˈpiːpəl/",
+      "kh": "មនុស្ស / ប្រជាជន",
+      "tipKh": "អាន «ភីផូល» — អក្សរ o ស្ងាត់មិនអានទេ។"
+    }
+  ]
+}

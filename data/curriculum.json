@@ -1,0 +1,562 @@
+{
+  "version": "1.0.0",
+  "edition": "2027",
+  "levels": [
+    { "id": "A1", "name": "Beginner", "kh": "កម្រិតដំបូង", "desc": "មូលដ្ឋានគ្រឹះ ពាក្យប្រចាំថ្ងៃ និងកាលបច្ចុប្បន្ន" },
+    { "id": "A2", "name": "Elementary", "kh": "កម្រិតមូលដ្ឋាន", "desc": "អតីតកាល អនាគតកាល ការប្រៀបធៀប និង Modals" },
+    { "id": "B1", "name": "Intermediate", "kh": "កម្រិតមធ្យម", "desc": "កាលបរិបូរណ៍ កម្មវាចក ប្រយោគលក្ខខណ្ឌ និង V-ing/to V" },
+    { "id": "B2", "name": "Upper-Int", "kh": "កម្រិតមធ្យមខ្ពស់", "desc": "កាលទាំង ១២ ពេញលេញ កថាសាស្រ្តប្រយោល និង Relative Clauses" },
+    { "id": "C1", "name": "Advanced", "kh": "កម្រិតខ្ពស់", "desc": "ប្រយោគលក្ខខណ្ឌលាយ Phrasal Verbs និង Collocations" },
+    { "id": "C2", "name": "Proficiency", "kh": "កម្រិតស្ទាត់ជំនាញ", "desc": "Inversion, Subjunctive និង Cleft Sentences ថ្នាក់អាជីព" }
+  ],
+  "tenses12": [
+    { "group": "Present (បច្ចុប្បន្ន)", "name": "Present Simple", "kh": "បច្ចុប្បន្នកាលធម្មតា", "formula": "S + V1 (s/es)", "example": "She studies English every day.", "ipa": "/ʃiː ˈstʌdiz ˈɪŋɡlɪʃ ˈevri deɪ/", "trans": "នាងរៀនភាសាអង់គ្លេសជារៀងរាល់ថ្ងៃ។", "lessonId": "a1-present-simple" },
+    { "group": "Present (បច្ចុប្បន្ន)", "name": "Present Continuous", "kh": "បច្ចុប្បន្នកាលកំពុងបន្ត", "formula": "S + am/is/are + V-ing", "example": "I am learning grammar right now.", "ipa": "/aɪ æm ˈlɜːrnɪŋ ˈɡræmər raɪt naʊ/", "trans": "ខ្ញុំកំពុងរៀនវេយ្យាករណ៍នៅពេលឥឡូវនេះ។", "lessonId": "a1-present-cont" },
+    { "group": "Present (បច្ចុប្បន្ន)", "name": "Present Perfect", "kh": "បច្ចុប្បន្នកាលបរិបូរណ៍", "formula": "S + have/has + V3", "example": "They have visited Angkor Wat twice.", "ipa": "/ðeɪ hæv ˈvɪzɪtɪd ˈæŋkɔːr wɑːt twaɪs/", "trans": "ពួកគេបានទៅទស្សនាអង្គរវត្តពីរដងហើយ។", "lessonId": "b1-present-perfect" },
+    { "group": "Present (បច្ចុប្បន្ន)", "name": "Present Perfect Cont.", "kh": "បច្ចុប្បន្នកាលបរិបូរណ៍កំពុងបន្ត", "formula": "S + have/has + been + V-ing", "example": "He has been working here for five years.", "ipa": "/hiː hæz biːn ˈwɜːrkɪŋ hɪər fɔːr faɪv jɪərz/", "trans": "គាត់បាននឹងកំពុងធ្វើការនៅទីនេះអស់រយៈពេល ៥ ឆ្នាំហើយ។", "lessonId": "b1-present-perf-cont" },
+    { "group": "Past (អតីតកាល)", "name": "Past Simple", "kh": "អតីតកាលធម្មតា", "formula": "S + V2 (ed / irregular)", "example": "We finished the project yesterday.", "ipa": "/wiː ˈfɪnɪʃt ðə ˈprɑːdʒekt ˈjestərdeɪ/", "trans": "ពួកយើងបានបញ្ចប់គម្រោងកាលពីម្សិលមិញ។", "lessonId": "a2-past-simple" },
+    { "group": "Past (អតីតកាល)", "name": "Past Continuous", "kh": "អតីតកាលកំពុងបន្ត", "formula": "S + was/were + V-ing", "example": "She was reading when I called.", "ipa": "/ʃiː wəz ˈriːdɪŋ wen aɪ kɔːld/", "trans": "នាងកំពុងអានសៀវភៅនៅពេលខ្ញុំតេទៅ។", "lessonId": "a2-past-cont" },
+    { "group": "Past (អតីតកាល)", "name": "Past Perfect", "kh": "អតីតកាលបរិបូរណ៍", "formula": "S + had + V3", "example": "The train had left before we arrived.", "ipa": "/ðə treɪn hæd left bɪˈfɔːr wiː əˈraɪvd/", "trans": "រថភ្លើងបានចេញទៅបាត់មុនពេលពួកយើងទៅដល់។", "lessonId": "b2-past-perfect" },
+    { "group": "Past (អតីតកាល)", "name": "Past Perfect Cont.", "kh": "អតីតកាលបរិបូរណ៍កំពុងបន្ត", "formula": "S + had + been + V-ing", "example": "I had been waiting for an hour before he came.", "ipa": "/aɪ hæd biːn ˈweɪtɪŋ fɔːr ən aʊər bɪˈfɔːr hiː keɪm/", "trans": "ខ្ញុំបានរង់ចាំអស់មួយម៉ោងមុនពេលគាត់មកដល់។", "lessonId": "b2-past-perfect" },
+    { "group": "Future (អនាគតកាល)", "name": "Future Simple", "kh": "អនាគតកាលធម្មតា", "formula": "S + will + V1", "example": "I will speak fluent English soon.", "ipa": "/aɪ wɪl spiːk ˈfluːənt ˈɪŋɡlɪʃ suːn/", "trans": "ខ្ញុំនឹងនិយាយភាសាអង់គ្លេសបានស្ទាត់ឆាប់ៗនេះ។", "lessonId": "a2-future-simple" },
+    { "group": "Future (អនាគតកាល)", "name": "Future Continuous", "kh": "អនាគតកាលកំពុងបន្ត", "formula": "S + will be + V-ing", "example": "At 8 PM tomorrow, I will be studying.", "ipa": "/æt eɪt piː em təˈmɑːroʊ aɪ wɪl biː ˈstʌdiɪŋ/", "trans": "នៅម៉ោង ៨ យប់ថ្ងៃស្អែក ខ្ញុំនឹងកំពុងរៀន។", "lessonId": "b2-future-advanced" },
+    { "group": "Future (អនាគតកាល)", "name": "Future Perfect", "kh": "អនាគតកាលបរិបូរណ៍", "formula": "S + will have + V3", "example": "By 2027, she will have graduated.", "ipa": "/baɪ ˌtwenti ˈtwenti ˈsevən ʃiː wɪl hæv ˈɡrædʒueɪtɪd/", "trans": "ត្រឹមឆ្នាំ ២០២៧ នាងនឹងបានបញ្ចប់ការសិក្សាហើយ។", "lessonId": "b2-future-advanced" },
+    { "group": "Future (អនាគតកាល)", "name": "Future Perfect Cont.", "kh": "អនាគតកាលបរិបូរណ៍កំពុងបន្ត", "formula": "S + will have been + V-ing", "example": "Next month, we will have been living here for ten years.", "ipa": "/nekst mʌnθ wiː wɪl hæv biːn ˈlɪvɪŋ hɪər fɔːr ten jɪərz/", "trans": "ខែក្រោយ ពួកយើងនឹងបានរស់នៅទីនេះគម្រប់ ១០ ឆ្នាំហើយ។", "lessonId": "b2-future-advanced" }
+  ],
+  "lessons": [
+    {
+      "id": "a1-parts-of-speech",
+      "level": "A1",
+      "category": "Foundation",
+      "titleEn": "Parts of Speech (8 Core Word Types)",
+      "titleKh": "ថ្នាក់ពាក្យទាំង ៨ ក្នុងភាសាអង់គ្លេស",
+      "summaryKh": "ស្គាល់តួនាទីពាក្យនីមួយៗក្នុងប្រយោគ៖ នាម សព្វនាម កិរិយាសព្ទ គុណនាម គុណកិរិយា ធ្នាក់ ឈ្នាប់ និងឧទានសព្ទ។",
+      "formula": "Subject (Noun/Pronoun) + Verb + Object + Adverb",
+      "explanationKh": "មុននឹងរៀនវេយ្យាករណ៍ជ្រៅ អ្នកត្រូវស្គាល់ថ្នាក់ពាក្យទាំង ៨៖\n1. Noun (នាម)៖ ឈ្មោះមនុស្ស សត្វ វត្ថុ ទីកន្លែង (book, teacher, Phnom Penh)\n2. Pronoun (សព្វនាម)៖ ពាក្យជំនួសនាម (I, you, he, she, it, we, they)\n3. Verb (កិរិយាសព្ទ)៖ សកម្មភាព ឬសភាព (learn, speak, is, have)\n4. Adjective (គុណនាម)៖ បញ្ជាក់លក្ខណៈនាម (good, fast, beautiful)\n5. Adverb (គុណកិរិយា)៖ បញ្ជាក់របៀបឬពេលវេលានៃកិរិយាសព្ទ (quickly, clearly, always)\n6. Preposition (ធ្នាក់)៖ បង្ហាញទីតាំងឬពេលវេលា (in, on, at, with)\n7. Conjunction (ឈ្នាប់)៖ ភ្ជាប់ពាក្យឬប្រយោគ (and, but, because)\n8. Interjection (ឧទានសព្ទ)៖ បង្ហាញអារម្មណ៍ភ្លាមៗ (Wow!, Oh!)",
+      "markers": ["Noun", "Verb", "Adjective", "Adverb", "Preposition"],
+      "examples": [
+        {
+          "en": "The smart student speaks English clearly.",
+          "ipa": "/ðə smɑːrt ˈstuːdənt spiːks ˈɪŋɡlɪʃ ˈklɪrli/",
+          "kh": "សិស្សឆ្លាតម្នាក់នោះនិយាយភាសាអង់គ្លេសយ៉ាងច្បាស់លាស់។",
+          "grammarNote": "The (Article) + smart (Adjective បញ្ជាក់ student) + student (Noun ជាប្រធាន) + speaks (Verb បន្ថែម -s ព្រោះប្រធានឯកវចនៈ) + English (Object) + clearly (Adverb បញ្ជាក់របៀបនិយាយ)។"
+        },
+        {
+          "en": "She put her phone on the table.",
+          "ipa": "/ʃiː pʊt hɜːr foʊn ɑːn ðə ˈteɪbəl/",
+          "kh": "នាងបានដាក់ទូរសព្ទរបស់នាងនៅលើតុ។",
+          "grammarNote": "She (Pronoun) + put (Verb អតីតកាល) + her phone (Noun Phrase) + on (Preposition បង្ហាញទីតាំងលើផ្ទៃ) + the table (Noun)។"
+        }
+      ],
+      "tipKh": "គន្លឹះចងចាំ៖ ក្នុងភាសាអង់គ្លេស គុណនាម (Adjective) តែងតែឈរនៅ «មុខ» នាម (smart student) ផ្ទុយពីភាសាខ្មែរដែលដាក់នៅក្រោយនាម (សិស្សឆ្លាត)។"
+    },
+    {
+      "id": "a1-verb-to-be",
+      "level": "A1",
+      "category": "Foundation",
+      "titleEn": "Verb 'To Be' (am / is / are)",
+      "titleKh": "កិរិយាសព្ទ To Be និងការណែនាំខ្លួន",
+      "summaryKh": "ប្រើសម្រាប់ប្រាប់អត្តសញ្ញាណ អារម្មណ៍ អាយុ មុខរបរ និងទីតាំងក្នុងបច្ចុប្បន្ន។",
+      "formula": "I + am | He/She/It + is | You/We/They + are",
+      "explanationKh": "កិរិយាសព្ទ 'To Be' មានន័យថា «ជា / គឺ / នៅ» ហើយផ្លាស់ប្តូរទម្រង់តាមប្រធាន៖\n• I am (I'm) — ខ្ញុំជា / ខ្ញុំនៅ\n• He / She / It is (He's / She's / It's) — គាត់ / នាង / វា\n• You / We / They are (You're / We're / They're) — អ្នក / ពួកយើង / ពួកគេ\n• បដិសេធ៖ បន្ថែម 'not' នៅខាងក្រោយ (am not, isn't, aren't)\n• សំណួរ៖ លើក Am / Is / Are មកដាក់ខាងដើមប្រយោគ។",
+      "markers": ["am", "is", "are", "isn't", "aren't"],
+      "examples": [
+        {
+          "en": "I am ready to learn English today.",
+          "ipa": "/aɪ æm ˈredi tuː lɜːrn ˈɪŋɡlɪʃ təˈdeɪ/",
+          "kh": "ខ្ញុំត្រៀមខ្លួនរួចរាល់ដើម្បីរៀនភាសាអង់គ្លេសថ្ងៃនេះ។",
+          "grammarNote": "ប្រើ 'am' ជាមួយ 'I' ហើយភ្ជាប់ដោយគុណនាម 'ready' (រួចរាល់) + to + V1 (to learn)។"
+        },
+        {
+          "en": "Are they from Cambodia?",
+          "ipa": "/ɑːr ðeɪ frəm kæmˈboʊdiə/",
+          "kh": "តើពួកគេមកពីប្រទេសកម្ពុជាមែនទេ?",
+          "grammarNote": "ក្នុងប្រយោគសំណួរ Yes/No ត្រូវលើក 'Are' មកមុខប្រធាន 'they' ហើយប្រើធ្នាក់ 'from' ប្រាប់ប្រភព។"
+        }
+      ],
+      "tipKh": "កុំច្រឡំ៖ ក្នុងភាសាអង់គ្លេស មិនអាចសរសេរ 'I happy' ដោយគ្មានកិរិយាសព្ទបានទេ ត្រូវតែសរសេរ 'I am happy'។"
+    },
+    {
+      "id": "a1-present-simple",
+      "level": "A1",
+      "category": "Tenses",
+      "titleEn": "Present Simple Tense",
+      "titleKh": "បច្ចុប្បន្នកាលធម្មតា (ទម្លាប់ និងការពិត)",
+      "summaryKh": "ប្រើសម្រាប់សកម្មភាពធ្វើជាប្រចាំ ទម្លាប់ កាលវិភាគ និងការពិតទូទៅ។",
+      "formula": "(+) S + V1(s/es) | (-) S + do/does not + V1 | (?) Do/Does + S + V1?",
+      "explanationKh": "Present Simple ប្រើនៅពេលនិយាយអំពី៖\n1. ទម្លាប់ប្រចាំថ្ងៃ (I drink coffee every morning.)\n2. ការពិតវិទ្យាសាស្ត្រ ឬការពិតទូទៅ (Water boils at 100°C.)\n3. កាលវិភាគច្បាស់លាស់ (The class starts at 7 AM.)\n\nច្បាប់សំខាន់៖ បើប្រធានជា He / She / It ឬនាមឯកវចនៈ ត្រូវបន្ថែម -s ឬ -es លើកិរិយាសព្ទក្នុងប្រយោគស្រប។ ប៉ុន្តែពេលប្រើ does / doesn't កិរិយាសព្ទដើមត្រឡប់មក V1 ធម្មតាវិញ (មិនបន្ថែម s ទេ)។",
+      "markers": ["always", "usually", "often", "every day", "sometimes", "never"],
+      "examples": [
+        {
+          "en": "She practices speaking every morning.",
+          "ipa": "/ʃiː ˈpræktɪsɪz ˈspiːkɪŋ ˈevri ˈmɔːrnɪŋ/",
+          "kh": "នាងហ្វឹកហាត់និយាយជារៀងរាល់ព្រឹក។",
+          "grammarNote": "ប្រធាន 'She' ជាឯកវចនៈ ដូច្នេះ 'practice' ត្រូវបន្ថែម -s → 'practices'។ ពាក្យ 'every morning' បញ្ជាក់ទម្លាប់ប្រចាំថ្ងៃ។"
+        },
+        {
+          "en": "Does he understand this grammar rule?",
+          "ipa": "/dʌz hiː ˌʌndərˈstænd ðɪs ˈɡræmər ruːl/",
+          "kh": "តើគាត់យល់ច្បាប់វេយ្យាករណ៍នេះទេ?",
+          "grammarNote": "ប្រើ 'Does' សម្រាប់ប្រធាន 'he' ហើយកិរិយាសព្ទ 'understand' រក្សាទម្រង់ដើម V1 (មិនថែម s ទេ)។"
+        }
+      ],
+      "tipKh": "បន្ថែម -es ពេលកិរិយាសព្ទបញ្ចប់ដោយ -s, -sh, -ch, -x, -o (go → goes, watch → watches)។ បើបញ្ចប់ដោយព្យញ្ជនៈ + y ប្តូរ y → ies (study → studies)។"
+    },
+    {
+      "id": "a1-articles",
+      "level": "A1",
+      "category": "Grammar",
+      "titleEn": "Articles: A, An, and The",
+      "titleKh": "ការប្រើប្រាស់ A, An និង The ឲ្យត្រឹមត្រូវ",
+      "summaryKh": "វិធីជ្រើសរើស a/an តាមសូរសំឡេង និងការប្រើ the សម្រាប់វត្ថុជាក់លាក់។",
+      "formula": "a + consonant sound | an + vowel sound | the + specific noun",
+      "explanationKh": "• A៖ ដាក់មុខនាមឯកវចនៈរាប់បាន ដែលចាប់ផ្តើមដោយ «សូរព្យញ្ជនៈ» (a book, a university — ព្រោះ university អានសូរ /juː/)\n• An៖ ដាក់មុខនាមឯកវចនៈរាប់បាន ដែលចាប់ផ្តើមដោយ «សូរស្រៈ a, e, i, o, u» (an apple, an hour — ព្រោះ h មិនបញ្ចេញសំឡេង)\n• The៖ ប្រើសម្រាប់នាមជាក់លាក់ដែលអ្នកនិយាយនិងអ្នកស្តាប់ដឹងដូចគ្នា ឬរបស់មានតែមួយគត់ (the sun, the book you gave me)។\n• មិនប្រើ Article ទេពេលនិយាយទូទៅអំពីនាមពហុវចនៈ ឬនាមរាប់មិនបាន (I love music. Water is essential.)។",
+      "markers": ["a", "an", "the", "an hour", "a university"],
+      "examples": [
+        {
+          "en": "It takes an hour to finish the lesson.",
+          "ipa": "/ɪt teɪks ən aʊər tuː ˈfɪnɪʃ ðə ˈlesən/",
+          "kh": "វាចំណាយពេលមួយម៉ោងដើម្បីបញ្ចប់មេរៀននោះ។",
+          "grammarNote": "ប្រើ 'an hour' ព្រោះអក្សរ h ស្ងៀម បញ្ចេញសំឡេងស្រៈ /aʊ/។ ប្រើ 'the lesson' ព្រោះសំដៅលើមេរៀនជាក់លាក់មួយ។"
+        },
+        {
+          "en": "She is a university student in Phnom Penh.",
+          "ipa": "/ʃiː ɪz ə ˌjuːnɪˈvɜːrsəti ˈstuːdənt ɪn pəˈnɑːm pen/",
+          "kh": "នាងជានិស្សិតសាកលវិទ្យាល័យនៅភ្នំពេញ។",
+          "grammarNote": "ប្រើ 'a university' (មិនមែន an) ព្រោះ 'university' ចាប់ផ្តើមដោយសូរ /j/ ជាសូរព្យញ្ជនៈ។"
+        }
+      ],
+      "tipKh": "ចាំជានិច្ច៖ ការជ្រើស 'a' ឬ 'an' មើលលើ «សូរសំឡេងពេលអាន» មិនមែនមើលតែអក្សរសរសេរទេ!"
+    },
+    {
+      "id": "a1-present-cont",
+      "level": "A1",
+      "category": "Tenses",
+      "titleEn": "Present Continuous Tense",
+      "titleKh": "បច្ចុប្បន្នកាលកំពុងបន្ត (កំពុងកើតឡើង)",
+      "summaryKh": "ប្រើសម្រាប់សកម្មភាពកំពុងកើតឡើងនៅពេលនិយាយ ឬគម្រោងជិតៗក្នុងអនាគត។",
+      "formula": "S + am / is / are + V-ing",
+      "explanationKh": "Present Continuous ប្រើនៅពេល៖\n1. សកម្មភាពកំពុងកើតឡើងចំពេលនិយាយ (I am reading now.)\n2. ស្ថានភាពបណ្តោះអាសន្នក្នុងរយៈពេលនេះ (She is staying at a hotel this week.)\n3. គម្រោងណាត់ជួបច្បាស់លាស់នាពេលឆាប់ៗ (We are meeting tomorrow.)\n\nចំណាំ៖ កិរិយាសព្ទបង្ហាញអារម្មណ៍ ឬការយល់ដឹង (know, want, believe, love, understand) ជាទូទៅមិនប្រើជាទម្រង់ V-ing ទេ។",
+      "markers": ["now", "right now", "at the moment", "Look!", "Listen!"],
+      "examples": [
+        {
+          "en": "Listen! Someone is speaking English outside.",
+          "ipa": "/ˈlɪsən ˈsʌmwʌn ɪz ˈspiːkɪŋ ˈɪŋɡlɪʃ ˌaʊtˈsaɪd/",
+          "kh": "ស្តាប់មើល៍! មាននរណាម្នាក់កំពុងនិយាយភាសាអង់គ្លេសនៅខាងក្រៅ។",
+          "grammarNote": "'Someone' ជាប្រធានឯកវចនៈ ដូច្នេះប្រើ 'is speaking'។ ពាក្យ 'Listen!' ជាសញ្ញាបង្ហាញសកម្មភាពកំពុងកើតឡើងភ្លាមៗ។"
+        }
+      ],
+      "tipKh": "ត្រូវប្រយ័ត្ន៖ កុំនិយាយ 'I am knowing' ត្រូវនិយាយ 'I know' (Present Simple) ព្រោះ 'know' ជា Stative Verb។"
+    },
+    {
+      "id": "a2-past-simple",
+      "level": "A2",
+      "category": "Tenses",
+      "titleEn": "Past Simple Tense",
+      "titleKh": "អតីតកាលធម្មតា (បានកើតឡើង និងចប់រួចរាល់)",
+      "summaryKh": "ប្រើសម្រាប់ព្រឹត្តិការណ៍ដែលបានកើតឡើង និងបញ្ចប់ទាំងស្រុងនៅពេលជាក់លាក់ក្នុងអតីតកាល។",
+      "formula": "(+) S + V2 | (-) S + did not + V1 | (?) Did + S + V1?",
+      "explanationKh": "Past Simple ប្រើជាមួយពេលវេលាច្បាស់លាស់ក្នុងអតីតកាល (yesterday, last week, in 2024, two days ago)។\n• កិរិយាសព្ទទៀងទាត់ (Regular): បន្ថែម -ed (work → worked, study → studied)\n• កិរិយាសព្ទមិនទៀងទាត់ (Irregular): ប្តូររូប (go → went, buy → bought, speak → spoke)\n• ពេលប្រើ did / didn't ក្នុងប្រយោគបដិសេធ ឬសំណួរ កិរិយាសព្ទត្រូវត្រឡប់ជា V1 ដើមវិញ!",
+      "markers": ["yesterday", "last night", "ago", "in 2020", "earlier"],
+      "examples": [
+        {
+          "en": "I bought a new dictionary yesterday.",
+          "ipa": "/aɪ bɔːt ə nuː ˈdɪkʃəneri ˈjestərdeɪ/",
+          "kh": "ខ្ញុំបានទិញវចនានុក្រមថ្មីមួយកាលពីម្សិលមិញ។",
+          "grammarNote": "'bought' ជាទម្រង់ V2 (Irregular) របស់ 'buy'។ ពាក្យ 'yesterday' បញ្ជាក់ពេលវេលាចប់រួចរាល់ក្នុងអតីតកាល។"
+        },
+        {
+          "en": "Did you watch the movie last night?",
+          "ipa": "/dɪd juː wɑːtʃ ðə ˈmuːvi læst naɪt/",
+          "kh": "តើអ្នកបានមើលរឿងកាលពីយប់មិញទេ?",
+          "grammarNote": "ប្រើ 'Did' នៅខាងដើម ហើយ 'watch' រក្សាទម្រង់ V1 (មិនថែម -ed ទេ)។"
+        }
+      ],
+      "tipKh": "សូរអាន -ed មាន ៣ របៀប៖ /t/ (worked, watched), /d/ (played, called), និង /ɪd/ (wanted, needed)។"
+    },
+    {
+      "id": "a2-past-cont",
+      "level": "A2",
+      "category": "Tenses",
+      "titleEn": "Past Continuous Tense",
+      "titleKh": "អតីតកាលកំពុងបន្ត (កំពុងធ្វើពេលរឿងមួយទៀតកើតឡើង)",
+      "summaryKh": "ប្រើពិពណ៌នាសកម្មភាពកំពុងដំណើរការនៅពេលណាមួយក្នុងអតីតកាល ជាពិសេសជាមួយ while/when។",
+      "formula": "S + was / were + V-ing",
+      "explanationKh": "• ប្រើ was ជាមួយ I / He / She / It\n• ប្រើ were ជាមួយ You / We / They\n\nការប្រើប្រាស់សំខាន់៖\n1. សកម្មភាពវែងកំពុងដំណើរការ ហើយមានសកម្មភាពខ្លីមួយមកកាត់ផ្តាច់ (Past Continuous + when + Past Simple)។\n2. សកម្មភាពពីរកំពុងកើតឡើងព្រមគ្នាក្នុងអតីតកាល (While I was cooking, he was studying.)។",
+      "markers": ["while", "when", "at 7 PM yesterday", "all morning"],
+      "examples": [
+        {
+          "en": "I was studying when the rain started.",
+          "ipa": "/aɪ wəz ˈstʌdiɪŋ wen ðə reɪn ˈstɑːrtɪd/",
+          "kh": "ខ្ញុំកំពុងរៀននៅពេលភ្លៀងចាប់ផ្តើមធ្លាក់។",
+          "grammarNote": "'was studying' (Past Continuous) ជាសកម្មភាពវែងកំពុងធ្វើ ហើយ 'started' (Past Simple) ជាសកម្មភាពខ្លីកើតឡើងកាត់ផ្តាច់។"
+        }
+      ],
+      "tipKh": "ងាយចាំ៖ ក្រោយ 'while' ភាគច្រើនប្រើ Past Continuous (was/were + V-ing) ឯក្រោយ 'when' ភាគច្រើនប្រើ Past Simple (V2)។"
+    },
+    {
+      "id": "a2-future-simple",
+      "level": "A2",
+      "category": "Tenses",
+      "titleEn": "Future: Will vs. Be Going To",
+      "titleKh": "អនាគតកាល៖ ភាពខុសគ្នារវាង Will និង Be Going To",
+      "summaryKh": "ដឹងពេលណាប្រើ will (សម្រេចចិត្តភ្លាមៗ/សន្យា) និង be going to (មានគម្រោងទុកមុន)។",
+      "formula": "S + will + V1 | S + am/is/are + going to + V1",
+      "explanationKh": "ទាំងពីរប្រែថា «នឹង» ប៉ុន្តែប្រើខុសគ្នាតិចតួច៖\n• Will + V1៖ ប្រើពេលសម្រេចចិត្តភ្លាមៗពេលនិយាយ (I'll help you!), ការសន្យា (I will always support you.), ឬការទស្សន៍ទាយតាមគំនិត។\n• Be going to + V1៖ ប្រើពេលមានគម្រោងរៀបចំទុកមុនរួចហើយ (I am going to study abroad next year.) ឬឃើញភស្តុតាងច្បាស់នឹងភ្នែក (Look at those dark clouds! It is going to rain.)។",
+      "markers": ["tomorrow", "next week", "soon", "I think", "probably"],
+      "examples": [
+        {
+          "en": "I am going to practice English every night this month.",
+          "ipa": "/aɪ æm ˈɡoʊɪŋ tuː ˈpræktɪs ˈɪŋɡlɪʃ ˈevri naɪt ðɪs mʌnθ/",
+          "kh": "ខ្ញុំនឹង (មានគម្រោង) ហ្វឹកហាត់ភាសាអង់គ្លេសរៀងរាល់យប់ក្នុងខែនេះ។",
+          "grammarNote": "ប្រើ 'am going to + V1 (practice)' ព្រោះជាគម្រោងដែលបានតាំងចិត្តទុកជាមុន។"
+        },
+        {
+          "en": "Don't worry, I will explain this lesson clearly.",
+          "ipa": "/doʊnt ˈwɜːri aɪ wɪl ɪkˈspleɪn ðɪs ˈlesən ˈklɪrli/",
+          "kh": "កុំបារម្ភអី ខ្ញុំនឹងពន្យល់មេរៀននេះឲ្យច្បាស់លាស់។",
+          "grammarNote": "ប្រើ 'will + V1 (explain)' ដើម្បីបង្ហាញការសន្យា ឬការជួយភ្លាមៗ។"
+        }
+      ],
+      "tipKh": "ក្រោយ 'will' កិរិយាសព្ទតែងតែជាទម្រង់ដើម V1 ជានិច្ច (មិនបន្ថែម s, ed, ឬ to ទេ)។"
+    },
+    {
+      "id": "a2-comparisons",
+      "level": "A2",
+      "category": "Grammar",
+      "titleEn": "Comparatives & Superlatives",
+      "titleKh": "ការប្រៀបធៀប (ជាង និង បំផុត)",
+      "summaryKh": "របៀបប្រៀបធៀបរបស់ពីរ (er/more...than) និងរបស់ចាប់ពីបីឡើងទៅ (the est/most)។",
+      "formula": "adj-er / more + adj + than | the + adj-est / the most + adj",
+      "explanationKh": "• គុណនាមខ្លី (១ ព្យាង្គ)៖ ថែម -er (ជាង) / the ...-est (បំផុត) → fast, faster, the fastest\n• គុណនាមវែង (២–៣ ព្យាង្គឡើង)៖ ប្រើ more ... than / the most ... → important, more important than, the most important\n• គុណនាមពិសេស (Irregular)៖\n  - good → better → the best\n  - bad → worse → the worst\n  - far → farther/further → the farthest/furthest\n• ការប្រៀបធៀបស្មើ៖ as + adj + as (ដូចគ្នា)",
+      "markers": ["than", "the most", "better", "the best", "as ... as"],
+      "examples": [
+        {
+          "en": "Consistent practice is more effective than cramming.",
+          "ipa": "/kənˈsɪstənt ˈpræktɪs ɪz mɔːr ɪˈfektɪv ðæn ˈkræmɪŋ/",
+          "kh": "ការហ្វឹកហាត់ជាប់លាប់មានប្រសិទ្ធភាពជាងការទន្ទេញបង្ខំ។",
+          "grammarNote": "'effective' មាន ៣ ព្យាង្គ ដូច្នេះប្រើ 'more effective than' (មិនប្រើ effectiver ទេ)។"
+        }
+      ],
+      "tipKh": "កុំប្រើ 'more' ជាមួយ '-er' ផ្គួបគ្នាឲ្យសោះ! (ខុស៖ more better → ត្រូវ៖ better ឬ much better)។"
+    },
+    {
+      "id": "a2-modals",
+      "level": "A2",
+      "category": "Grammar",
+      "titleEn": "Modal Verbs (Can, Should, Must, May, Might)",
+      "titleKh": "កិរិយាសព្ទជំនួយបង្ហាញសមត្ថភាព ដំបូន្មាន និងកាតព្វកិច្ច",
+      "summaryKh": "ប្រើ Modal Verbs ដើម្បីសុំអនុញ្ញាត ផ្តល់យោបល់ បង្ហាញកាតព្វកិច្ច និងលទ្ធភាព។",
+      "formula": "S + Modal (can / could / should / must / might) + V1",
+      "explanationKh": "• Can / Could៖ សមត្ថភាព ឬសំណើសុំគួរសម (Could you repeat that?)\n• Should / Ought to៖ ដំបូន្មាន «គួរតែ» (You should review daily.)\n• Must / Have to៖ កាតព្វកិច្ច «ត្រូវតែ» (must ជាកាតព្វកិច្ចខ្លាំង ឬការសន្និដ្ឋានច្បាស់)\n• Mustn't vs Don't have to៖ mustn't = ហាមដាច់ខាត! ឯ don't have to = មិនចាំបាច់ទេ (ធ្វើក៏បាន មិនធ្វើក៏បាន)។\n• May / Might៖ លទ្ធភាព «ប្រហែលជា» ឬសុំអនុញ្ញាតផ្លូវការ។",
+      "markers": ["can", "could", "should", "must", "might", "have to"],
+      "examples": [
+        {
+          "en": "You should listen to native speakers to improve your accent.",
+          "ipa": "/juː ʃʊd ˈlɪsən tuː ˈneɪtɪv ˈspiːkərz tuː ɪmˈpruːv jʊr ˈæksent/",
+          "kh": "អ្នកគួរតែស្តាប់ជនជាតិដើមនិយាយ ដើម្បីកែលម្អសូរសំឡេងរបស់អ្នក។",
+          "grammarNote": "'should + listen (V1)' ផ្តល់ដំបូន្មាន។ 'to improve' ជា Infinitive of Purpose (ដើម្បី...)។"
+        }
+      ],
+      "tipKh": "Modal Verb មិនដែលបន្ថែម -s ជាមួយ He/She/It ទេ ហើយកិរិយាសព្ទតាមក្រោយតែងតែជា V1 គ្មាន 'to' (លើកលែង ought to / have to)។"
+    },
+    {
+      "id": "b1-present-perfect",
+      "level": "B1",
+      "category": "Tenses",
+      "titleEn": "Present Perfect Tense",
+      "titleKh": "បច្ចុប្បន្នកាលបរិបូរណ៍ (បទពិសោធន៍ និងលទ្ធផលដល់បច្ចុប្បន្ន)",
+      "summaryKh": "ភ្ជាប់អតីតកាលមកបច្ចុប្បន្ន ដោយមិនបញ្ជាក់ពេលវេលាជាក់លាក់។",
+      "formula": "S + have / has + V3 (Past Participle)",
+      "explanationKh": "Present Perfect ខុសពី Past Simple ត្រង់ថាវាផ្តោតលើ «លទ្ធផល» ឬ «បទពិសោធន៍» ដែលនៅពាក់ព័ន្ធនឹងបច្ចុប្បន្ន៖\n1. បទពិសោធន៍ជីវិត៖ I have never been to London.\n2. សកម្មភាពទើបកើតឡើងថ្មីៗ៖ She has just finished her homework.\n3. សកម្មភាពចាប់ពីអតីតកាលមកដល់ឥឡូវ៖ We have known each other since 2020.\n\n• Since + ចំណុចចាប់ផ្តើម (since 2020, since Monday)\n• For + រយៈពេល (for 3 years, for two hours)",
+      "markers": ["ever", "never", "already", "yet", "just", "since", "for"],
+      "examples": [
+        {
+          "en": "I have already learned three new grammar rules today.",
+          "ipa": "/aɪ hæv ɔːlˈredi lɜːrnd θriː nuː ˈɡræmər ruːlz təˈdeɪ/",
+          "kh": "ខ្ញុំបានរៀនច្បាប់វេយ្យាករណ៍ថ្មីចំនួន ៣ រួចហើយនៅថ្ងៃនេះ។",
+          "grammarNote": "ប្រើ 'have + already + learned (V3)' ព្រោះ 'today' មិនទាន់ចប់នៅឡើយ ហើយលទ្ធផលនៅមានឥឡូវ។"
+        }
+      ],
+      "tipKh": "បើមានពាក្យបញ្ជាក់អតីតកាលច្បាស់ដូច 'yesterday' ឬ 'last year' ត្រូវប្រើ Past Simple (V2) ជំនួស Present Perfect!"
+    },
+    {
+      "id": "b1-present-perf-cont",
+      "level": "B1",
+      "category": "Tenses",
+      "titleEn": "Present Perfect Continuous",
+      "titleKh": "បច្ចុប្បន្នកាលបរិបូរណ៍កំពុងបន្ត (បន្តធ្វើតាំងពីមុនដល់ឥឡូវ)",
+      "summaryKh": "សង្កត់ធ្ងន់លើរយៈពេល និងការបន្តឥតឈប់នៃសកម្មភាពពីអតីតកាលមកទល់បច្ចុប្បន្ន។",
+      "formula": "S + have / has + been + V-ing",
+      "explanationKh": "ប្រើនៅពេលចង់បង្ហាញថា សកម្មភាពមួយចាប់ផ្តើមតាំងពីអតីតកាល ហើយនៅតែបន្តធ្វើមកដល់ឥឡូវ (ឬទើបតែឈប់ហើយឃើញផលភ្លាមៗ)៖\n• How long have you been learning English?\n• It has been raining all afternoon (ដីនៅសើម ឬកំពុងភ្លៀង)។",
+      "markers": ["for two hours", "since morning", "all day", "how long", "lately"],
+      "examples": [
+        {
+          "en": "She has been studying English since 2024.",
+          "ipa": "/ʃiː hæz biːn ˈstʌdiɪŋ ˈɪŋɡlɪʃ sɪns ˌtwenti ˈtwenti fɔːr/",
+          "kh": "នាងបាននឹងកំពុងរៀនភាសាអង់គ្លេសតាំងពីឆ្នាំ ២០២៤ មកម៉្លេះ។",
+          "grammarNote": "'has been studying' បង្ហាញថានាងចាប់ផ្តើមនៅឆ្នាំ ២០២៤ ហើយមកដល់ពេលនេះក៏នៅតែបន្តរៀន។"
+        }
+      ],
+      "tipKh": "Present Perfect សង្កត់ធ្ងន់លើ «ចំនួន/លទ្ធផល» (I have read 3 chapters) ឯ Present Perfect Continuous សង្កត់ធ្ងន់លើ «រយៈពេល» (I have been reading for 2 hours)។"
+    },
+    {
+      "id": "b1-passive-voice",
+      "level": "B1",
+      "category": "Structures",
+      "titleEn": "Passive Voice (All Key Tenses)",
+      "titleKh": "ល្បះកម្មវាចក (ត្រូវបានគេធ្វើ)",
+      "summaryKh": "ប្តូរការផ្តោតអារម្មណ៍ពីអ្នកធ្វើ ទៅលើវត្ថុ ឬសកម្មភាពដែលត្រូវបានធ្វើ។",
+      "formula": "S (Receiver) + be (តាមកាល) + V3 (+ by Agent)",
+      "explanationKh": "រូបមន្តមាសនៃ Passive Voice គឺត្រូវមាន «be + V3» ជានិច្ច ដោយបត់បែន 'be' តាមកាលដើម៖\n• Present Simple: is/are + V3 (English is spoken worldwide.)\n• Past Simple: was/were + V3 (The app was built in 2027.)\n• Present Continuous: is/are being + V3 (The lesson is being updated.)\n• Present Perfect: have/has been + V3 (The work has been completed.)\n• Modals/Future: will/can/must + be + V3 (This rule must be remembered.)",
+      "markers": ["is/are + V3", "was/were + V3", "has been + V3", "by"],
+      "examples": [
+        {
+          "en": "English is spoken by millions of people worldwide.",
+          "ipa": "/ˈɪŋɡlɪʃ ɪz ˈspoʊkən baɪ ˈmɪljənz əv ˈpiːpəl ˈwɜːrldwaɪd/",
+          "kh": "ភាសាអង់គ្លេសត្រូវបាននិយាយដោយមនុស្សរាប់លាននាក់ជុំវិញពិភពលោក។",
+          "grammarNote": "Present Simple Passive: 'English' (កម្មបទក្លាយជាប្រធាន) + 'is' + 'spoken' (V3 របស់ speak) + 'by...'។"
+        }
+      ],
+      "tipKh": "ក្នុងសំណេរផ្លូវការ ឬវិទ្យាសាស្ត្រ គេនិយមប្រើ Passive Voice នៅពេលមិនចាំបាច់បញ្ជាក់ថាអ្នកណាជាអ្នកធ្វើ។"
+    },
+    {
+      "id": "b1-conditionals-012",
+      "level": "B1",
+      "category": "Structures",
+      "titleEn": "Conditionals: Type 0, 1, and 2",
+      "titleKh": "ប្រយោគលក្ខខណ្ឌប្រភេទ ០, ១ និង ២ (If-Clauses)",
+      "summaryKh": "ប្រើ 'If' ដើម្បីនិយាយពីការពិត លទ្ធភាពពិតក្នុងអនាគត និងការស្រមៃផ្ទុយពីការពិតបច្ចុប្បន្ន។",
+      "formula": "0: If+V1, V1 | 1: If+V1, will+V1 | 2: If+V2/were, would+V1",
+      "explanationKh": "• Type 0 (ការពិតជានិច្ច)៖ If you heat ice, it melts.\n• Type 1 (លទ្ធភាពអាចកើតមានពិតនាអនាគត)៖ If you practice daily, you will improve fast.\n• Type 2 (ការស្រមៃ ឬផ្ទុយពីការពិតឥឡូវ)៖ If I had more time, I would learn three languages.\n\nចំណាំ៖ ក្នុង Type 2 សម្រាប់កិរិយាសព្ទ 'be' ផ្លូវការគេប្រើ 'were' ជាមួយគ្រប់ប្រធាន (If I were you, I would start today.)។",
+      "markers": ["If", "unless", "will", "would", "If I were you"],
+      "examples": [
+        {
+          "en": "If you practice every day, you will become fluent.",
+          "ipa": "/ɪf juː ˈpræktɪs ˈevri deɪ juː wɪl bɪˈkʌm ˈfluːənt/",
+          "kh": "ប្រសិនបើអ្នកហ្វឹកហាត់រាល់ថ្ងៃ អ្នកនឹងក្លាយជាអ្នកនិយាយស្ទាត់។",
+          "grammarNote": "Type 1 Conditional: ឃ្លា If ប្រើ Present Simple ('practice') និងឃ្លាលទ្ធផលប្រើ 'will + V1 (become)'។"
+        },
+        {
+          "en": "If I were you, I would read aloud for ten minutes.",
+          "ipa": "/ɪf aɪ wɜːr juː aɪ wʊd riːd əˈlaʊd fɔːr ten ˈmɪnɪts/",
+          "kh": "បើខ្ញុំជាអ្នក ខ្ញុំនឹងអានឮៗរយៈពេល ១០ នាទី។",
+          "grammarNote": "Type 2 Conditional ប្រើ 'were' ជំនួស 'was' សម្រាប់ការផ្តល់ដំបូន្មាន និង 'would + V1 (read)'។"
+        }
+      ],
+      "tipKh": "កុំដាក់ 'will' នៅក្នុងឃ្លា 'If' ឲ្យសោះ! (ខុស៖ If it will rain → ត្រូវ៖ If it rains)។"
+    },
+    {
+      "id": "b1-gerund-infinitive",
+      "level": "B1",
+      "category": "Structures",
+      "titleEn": "Gerunds (V-ing) vs. Infinitives (to + V1)",
+      "titleKh": "ការប្រើប្រាស់ V-ing និង to + V1 ឲ្យចំក្បួន",
+      "summaryKh": "ដឹងថាកិរិយាសព្ទណាត្រូវភ្ជាប់ជាមួយ V-ing និងណាខ្លះភ្ជាប់ជាមួយ to + V1។",
+      "formula": "Verb + V-ing (enjoy, avoid, finish) | Verb + to V1 (want, decide, plan)",
+      "explanationKh": "• ប្រើ Gerund (V-ing)៖\n  1. ធ្វើជាប្រធានប្រយោគ៖ Learning English opens many doors.\n  2. ក្រោយធ្នាក់ (Preposition) គ្រប់ប្រភេទ៖ good at speaking, interested in reading.\n  3. ក្រោយកិរិយាសព្ទ៖ enjoy, finish, avoid, suggest, keep, practice, mind.\n• ប្រើ Infinitive (to + V1)៖\n  1. បង្ហាញគោលបំណង (ដើម្បី)៖ I study hard to succeed.\n  2. ក្រោយគុណនាម៖ easy to understand, happy to help.\n  3. ក្រោយកិរិយាសព្ទ៖ want, decide, hope, promise, plan, agree, learn.",
+      "markers": ["enjoy + V-ing", "look forward to + V-ing", "decide to", "want to"],
+      "examples": [
+        {
+          "en": "I look forward to hearing from you soon.",
+          "ipa": "/aɪ lʊk ˈfɔːrwərd tuː ˈhɪrɪŋ frəm juː suːn/",
+          "kh": "ខ្ញុំទន្ទឹងរង់ចាំទទួលដំណឹងពីអ្នកឆាប់ៗនេះ។",
+          "grammarNote": "ប្រយ័ត្ន! ពាក្យ 'to' ក្នុង 'look forward to' ជាធ្នាក់ (Preposition) ដូច្នេះត្រូវតាមដោយ V-ing ('hearing') មិនមែន 'hear' ទេ!"
+        }
+      ],
+      "tipKh": "ប្រយ័ត្នពាក្យប្តូរន័យ៖ 'stop smoking' = ឈប់ជក់បារីទាំងស្រុង, ឯ 'stop to smoke' = ឈប់ដំណើរដើម្បីជក់បារី។"
+    },
+    {
+      "id": "b2-past-perfect",
+      "level": "B2",
+      "category": "Tenses",
+      "titleEn": "Past Perfect & Past Perfect Continuous",
+      "titleKh": "អតីតកាលបរិបូរណ៍ (សកម្មភាពកើតមុនអតីតកាលមួយទៀត)",
+      "summaryKh": "រៀបលំដាប់ព្រឹត្តិការណ៍ពីរក្នុងអតីតកាល៖ អ្វីកើតមុនប្រើ had + V3 អ្វីកើតក្រោយប្រើ V2។",
+      "formula": "S + had + V3 | S + had + been + V-ing",
+      "explanationKh": "នៅពេលមានព្រឹត្តិការណ៍ ២ កើតឡើងក្នុងអតីតកាល៖\n• ព្រឹត្តិការណ៍កើត «មុន» → Past Perfect (had + V3)\n• ព្រឹត្តិការណ៍កើត «ក្រោយ» → Past Simple (V2)\n• បើចង់សង្កត់ធ្ងន់លើរយៈពេលដែលបានធ្វើបន្តរហូតដល់ចំណុចនោះក្នុងអតីតកាល → ប្រើ Past Perfect Continuous (had been + V-ing)។",
+      "markers": ["before", "after", "by the time", "already", "until"],
+      "examples": [
+        {
+          "en": "By the time we arrived, the meeting had already started.",
+          "ipa": "/baɪ ðə taɪm wiː əˈraɪvd ðə ˈmiːtɪŋ hæd ɔːlˈredi ˈstɑːrtɪd/",
+          "kh": "ដល់ពេលពួកយើងទៅដល់ កិច្ចប្រជុំបានចាប់ផ្តើមរួចបាត់ទៅហើយ។",
+          "grammarNote": "កិច្ចប្រជុំចាប់ផ្តើមមុន → 'had started' (Past Perfect)។ ពួកយើងទៅដល់ក្រោយ → 'arrived' (Past Simple)។"
+        }
+      ],
+      "tipKh": "គិតងាយៗថា Past Perfect គឺជា «អតីតរបស់អតីត» (Past of the Past)។"
+    },
+    {
+      "id": "b2-future-advanced",
+      "level": "B2",
+      "category": "Tenses",
+      "titleEn": "Future Continuous, Perfect & Perfect Continuous",
+      "titleKh": "អនាគតកាលកម្រិតខ្ពស់ (បង្គ្រប់កាលទាំង ១២)",
+      "summaryKh": "ពិពណ៌នាសកម្មភាពកំពុងកើត និងសកម្មភាពនឹងបញ្ចប់ត្រឹមពេលណាមួយក្នុងអនាគត។",
+      "formula": "will be + V-ing | will have + V3 | will have been + V-ing",
+      "explanationKh": "1. Future Continuous (will be + V-ing)៖ កំពុងធ្វើនៅម៉ោងជាក់លាក់នាអនាគត (This time tomorrow, I will be flying to Tokyo.)\n2. Future Perfect (will have + V3)៖ នឹងបានបញ្ចប់រួចរាល់ត្រឹមចំណុចពេលមួយក្នុងអនាគត (By next December, I will have mastered all 12 tenses.)\n3. Future Perfect Continuous (will have been + V-ing)៖ រយៈពេលសរុបគិតដល់ចំណុចមួយក្នុងអនាគត (By 2028, she will have been teaching for 10 years.)",
+      "markers": ["by 2027", "by the end of", "this time tomorrow", "for ... by next year"],
+      "examples": [
+        {
+          "en": "By the end of this year, you will have mastered English grammar.",
+          "ipa": "/baɪ ði end əv ðɪs jɪər juː wɪl hæv ˈmæstərd ˈɪŋɡlɪʃ ˈɡræmər/",
+          "kh": "ត្រឹមចុងឆ្នាំនេះ អ្នកនឹងបានចេះស្ទាត់វេយ្យាករណ៍ភាសាអង់គ្លេសហើយ។",
+          "grammarNote": "ពាក្យ 'By the end of...' ជាសញ្ញាសំខាន់សម្រាប់ Future Perfect ('will have + mastered')។"
+        }
+      ],
+      "tipKh": "ពេលឃើញពាក្យ 'By + ពេលអនាគត' (By 2027, By Friday) ៩០% គឺប្រើ Future Perfect (will have + V3)!"
+    },
+    {
+      "id": "b2-reported-speech",
+      "level": "B2",
+      "category": "Structures",
+      "titleEn": "Reported Speech (Indirect Speech)",
+      "titleKh": "កថាសាស្រ្តប្រយោល (ការរាយការណ៍សម្តីអ្នកដទៃ)",
+      "summaryKh": "របៀបប្តូរកាល សព្វនាម និងពាក្យពេលវេលា ពេលរាយការណ៍សម្តីអ្នកដទៃឡើងវិញ។",
+      "formula": "S + said (that) / told + O + (Backshifted Tense)",
+      "explanationKh": "ពេលកិរិយាសព្ទរាយការណ៍ជាអតីតកាល (said, told, asked) កាលក្នុងប្រយោគត្រូវថយក្រោយមួយជំហាន (Backshift)៖\n• Present Simple → Past Simple ('I like it' → He said he liked it.)\n• Present Continuous → Past Continuous\n• Past Simple / Present Perfect → Past Perfect (had + V3)\n• will → would | can → could | must → had to\n• today → that day | tomorrow → the next day | here → there\n\nចំណាំ៖ សម្រាប់សំណួរប្រយោល ត្រូវរៀបលំដាប់ដូចប្រយោគធម្មតា (She asked where I lived. មិនមែន where did I live ទេ)។",
+      "markers": ["said that", "told me", "asked if", "asked whether"],
+      "examples": [
+        {
+          "en": "She told me that she had completed the advanced course.",
+          "ipa": "/ʃiː toʊld miː ðæt ʃiː hæd kəmˈpliːtɪd ði ədˈvænst kɔːrs/",
+          "kh": "នាងបានប្រាប់ខ្ញុំថា នាងបានបញ្ចប់វគ្គសិក្សាកម្រិតខ្ពស់នោះហើយ។",
+          "grammarNote": "'told' ត្រូវតែមានកម្មបទ ('me') តាមក្រោយ។ ប្រយោគដើម ('I completed / have completed') ថយកាលទៅ 'had completed'។"
+        }
+      ],
+      "tipKh": "ភាពខុសគ្នារវាង say និង tell៖ 'say to someone' ឬ 'say that...' ឯ 'tell' ត្រូវមានមនុស្សតាមក្រោយភ្លាម ('tell me', គ្មាន 'to')។"
+    },
+    {
+      "id": "b2-relative-clauses",
+      "level": "B2",
+      "category": "Structures",
+      "titleEn": "Relative Clauses (Who, Which, Whose, That)",
+      "titleKh": "ឃ្លាភ្ជាប់ពង្រីកន័យ (Relative Clauses)",
+      "summaryKh": "ផ្សំប្រយោគខ្លីពីរឲ្យក្លាយជាប្រយោគស្អាត មានរចនាសម្ព័ន្ធជំនាញ។",
+      "formula": "Noun + who / whom / whose / which / that / where + Clause",
+      "explanationKh": "• who / that៖ សម្រាប់មនុស្ស\n• which / that៖ សម្រាប់វត្ថុ ឬសត្វ\n• whose៖ បង្ហាញកម្មសិទ្ធិ (របស់អ្នកណា — The student whose phone rang...)\n• where / when៖ សម្រាប់ទីកន្លែង / ពេលវេលា\n\nប្រភេទទាំង ២៖\n1. Defining (ចាំបាច់ មិនដាក់សញ្ញាក្បៀស): The app that helps me most is free.\n2. Non-defining (ព័ត៌មានបន្ថែម មានសញ្ញាក្បៀស , ... , និងហាមប្រើ 'that'): Angkor Wat, which is in Siem Reap, is famous worldwide.",
+      "markers": ["who", "which", "whose", "that", "where"],
+      "examples": [
+        {
+          "en": "The teacher whose lessons are clear inspires every student.",
+          "ipa": "/ðə ˈtiːtʃər huːz ˈlesənz ɑːr klɪr ɪnˈspaɪərz ˈevri ˈstuːdənt/",
+          "kh": "គ្រូបង្រៀនដែលមេរៀនរបស់គាត់ច្បាស់លាស់ តែងជំរុញទឹកចិត្តសិស្សគ្រប់រូប។",
+          "grammarNote": "'whose lessons' បង្ហាញកម្មសិទ្ធិ (មេរៀនរបស់គ្រូ) ជំនួស 'his/her lessons'។"
+        }
+      ],
+      "tipKh": "ច្បាប់មាស៖ ក្រោយសញ្ញាក្បៀស (,) ហាមប្រើ 'that' ជាដាច់ខាត ត្រូវប្រើ 'which' ឬ 'who'។"
+    },
+    {
+      "id": "c1-mixed-conditionals",
+      "level": "C1",
+      "category": "Advanced",
+      "titleEn": "Third & Mixed Conditionals",
+      "titleKh": "ប្រយោគលក្ខខណ្ឌប្រភេទ ៣ និងប្រភេទលាយ (ការស្តាយក្រោយ)",
+      "summaryKh": "និយាយពីការស្តាយក្រោយក្នុងអតីតកាល និងផលប៉ះពាល់ពីអតីតមកបច្ចុប្បន្ន។",
+      "formula": "Type 3: If + had V3, would have V3 | Mixed: If + had V3, would + V1 (now)",
+      "explanationKh": "• Type 3 Conditional (ផ្ទុយពីអតីតកាលទាំងស្រុង)៖\n  If I had studied harder, I would have passed the exam.\n  (ការពិត៖ មិនបានរៀនខ្លាំង ហើយក៏ធ្លាក់ប្រឡងដែរ)\n• Mixed Conditional (មូលហេតុក្នុងអតីតកាល → លទ្ធផលនៅបច្ចុប្បន្ន)៖\n  If I had learned English earlier, I would have a better job now.\n  (ឃ្លា If ប្រើ Type 3 'had learned' ឯឃ្លាលទ្ធផលប្រើ Type 2 'would have ... now')។",
+      "markers": ["had + V3", "would have + V3", "would + V1 now", "Had I known..."],
+      "examples": [
+        {
+          "en": "If she had started earlier, she would be fluent by now.",
+          "ipa": "/ɪf ʃiː hæd ˈstɑːrtɪd ˈɜːrliər ʃiː wʊd biː ˈfluːənt baɪ naʊ/",
+          "kh": "ប្រសិនបើនាងបានចាប់ផ្តើមលឿនជាងមុន ថ្មើរនេះនាងនឹងនិយាយស្ទាត់បាត់ទៅហើយ។",
+          "grammarNote": "Mixed Conditional: អតីតកាល ('had started') ភ្ជាប់មកលទ្ធផលបច្ចុប្បន្ន ('would be fluent by now')។"
+        }
+      ],
+      "tipKh": "កម្រិត C1–C2 អាចលុប 'If' ចោល ហើយត្រឡប់ 'Had' មកមុខ៖ 'Had I known, I would have helped.' (ផ្លូវការ និងស្អាតណាស់)។"
+    },
+    {
+      "id": "c1-phrasal-verbs",
+      "level": "C1",
+      "category": "Advanced",
+      "titleEn": "High-Impact Phrasal Verbs & Collocations",
+      "titleKh": "កិរិយាសព្ទផ្សំ និងពាក្យគូកម្រិតខ្ពស់ (ដូចជនជាតិដើម)",
+      "summaryKh": "ប្រើ Phrasal Verbs និង Collocations ធម្មជាតិជំនួសពាក្យសាមញ្ញ។",
+      "formula": "Verb + Particle (put off, figure out, come up with)",
+      "explanationKh": "ជនជាតិដើមនិយមប្រើ Phrasal Verbs ខ្លាំងណាស់៖\n• put off = ពន្យារពេល (postpone)\n• come up with = រកនឹកឃើញគំនិត (invent an idea)\n• carry out = អនុវត្ត (conduct research/a plan)\n• figure out = រកដំណោះស្រាយ / យល់ច្បាស់\n• take into account = យកមកពិចារណា\n• make a breakthrough = សម្រេចបានរបកគំហើញថ្មី\n\nចំណាំ៖ ជាមួយសព្វនាម (it, them) ត្រូវដាក់នៅកណ្តាល៖ 'figure it out' (មិនមែន figure out it ទេ)។",
+      "markers": ["come up with", "figure out", "put off", "carry out", "take into account"],
+      "examples": [
+        {
+          "en": "We need to come up with a practical solution right away.",
+          "ipa": "/wiː niːd tuː kʌm ʌp wɪð ə ˈpræktɪkəl səˈluːʃən raɪt əˈweɪ/",
+          "kh": "ពួកយើងត្រូវតែរកនឹកឃើញដំណោះស្រាយជាក់ស្តែងមួយភ្លាមៗ។",
+          "grammarNote": "'come up with' ជា 3-word Phrasal Verb (មិនអាចបំបែកបាន) មានន័យថារកនឹកឃើញគំនិត ឬដំណោះស្រាយ។"
+        }
+      ],
+      "tipKh": "រៀនពាក្យជា «គូ» (Collocations) ដូចជា 'make a decision' (មិនមែន do a decision) និង 'do homework' (មិនមែន make homework)។"
+    },
+    {
+      "id": "c2-inversion-cleft",
+      "level": "C2",
+      "category": "Mastery",
+      "titleEn": "Inversion, Subjunctive & Cleft Sentences",
+      "titleKh": "ការត្រឡប់ប្រធាន, Subjunctive និងប្រយោគសង្កត់ន័យ (កម្រិត C2)",
+      "summaryKh": "រចនាសម្ព័ន្ធវេយ្យាករណ៍ជាន់ខ្ពស់សម្រាប់ការសរសេរអត្ថបទ IELTS 8.5+ និងការនិយាយផ្លូវការ។",
+      "formula": "Negative Adverb + Aux + S + V | It is vital that + S + V1(bare) | What + S + V + is...",
+      "explanationKh": "1. Negative Inversion (ការត្រឡប់ដើម្បីសង្កត់ន័យខ្លាំង)៖ ពេលដាក់ពាក្យអវិជ្ជមាននៅដើមប្រយោគ (Not only, Never, Rarely, Little, Seldom) ត្រូវត្រឡប់កិរិយាសព្ទជំនួយមកមុខប្រធានដូចសំណួរ!\n   • Not only did she master grammar, but she also spoke eloquently.\n   • Never have I seen such dedication.\n2. Formal Subjunctive (ប្រើ V1 ដើមគ្មាន s/ed ក្រោយ suggest, insist, vital, essential)៖\n   • It is essential that every learner practice daily. (មិនថែម s លើ practice ទេ!)\n3. Cleft Sentences (សង្កត់ន័យលើចំណុចសំខាន់)៖\n   • What matters most is consistency.",
+      "markers": ["Not only did...", "Never have I...", "It is essential that...", "What matters most is..."],
+      "examples": [
+        {
+          "en": "Not only did he master the rules, but he also taught others.",
+          "ipa": "/nɑːt ˈoʊnli dɪd hiː ˈmæstər ðə ruːlz bʌt hiː ˈɔːlsoʊ tɔːt ˈʌðərz/",
+          "kh": "មិនត្រឹមតែគាត់ចេះស្ទាត់ច្បាប់វេយ្យាករណ៍ប៉ុណ្ណោះទេ ថែមទាំងបានបង្រៀនអ្នកដទៃទៀតផង។",
+          "grammarNote": "Negative Inversion: ព្រោះចាប់ផ្តើមដោយ 'Not only' ត្រូវត្រឡប់ 'did he master' (ជំនួស 'he mastered') ដើម្បីបង្កើនទម្ងន់អត្ថន័យកម្រិត C2។"
+        },
+        {
+          "en": "It is imperative that she be informed immediately.",
+          "ipa": "/ɪt ɪz ɪmˈperətɪv ðæt ʃiː biː ɪnˈfɔːrmd ɪˈmiːdiətli/",
+          "kh": "វាជាការចាំបាច់បំផុតដែលនាងត្រូវតែទទួលបានដំណឹងជាបន្ទាន់។",
+          "grammarNote": "Subjunctive Passive: ក្រោយ 'It is imperative that' ប្រើ 'be' (ទម្រង់ដើម) ជំនួស 'is' ទោះប្រធានជា 'she' ក៏ដោយ។"
+        }
+      ],
+      "tipKh": "ប្រើ Inversion ១ ឬ ២ ប្រយោគក្នុងអត្ថបទ IELTS Writing ឬបទបង្ហាញផ្លូវការ នឹងលើកកម្រិតភាសារបស់អ្នកឡើង C1–C2 ភ្លាម!"
+    }
+  ],
+  "phrases": [
+    { "level": "A1", "en": "Nice to meet you. How are you doing?", "ipa": "/naɪs tuː miːt juː haʊ ɑːr juː ˈduːɪŋ/", "kh": "រីករាយដែលបានជួបអ្នក។ តើអ្នកសុខសប្បាយជាទេ?", "grammar": "ប្រើ Infinitive 'to meet' ក្រោយគុណនាម 'Nice' និង Present Continuous 'are you doing' សួរសុខទុក្ខធម្មជាតិ។" },
+    { "level": "A1", "en": "Could you speak a little slower, please?", "ipa": "/kʊd juː spiːk ə ˈlɪtəl ˈsloʊər pliːz/", "kh": "តើអ្នកអាចនិយាយយឺតជាងនេះបន្តិចបានទេ?", "grammar": "ប្រើ Modal 'Could you + V1' សម្រាប់សំណើសុំយ៉ាងគួរសម និង Comparative 'slower' (យឺតជាង)។" },
+    { "level": "A2", "en": "I went to the market before it started raining.", "ipa": "/aɪ went tuː ðə ˈmɑːrkɪt bɪˈfɔːr ɪt ˈstɑːrtɪd ˈreɪnɪŋ/", "kh": "ខ្ញុំបានទៅផ្សារមុនពេលភ្លៀងចាប់ផ្តើមធ្លាក់។", "grammar": "Past Simple ('went' V2 របស់ go) ភ្ជាប់ដោយ 'before' + Past Simple ('started') + Gerund ('raining')។" },
+    { "level": "B1", "en": "Have you ever tried speaking English for ten minutes a day?", "ipa": "/hæv juː ˈevər traɪd ˈspiːkɪŋ ˈɪŋɡlɪʃ fɔːr ten ˈmɪnɪts ə deɪ/", "kh": "តើអ្នកធ្លាប់សាកល្បងនិយាយភាសាអង់គ្លេស ១០ នាទីក្នុងមួយថ្ងៃដែរឬទេ?", "grammar": "Present Perfect Question ('Have you ever + V3') សួរពីបទពិសោធន៍ជីវិត + 'try + V-ing' (សាកល្បងធ្វើ)។" },
+    { "level": "B1", "en": "This application was designed to help Cambodian learners.", "ipa": "/ðɪs ˌæplɪˈkeɪʃən wəz dɪˈzaɪnd tuː help kæmˈboʊdiən ˈlɜːrnərz/", "kh": "កម្មវិធីនេះត្រូវបានរចនាឡើងដើម្បីជួយអ្នកសិក្សាកម្ពុជា។", "grammar": "Past Simple Passive ('was designed') ផ្តោតលើកម្មវិធី + Infinitive of Purpose ('to help')។" },
+    { "level": "B2", "en": "If I had more free time, I would travel across Southeast Asia.", "ipa": "/ɪf aɪ hæd mɔːr friː taɪm aɪ wʊd ˈtrævəl əˈkrɔːs ˌsaʊθˈiːst ˈeɪʒə/", "kh": "ប្រសិនបើខ្ញុំមានពេលទំនេរច្រើនជាងនេះ ខ្ញុំនឹងធ្វើដំណើរឆ្លងកាត់អាស៊ីអាគ្នេយ៍។", "grammar": "Second Conditional ('If + V2 had, would + V1 travel') បង្ហាញការស្រមៃផ្ទុយពីការពិតបច្ចុប្បន្ន។" },
+    { "level": "C1", "en": "Despite facing numerous challenges, she never gave up on her dream.", "ipa": "/dɪˈspaɪt ˈfeɪsɪŋ ˈnuːmərəs ˈtʃælɪndʒɪz ʃiː ˈnevər ɡeɪv ʌp ɑːn hɜːr driːm/", "kh": "ទោះបីជាប្រឈមមុខនឹងបញ្ហាជាច្រើនក៏ដោយ នាងមិនដែលបោះបង់ក្តីសុបិនរបស់នាងឡើយ។", "grammar": "'Despite + V-ing' (ទោះបីជា — មិនប្រើ 'Despite of' ទេ!) + Phrasal Verb 'give up on' (បោះបង់ចោល)។" },
+    { "level": "C2", "en": "Seldom have we witnessed such rapid progress in language technology.", "ipa": "/ˈseldəm hæv wiː ˈwɪtnɪst sʌtʃ ˈræpɪd ˈprɑːɡres ɪn ˈlæŋɡwɪdʒ tekˈnɑːlədʒi/", "kh": "កម្រណាស់ដែលពួកយើងធ្លាប់បានឃើញការរីកចម្រើនលឿនបែបនេះក្នុងបច្ចេកវិទ្យាភាសា។", "grammar": "Negative Inversion ('Seldom + have + we + V3') លើកកិរិយាសព្ទជំនួយមកមុខប្រធានដើម្បីសង្កត់ន័យកម្រិត C2។" }
+  ],
+  "dictionary": [
+    { "en": "learn", "pos": "Verb", "level": "A1", "ipa": "/lɜːrn/", "kh": "រៀន សិក្សា", "ex": "We learn something new every day." },
+    { "en": "speak", "pos": "Verb", "level": "A1", "ipa": "/spiːk/", "kh": "និយាយ", "ex": "She speaks Khmer and English." },
+    { "en": "understand", "pos": "Verb", "level": "A1", "ipa": "/ˌʌndərˈstænd/", "kh": "យល់", "ex": "Do you understand this rule?" },
+    { "en": "practice", "pos": "Verb/Noun", "level": "A1", "ipa": "/ˈpræktɪs/", "kh": "ហ្វឹកហាត់ ការអនុវត្ត", "ex": "Daily practice builds confidence." },
+    { "en": "grammar", "pos": "Noun", "level": "A1", "ipa": "/ˈɡræmər/", "kh": "វេយ្យាករណ៍", "ex": "English grammar is logical once you know the patterns." },
+    { "en": "sentence", "pos": "Noun", "level": "A1", "ipa": "/ˈsentəns/", "kh": "ប្រយោគ", "ex": "Read the whole sentence aloud." },
+    { "en": "pronunciation", "pos": "Noun", "level": "A2", "ipa": "/prəˌnʌnsiˈeɪʃən/", "kh": "ការបញ្ចេញសំឡេង", "ex": "Listen carefully to improve your pronunciation." },
+    { "en": "improve", "pos": "Verb", "level": "A2", "ipa": "/ɪmˈpruːv/", "kh": "កែលម្អ អភិវឌ្ឍឲ្យប្រសើរ", "ex": "Your vocabulary will improve quickly." },
+    { "en": "confident", "pos": "Adjective", "level": "A2", "ipa": "/ˈkɑːnfɪdənt/", "kh": "មានទំនុកចិត្ត", "ex": "Be confident when speaking English." },
+    { "en": "fluent", "pos": "Adjective", "level": "B1", "ipa": "/ˈfluːənt/", "kh": "ស្ទាត់ជំនាញ (ការនិយាយ)", "ex": "He became fluent after two years of practice." },
+    { "en": "consistent", "pos": "Adjective", "level": "B1", "ipa": "/kənˈsɪstənt/", "kh": "ជាប់លាប់ ទៀងទាត់", "ex": "Consistent effort leads to mastery." },
+    { "en": "achieve", "pos": "Verb", "level": "B1", "ipa": "/əˈtʃiːv/", "kh": "សម្រេចបាន", "ex": "You can achieve your goal step by step." },
+    { "en": "opportunity", "pos": "Noun", "level": "B1", "ipa": "/ˌɑːpərˈtuːnəti/", "kh": "ឱកាស", "ex": "Learning English creates global opportunities." },
+    { "en": "nevertheless", "pos": "Adverb", "level": "B2", "ipa": "/ˌnevərðəˈles/", "kh": "ទោះបីជាយ៉ាងណាក៏ដោយ", "ex": "The test was hard; nevertheless, she passed." },
+    { "en": "essential", "pos": "Adjective", "level": "B2", "ipa": "/ɪˈsenʃəl/", "kh": "ចាំបាច់ សំខាន់បំផុត", "ex": "Listening is essential for natural speech." },
+    { "en": "breakthrough", "pos": "Noun", "level": "C1", "ipa": "/ˈbreɪkθruː/", "kh": "របកគំហើញ ការឈានមុខដ៏ធំ", "ex": "She made a major breakthrough in speaking." },
+    { "en": "eloquent", "pos": "Adjective", "level": "C1", "ipa": "/ˈeləkwənt/", "kh": "និយាយបានក្បោះក្បាយនិងមានឥទ្ធិពល", "ex": "He delivered an eloquent presentation." },
+    { "en": "ubiquitous", "pos": "Adjective", "level": "C2", "ipa": "/juːˈbɪkwɪtəs/", "kh": "មាននៅគ្រប់ទីកន្លែង", "ex": "Smartphones have become ubiquitous in daily life." },
+    { "en": "imperative", "pos": "Adjective", "level": "C2", "ipa": "/ɪmˈperətɪv/", "kh": "ចាំបាច់បំផុត មិនអាចខ្វះបាន", "ex": "It is imperative that we keep updating our skills." },
+    { "en": "meticulous", "pos": "Adjective", "level": "C2", "ipa": "/məˈtɪkjələs/", "kh": "ល្អិតល្អន់ ម៉ត់ចត់", "ex": "Her meticulous attention to grammar earned top marks." }
+  ],
+  "quizzes": [
+    { "level": "A1", "type": "grammar", "q": "She ___ English every morning.", "audio": "She studies English every morning.", "options": ["study", "studies", "studying", "studied"], "answer": 1, "explainKh": "ប្រធាន 'She' ជាឯកវចនៈ ហើយ 'every morning' ជា Present Simple ដូច្នេះ 'study' ប្តូរ y → ies ក្លាយជា 'studies'។" },
+    { "level": "A1", "type": "grammar", "q": "It takes ___ hour to walk to school.", "audio": "It takes an hour to walk to school.", "options": ["a", "an", "the", "no article"], "answer": 1, "explainKh": "ប្រើ 'an' ព្រោះពាក្យ 'hour' មានអក្សរ h ស្ងៀម បញ្ចេញសំឡេងស្រៈ /aʊər/។" },
+    { "level": "A1", "type": "listening", "q": "ស្តាប់សំឡេង រួចរើសអត្ថន័យភាសាខ្មែរឲ្យត្រឹមត្រូវ៖", "audio": "I am learning grammar right now.", "options": ["ខ្ញុំបានរៀនវេយ្យាករណ៍ម្សិលមិញ។", "ខ្ញុំកំពុងរៀនវេយ្យាករណ៍នៅពេលឥឡូវនេះ។", "ខ្ញុំនឹងរៀនវេយ្យាករណ៍ថ្ងៃស្អែក។", "ខ្ញុំចូលចិត្តរៀនវេយ្យាករណ៍។"], "answer": 1, "explainKh": "'I am learning grammar right now.' ជា Present Continuous (am + V-ing) ប្រែថា កំពុងរៀននៅពេលឥឡូវនេះ។" },
+    { "level": "A2", "type": "grammar", "q": "Did you ___ the email yesterday?", "audio": "Did you send the email yesterday?", "options": ["sent", "sending", "send", "sends"], "answer": 2, "explainKh": "ក្នុងសំណួរ Past Simple ដែលមាន 'Did' កិរិយាសព្ទដើមត្រូវរក្សាទម្រង់ V1 ('send') មិនប្រើ 'sent' ទេ។" },
+    { "level": "A2", "type": "grammar", "q": "I was reading ___ my friend called me.", "audio": "I was reading when my friend called me.", "options": ["during", "when", "for", "since"], "answer": 1, "explainKh": "ប្រើ 'when' ភ្ជាប់ Past Continuous (សកម្មភាពវែង) ជាមួយ Past Simple (សកម្មភាពខ្លីកាត់ផ្តាច់)។" },
+    { "level": "B1", "type": "grammar", "q": "We have lived in Phnom Penh ___ 2020.", "audio": "We have lived in Phnom Penh since 2020.", "options": ["for", "since", "ago", "from"], "answer": 1, "explainKh": "ប្រើ 'since' ជាមួយចំណុចចាប់ផ្តើមនៃពេលវេលា (ឆ្នាំ 2020) ក្នុង Present Perfect។" },
+    { "level": "B1", "type": "grammar", "q": "I look forward to ___ you next week.", "audio": "I look forward to seeing you next week.", "options": ["see", "saw", "seeing", "seen"], "answer": 2, "explainKh": "ពាក្យ 'to' ក្នុង 'look forward to' ជាធ្នាក់ (Preposition) ដូច្នេះត្រូវតាមដោយ Gerund (V-ing → seeing)។" },
+    { "level": "B1", "type": "listening", "q": "ស្តាប់សំឡេង រួចរើសប្រយោគ Passive Voice ឲ្យត្រូវ៖", "audio": "English is spoken all over the world.", "options": ["English speaks all over the world.", "English is spoken all over the world.", "English was speaking all over the world.", "English has speak all over the world."], "answer": 1, "explainKh": "Present Simple Passive ប្រើរូបមន្ត is/are + V3 → 'is spoken'។" },
+    { "level": "B2", "type": "grammar", "q": "By 2027, she ___ all six English levels.", "audio": "By 2027, she will have completed all six English levels.", "options": ["completes", "completed", "will have completed", "is completing"], "answer": 2, "explainKh": "ពាក្យ 'By 2027' (ត្រឹមឆ្នាំ ២០២៧) តម្រូវឲ្យប្រើ Future Perfect (will have + V3)។" },
+    { "level": "B2", "type": "grammar", "q": "Angkor Wat, ___ is located in Siem Reap, attracts millions of visitors.", "audio": "Angkor Wat, which is located in Siem Reap, attracts millions of visitors.", "options": ["that", "which", "who", "what"], "answer": 1, "explainKh": "ក្នុង Non-defining Relative Clause ដែលមានសញ្ញាក្បៀស (,) ហាមប្រើ 'that' ត្រូវប្រើ 'which' សម្រាប់ទីកន្លែង/វត្ថុ។" },
+    { "level": "C1", "type": "grammar", "q": "If he had practiced earlier, he ___ fluent today.", "audio": "If he had practiced earlier, he would be fluent today.", "options": ["will be", "would have been", "would be", "is"], "answer": 2, "explainKh": "Mixed Conditional៖ មូលហេតុក្នុងអតីតកាល ('had practiced') ប៉ះពាល់មកបច្ចុប្បន្ន ('today') ដូច្នេះប្រើ 'would + V1 (would be)'។" },
+    { "level": "C2", "type": "grammar", "q": "Not only ___ the grammar test, but she also got a perfect score.", "audio": "Not only did she pass the grammar test, but she also got a perfect score.", "options": ["she passed", "did she pass", "she did pass", "has she passed"], "answer": 1, "explainKh": "Negative Inversion (កម្រិត C2)៖ ពេលចាប់ផ្តើមដោយ 'Not only' ត្រូវត្រឡប់កិរិយាសព្ទជំនួយមកមុខប្រធាន → 'did she pass'។" }
+  ]
+}

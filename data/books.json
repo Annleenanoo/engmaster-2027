@@ -1,0 +1,602 @@
+[
+  {
+    "id": "book-1",
+    "num": 1,
+    "category": "english",
+    "level": "A1",
+    "color": "var(--chart-1)",
+    "titleEn": "English First Steps",
+    "titleKh": "គ្រឹះភាសាអង់គ្លេសសម្រាប់អ្នកចាប់ផ្តើម",
+    "subtitleKh": "បង្កើតប្រយោគដំបូង ណែនាំខ្លួន និងទម្លាប់ប្រចាំថ្ងៃ",
+    "pages": [
+      {
+        "chapter": "Chapter 1",
+        "headingEn": "Introducing Yourself Clearly",
+        "headingKh": "ការណែនាំខ្លួនឲ្យច្បាស់លាស់",
+        "bodyEn": "Hello! My name is Dara, and I am from Cambodia. I live in Phnom Penh with my family. Every morning, I wake up early and study English for twenty minutes. Learning a new language is exciting when you take one small step every day.",
+        "bodyKh": "សួស្តី! ខ្ញុំឈ្មោះ តារា ហើយខ្ញុំមកពីប្រទេសកម្ពុជា។ ខ្ញុំរស់នៅភ្នំពេញជាមួយគ្រួសាររបស់ខ្ញុំ។ រៀងរាល់ព្រឹក ខ្ញុំភ្ញាក់ពីព្រលឹម និងរៀនភាសាអង់គ្លេស ២០ នាទី។ ការរៀនភាសាថ្មីគឺគួរឲ្យរំភើប ពេលអ្នកបោះជំហានតូចមួយជារៀងរាល់ថ្ងៃ។",
+        "noteKh": "វេយ្យាករណ៍៖ ប្រើ Present Simple (am, live, wake up, study) សម្រាប់ការពិត និងទម្លាប់ប្រចាំថ្ងៃ។",
+        "vocab": [
+          { "en": "exciting", "ipa": "/ɪkˈsaɪtɪŋ/", "kh": "គួរឲ្យរំភើប" },
+          { "en": "family", "ipa": "/ˈfæməli/", "kh": "គ្រួសារ" }
+        ]
+      },
+      {
+        "chapter": "Chapter 2",
+        "headingEn": "My Morning Routine",
+        "headingKh": "ទម្លាប់ពេលព្រឹករបស់ខ្ញុំ",
+        "bodyEn": "First, I drink a glass of warm water and open the window. Next, I listen to three short English sentences on my phone. I repeat each sentence aloud to train my voice. Simple routines build strong habits over time.",
+        "bodyKh": "ដំបូង ខ្ញុំផឹកទឹកក្តៅឧណ្ហៗមួយកែវ និងបើកបង្អួច។ បន្ទាប់មក ខ្ញុំស្តាប់ប្រយោគអង់គ្លេសខ្លីៗ ៣ ប្រយោគលើទូរសព្ទ។ ខ្ញុំថាឮៗតាមប្រយោគនីមួយៗដើម្បីហ្វឹកហាត់សំឡេង។ ទម្លាប់សាមញ្ញៗបង្កើតជាកម្លាំងដ៏រឹងមាំតាមពេលវេលា។",
+        "noteKh": "ពាក្យតភ្ជាប់លំដាប់ (Sequencers)៖ ប្រើ First (ដំបូង) → Next (បន្ទាប់មក) ដើម្បីរៀបរាប់សកម្មភាពតាមលំដាប់។",
+        "vocab": [
+          { "en": "routine", "ipa": "/ruːˈtiːn/", "kh": "ទម្លាប់ប្រចាំថ្ងៃ" },
+          { "en": "aloud", "ipa": "/əˈlaʊd/", "kh": "ឮៗ" }
+        ]
+      },
+      {
+        "chapter": "Chapter 3",
+        "headingEn": "Asking Simple Questions",
+        "headingKh": "ការសួរសំណួរសាមញ្ញៗ",
+        "bodyEn": "Questions help you start real conversations. You can ask: Where do you work? What do you enjoy doing on weekends? Remember to use do with you and does with he or she. Polite curiosity makes people happy to talk with you.",
+        "bodyKh": "សំណួរជួយឲ្យអ្នកចាប់ផ្តើមការសន្ទនាពិតប្រាកដ។ អ្នកអាចសួរថា៖ តើអ្នកធ្វើការនៅឯណា? តើអ្នកចូលចិត្តធ្វើអ្វីនៅចុងសប្តាហ៍? ចាំថាត្រូវប្រើ do ជាមួយ you និង does ជាមួយ he ឬ she។ ការសួរសំណួរដោយសុភាពធ្វើឲ្យគេរីករាយនិយាយជាមួយអ្នក។",
+        "noteKh": "រូបមន្តសំណួរ Wh-Question៖ Wh-word + do/does + Subject + V1 (Where do you work?)។",
+        "vocab": [
+          { "en": "weekend", "ipa": "/ˈwiːkend/", "kh": "ចុងសប្តាហ៍" },
+          { "en": "curiosity", "ipa": "/ˌkjʊriˈɑːsəti/", "kh": "ការចង់ដឹង" }
+        ]
+      },
+      {
+        "chapter": "Chapter 4",
+        "headingEn": "Describing People and Places",
+        "headingKh": "ការពិពណ៌នាមនុស្ស និងទីកន្លែង",
+        "bodyEn": "Adjectives bring color to your English. Instead of saying the city is nice, you can say the city is lively, clean, and welcoming. Always place the adjective before the noun, such as a friendly neighbor or a quiet coffee shop.",
+        "bodyKh": "គុណនាមនាំពណ៌សម្បុរដល់ភាសាអង់គ្លេសរបស់អ្នក។ ជំនួសការនិយាយថាទីក្រុងល្អ អ្នកអាចនិយាយថាទីក្រុងមានជីវិតរស់រវើក ស្អាត និងរួសរាយ។ ត្រូវដាក់គុណនាមនៅមុខនាមជានិច្ច ដូចជា a friendly neighbor ឬ a quiet coffee shop។",
+        "noteKh": "ទីតាំងគុណនាម៖ Adjective + Noun (friendly neighbor) ឬ Be + Adjective (The shop is quiet)។",
+        "vocab": [
+          { "en": "lively", "ipa": "/ˈlaɪvli/", "kh": "រស់រវើក" },
+          { "en": "welcoming", "ipa": "/ˈwelkəmɪŋ/", "kh": "រួសរាយទទួលស្វាគមន៍" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-2",
+    "num": 2,
+    "category": "english",
+    "level": "A2",
+    "color": "var(--chart-2)",
+    "titleEn": "Everyday Stories & Grammar",
+    "titleKh": "រឿងខ្លី និងវេយ្យាករណ៍កម្រិតមូលដ្ឋាន",
+    "subtitleKh": "អានរឿងខ្លីយល់អតីតកាល អនាគតកាល និងការប្រៀបធៀប",
+    "pages": [
+      {
+        "chapter": "Story 1",
+        "headingEn": "A Rainy Day in Siem Reap",
+        "headingKh": "ថ្ងៃភ្លៀងមួយនៅសៀមរាប",
+        "bodyEn": "Last Sunday, Sophea visited Siem Reap with her friends. While they were walking near the old market, heavy rain suddenly started. They ran into a small cafe, ordered hot tea, and laughed for an hour.",
+        "bodyKh": "កាលពីថ្ងៃអាទិត្យមុន សុភាបានទៅលេងសៀមរាបជាមួយមិត្តភក្តិ។ ខណៈពួកគេកំពុងដើរក្បែរផ្សារចាស់ ភ្លៀងធ្លាក់ខ្លាំងភ្លាមៗ។ ពួកគេបានរត់ចូលហាងកាហ្វេតូចមួយ កុម្ម៉ង់តែក្តៅ និងសើចសប្បាយអស់មួយម៉ោង។",
+        "noteKh": "អតីតកាលផ្គួប៖ Past Continuous ('were walking' សកម្មភាពវែង) + Past Simple ('started' សកម្មភាពកាត់ផ្តាច់)។",
+        "vocab": [
+          { "en": "suddenly", "ipa": "/ˈsʌdənli/", "kh": "ភ្លាមៗ" },
+          { "en": "ordered", "ipa": "/ˈɔːrdərd/", "kh": "បានកុម្ម៉ង់" }
+        ]
+      },
+      {
+        "chapter": "Story 2",
+        "headingEn": "Planning Next Year's Goal",
+        "headingKh": "ការរៀបផែនការគោលដៅឆ្នាំក្រោយ",
+        "bodyEn": "Next year, I am going to read ten English books and join a speaking club. I know it will take patience, but I will not give up. Small progress every week creates remarkable results by December.",
+        "bodyKh": "ឆ្នាំក្រោយ ខ្ញុំនឹង (មានគម្រោង) អានសៀវភៅអង់គ្លេស ១០ ក្បាល និងចូលក្លឹបហ្វឹកហាត់និយាយ។ ខ្ញុំដឹងថាវាត្រូវការការអត់ធ្មត់ ប៉ុន្តែខ្ញុំនឹងមិនបោះបង់ឡើយ។ ការរីកចម្រើនតិចៗរាល់សប្តាហ៍បង្កើតលទ្ធផលអស្ចារ្យត្រឹមខែធ្នូ។",
+        "noteKh": "អនាគតកាល៖ 'am going to read' (គម្រោងច្បាស់លាស់) ទល់នឹង 'will not give up' (ការតាំងចិត្ត/សន្យា)។",
+        "vocab": [
+          { "en": "patience", "ipa": "/ˈpeɪʃəns/", "kh": "ការអត់ធ្មត់" },
+          { "en": "remarkable", "ipa": "/rɪˈmɑːrkəbəl/", "kh": "គួរឲ្យកត់សម្គាល់/អស្ចារ្យ" }
+        ]
+      },
+      {
+        "chapter": "Story 3",
+        "headingEn": "Comparing Two Learning Methods",
+        "headingKh": "ការប្រៀបធៀបវិធីរៀនពីរ",
+        "bodyEn": "Reading aloud is much more effective than reading silently. When you hear your own voice, your memory becomes stronger and faster. The best learners combine listening, speaking, and short daily reviews.",
+        "bodyKh": "ការអានឮៗមានប្រសិទ្ធភាពជាងការអានក្នុងចិត្តឆ្ងាយណាស់។ ពេលអ្នកឮសំឡេងខ្លួនឯង ការចងចាំរបស់អ្នកកាន់តែខ្លាំង និងលឿនជាងមុន។ អ្នករៀនពូកែបំផុតតែងផ្សំការស្តាប់ ការនិយាយ និងការរំលឹកខ្លីៗប្រចាំថ្ងៃ។",
+        "noteKh": "ការប្រៀបធៀប៖ 'more effective than' (គុណនាមវែង) | 'stronger' (គុណនាមខ្លី) | 'the best' (កម្រិតបំផុត)។",
+        "vocab": [
+          { "en": "silently", "ipa": "/ˈsaɪləntli/", "kh": "ដោយស្ងៀមស្ងាត់" },
+          { "en": "combine", "ipa": "/kəmˈbaɪn/", "kh": "ផ្សំបញ្ចូលគ្នា" }
+        ]
+      },
+      {
+        "chapter": "Story 4",
+        "headingEn": "Smart Advice with Modals",
+        "headingKh": "ដំបូន្មានឆ្លាតវៃជាមួយ Modal Verbs",
+        "bodyEn": "You do not have to memorize a whole dictionary to speak well. Instead, you should focus on useful words you can use today. If you make a mistake, you must not feel shy because mistakes are part of growth.",
+        "bodyKh": "អ្នកមិនចាំបាច់ទន្ទេញវចនានុក្រមទាំងមូលដើម្បីនិយាយបានល្អទេ។ ផ្ទុយទៅវិញ អ្នកគួរតែផ្តោតលើពាក្យមានប្រយោជន៍ដែលប្រើបានថ្ងៃនេះ។ បើនិយាយខុស អ្នកមិនត្រូវអៀនខ្មាសឡើយ ព្រោះកំហុសគឺជាផ្នែកនៃការរីកចម្រើន។",
+        "noteKh": "ភាពខុសគ្នា៖ 'do not have to' = មិនចាំបាច់ | 'should' = គួរតែ | 'must not' = ហាម/មិនត្រូវ។",
+        "vocab": [
+          { "en": "memorize", "ipa": "/ˈmeməraɪz/", "kh": "ទន្ទេញចាំ" },
+          { "en": "growth", "ipa": "/ɡroʊθ/", "kh": "ការរីកចម្រើន" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-3",
+    "num": 3,
+    "category": "english",
+    "level": "B1–B2",
+    "color": "var(--chart-3)",
+    "titleEn": "Think & Express in English",
+    "titleKh": "ការគិត និងបញ្ចេញមតិកម្រិតមធ្យម",
+    "subtitleKh": "ភ្ជាប់ប្រយោគស្អាត ប្រើ Passive, Perfect និង Conditionals",
+    "pages": [
+      {
+        "chapter": "Chapter 1",
+        "headingEn": "Connecting Past to Present",
+        "headingKh": "ភ្ជាប់បទពិសោធន៍អតីតមកបច្ចុប្បន្ន",
+        "bodyEn": "Have you ever noticed how quickly your brain adapts to daily exposure? Since you started listening to natural English, your ears have become sharper. Keep going, because fluency is built through steady repetition.",
+        "bodyKh": "តើអ្នកធ្លាប់កត់សម្គាល់ទេថា ខួរក្បាលរបស់អ្នកសម្របខ្លួនលឿនប៉ុណ្ណាជាមួយការប៉ះពាល់ប្រចាំថ្ងៃ? តាំងពីអ្នកចាប់ផ្តើមស្តាប់ភាសាអង់គ្លេសធម្មជាតិ ត្រចៀករបស់អ្នកកាន់តែស្តាប់បានច្បាស់។ បន្តទៅទៀត ព្រោះភាពស្ទាត់ត្រូវបានសាងឡើងតាមការធ្វើដដែលៗជាប់លាប់។",
+        "noteKh": "Present Perfect ('have become') + Passive Voice ('is built') ធ្វើឲ្យសំណេរមើលទៅមានកម្រិត B1–B2។",
+        "vocab": [
+          { "en": "exposure", "ipa": "/ɪkˈspoʊʒər/", "kh": "ការប៉ះពាល់/ការជួបប្រទះ" },
+          { "en": "repetition", "ipa": "/ˌrepəˈtɪʃən/", "kh": "ការធ្វើដដែលៗ" }
+        ]
+      },
+      {
+        "chapter": "Chapter 2",
+        "headingEn": "Expressing Opinions Clearly",
+        "headingKh": "ការបញ្ចេញយោបល់ប្រកបដោយហេតុផល",
+        "bodyEn": "In my view, technology has transformed education more than any other tool. While traditional classrooms remain valuable, mobile apps allow learners to practice anytime. Therefore, combining both approaches produces the strongest outcome.",
+        "bodyKh": "តាមទស្សនៈរបស់ខ្ញុំ បច្ចេកវិទ្យាបានផ្លាស់ប្តូរការអប់រំច្រើនជាងឧបករណ៍ណាទាំងអស់។ ខណៈថ្នាក់រៀនបុរាណនៅតែមានតម្លៃ កម្មវិធីទូរសព្ទអនុញ្ញាតឲ្យអ្នកសិក្សាហ្វឹកហាត់គ្រប់ពេល។ ដូច្នេះ ការផ្សំវិធីទាំងពីរបង្កើតលទ្ធផលល្អបំផុត។",
+        "noteKh": "ពាក្យភ្ជាប់កម្រិត B2៖ In my view (តាមទស្សនៈខ្ញុំ), While... (ខណៈដែល...), Therefore (ដូច្នេះ)។",
+        "vocab": [
+          { "en": "transform", "ipa": "/trænsˈfɔːrm/", "kh": "ផ្លាស់ប្តូរទាំងស្រុង" },
+          { "en": "approach", "ipa": "/əˈproʊtʃ/", "kh": "វិធីសាស្ត្រ/គន្លង" }
+        ]
+      },
+      {
+        "chapter": "Chapter 3",
+        "headingEn": "Using Relative Clauses Smoothly",
+        "headingKh": "ការភ្ជាប់ប្រយោគវែងឲ្យរលូន",
+        "bodyEn": "People who read regularly expand their vocabulary effortlessly. Choose books that match your curiosity, whether they cover language, business, or finance. A topic which excites you will always keep you turning pages.",
+        "bodyKh": "មនុស្សដែលអានសៀវភៅជាប្រចាំពង្រីកវាក្យស័ព្ទដោយមិនបាច់បង្ខំ។ ជ្រើសសៀវភៅដែលត្រូវនឹងចំណង់ចំណូលចិត្តអ្នក មិនថាជាភាសា ជំនួញ ឬហិរញ្ញវត្ថុទេ។ ប្រធានបទដែលធ្វើឲ្យអ្នករំភើបនឹងធ្វើឲ្យអ្នកចង់បើកទំព័រអានបន្តជានិច្ច។",
+        "noteKh": "Relative Clauses៖ 'People who...' (មនុស្ស) | 'books that...' / 'topic which...' (វត្ថុ/ប្រធានបទ)។",
+        "vocab": [
+          { "en": "effortlessly", "ipa": "/ˈefərtləsli/", "kh": "យ៉ាងងាយស្រួល/មិនបាច់ប្រឹង" },
+          { "en": "expand", "ipa": "/ɪkˈspænd/", "kh": "ពង្រីក" }
+        ]
+      },
+      {
+        "chapter": "Chapter 4",
+        "headingEn": "Hypothetical Thinking (Conditionals)",
+        "headingKh": "ការគិតបែបលក្ខខណ្ឌ និងការស្រមៃ",
+        "bodyEn": "If you dedicated just fifteen minutes every evening to reading, your comprehension would double within six months. Imagine how confident you would feel if you could understand international news without pausing to translate.",
+        "bodyKh": "ប្រសិនបើអ្នកលះបង់តែ ១៥ នាទីរៀងរាល់ល្ងាចសម្រាប់ការអាន ការយល់ដឹងរបស់អ្នកនឹងកើនទ្វេដងក្នុងរយៈពេល ៦ ខែ។ ស្រមៃមើលថាអ្នកនឹងមានទំនុកចិត្តប៉ុណ្ណា បើអ្នកអាចយល់ព័ត៌មានអន្តរជាតិដោយមិនបាច់ឈប់បកប្រែ។",
+        "noteKh": "Second Conditional៖ If + V2 ('dedicated') → would + V1 ('would double') សម្រាប់ការស្រមៃលើកទឹកចិត្ត។",
+        "vocab": [
+          { "en": "dedicate", "ipa": "/ˈdedɪkeɪt/", "kh": "លះបង់/ឧទ្ទិសពេល" },
+          { "en": "comprehension", "ipa": "/ˌkɑːmprɪˈhenʃən/", "kh": "ការយល់ដឹង" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-4",
+    "num": 4,
+    "category": "english",
+    "level": "C1–C2",
+    "color": "var(--chart-4)",
+    "titleEn": "Advanced English Mastery",
+    "titleKh": "ភាសាអង់គ្លេសកម្រិតខ្ពស់ និងវិជ្ជាជីវៈ",
+    "subtitleKh": "Inversion, Subjunctive, Cleft Sentences និងសំណេរថ្នាក់ C2",
+    "pages": [
+      {
+        "chapter": "Chapter 1",
+        "headingEn": "The Power of Negative Inversion",
+        "headingKh": "អានុភាពនៃការត្រឡប់ប្រធាន (Inversion)",
+        "bodyEn": "Rarely do learners realize that word order itself carries emotional weight. Not only does inversion elevate formal writing, but it also commands attention during presentations. Seldom has a single grammatical shift made speech sound so authoritative.",
+        "bodyKh": "កម្រណាស់ដែលអ្នកសិក្សាដឹងថា លំដាប់ពាក្យខ្លួនឯងក៏ផ្ទុកនូវទម្ងន់អារម្មណ៍ដែរ។ មិនត្រឹមតែ Inversion លើកកម្ពស់សំណេរផ្លូវការប៉ុណ្ណោះទេ ថែមទាំងទាក់ទាញការចាប់អារម្មណ៍ពេលធ្វើបទបង្ហាញផងដែរ។ កម្រមានការប្តូរវេយ្យាករណ៍តែមួយណាដែលធ្វើឲ្យសម្តីមានអានុភាពបែបនេះណាស់។",
+        "noteKh": "C2 Inversion៖ 'Rarely do learners...', 'Not only does inversion...', 'Seldom has a single...'។",
+        "vocab": [
+          { "en": "elevate", "ipa": "/ˈeləveɪt/", "kh": "លើកកម្ពស់" },
+          { "en": "authoritative", "ipa": "/əˈθɔːrəteɪtɪv/", "kh": "មានអានុភាព/គួរឲ្យជឿជាក់" }
+        ]
+      },
+      {
+        "chapter": "Chapter 2",
+        "headingEn": "Precision with Formal Subjunctive",
+        "headingKh": "ភាពជាក់លាក់ជាមួយ Subjunctive ផ្លូវការ",
+        "bodyEn": "In executive communication, precision matters. It is imperative that every team member be aligned before launching a new initiative. Leaders often insist that key assumptions be tested rigorously rather than accepted blindly.",
+        "bodyKh": "ក្នុងការទំនាក់ទំនងកម្រិតថ្នាក់ដឹកនាំ ភាពជាក់លាក់គឺសំខាន់ណាស់។ វាចាំបាច់បំផុតដែលសមាជិកគ្រប់រូបត្រូវមានការយល់ស្របគ្នាមុនចាប់ផ្តើមគំនិតផ្តួចផ្តើមថ្មី។ អ្នកដឹកនាំតែងទទូចឲ្យសាកល្បងសម្មតិកម្មសំខាន់ៗយ៉ាងម៉ត់ចត់ ជាជាងជឿដោយងងឹតងងល់។",
+        "noteKh": "Formal Subjunctive៖ 'imperative that ... be aligned' និង 'insist that ... be tested' (ប្រើ be ជំនួស is/are)។",
+        "vocab": [
+          { "en": "rigorously", "ipa": "/ˈrɪɡərəsli/", "kh": "យ៉ាងម៉ត់ចត់/តឹងរ៉ឹង" },
+          { "en": "assumption", "ipa": "/əˈsʌmpʃən/", "kh": "សម្មតិកម្ម" }
+        ]
+      },
+      {
+        "chapter": "Chapter 3",
+        "headingEn": "Highlighting Ideas with Cleft Sentences",
+        "headingKh": "ការសង្កត់គំនិតសំខាន់ដោយ Cleft Sentences",
+        "bodyEn": "What distinguishes an advanced speaker from an intermediate one is nuance. It is consistency, rather than raw talent, that ultimately drives mastery. By framing your core message clearly, you guide your listener directly to what matters most.",
+        "bodyKh": "អ្វីដែលញែកអ្នកនិយាយកម្រិតខ្ពស់ពីកម្រិតមធ្យមគឺភាពល្អិតល្អន់នៃអត្ថន័យ។ គឺភាពជាប់លាប់ ជាជាងទេពកោសល្យពីកំណើត ដែលជំរុញទៅរកភាពស្ទាត់ជំនាញ។ តាមរយៈការរៀបសារស្នូលឲ្យច្បាស់ អ្នកដឹកនាំអ្នកស្តាប់ចំចំណុចសំខាន់បំផុត។",
+        "noteKh": "Cleft Sentences៖ 'What distinguishes ... is ...' និង 'It is consistency ... that ...' សម្រាប់សង្កត់ន័យ។",
+        "vocab": [
+          { "en": "nuance", "ipa": "/ˈnuːɑːns/", "kh": "ភាពល្អិតល្អន់នៃអត្ថន័យ" },
+          { "en": "distinguish", "ipa": "/dɪˈstɪŋɡwɪʃ/", "kh": "ញែកឲ្យខុសគ្នា" }
+        ]
+      },
+      {
+        "chapter": "Chapter 4",
+        "headingEn": "Concise Academic & Business Style",
+        "headingKh": "សំណេរខ្លីខ្លឹមថ្នាក់សិក្សា និងធុរកិច្ច",
+        "bodyEn": "Strong communicators avoid wordy filler and select exact verbs. Rather than writing make a careful examination of the data, simply write scrutinize the data. Clarity is not the opposite of sophistication; it is the highest form of it.",
+        "bodyKh": "អ្នកទំនាក់ទំនងពូកែជៀសវាងពាក្យរាយរ៉ាប់ឥតប្រយោជន៍ ហើយជ្រើសកិរិយាសព្ទចំៗ។ ជំនួសការសរសេរវែង គ្រាន់តែប្រើ 'scrutinize the data'។ ភាពច្បាស់លាស់មិនមែនផ្ទុយពីភាពជំនាញទេ តែវាជាកម្រិតខ្ពស់បំផុតនៃភាពជំនាញ។",
+        "noteKh": "C2 Lexical Choice៖ ប្រើកិរិយាសព្ទមានទម្ងន់ (scrutinize = ពិនិត្យយ៉ាងល្អិតល្អន់) ជំនួសឃ្លាវែង។",
+        "vocab": [
+          { "en": "scrutinize", "ipa": "/ˈskruːtənaɪz/", "kh": "ពិនិត្យយ៉ាងល្អិតល្អន់" },
+          { "en": "sophistication", "ipa": "/səˌfɪstɪˈkeɪʃən/", "kh": "ភាពទំនើប/ជំនាញខ្ពស់" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-5",
+    "num": 5,
+    "category": "conversation",
+    "level": "A1–B1",
+    "color": "var(--chart-5)",
+    "titleEn": "Daily Conversation Handbook",
+    "titleKh": "សៀវភៅសន្ទនាប្រចាំថ្ងៃតាមស្ថានភាពពិត",
+    "subtitleKh": "ការសន្ទនានៅហាងកាហ្វេ កន្លែងធ្វើការ ផ្សារ និងការណាត់ជួប",
+    "pages": [
+      {
+        "chapter": "Scene 1",
+        "headingEn": "At a Coffee Shop",
+        "headingKh": "ការសន្ទនានៅហាងកាហ្វេ",
+        "bodyEn": "Good morning! Could I get an iced latte with less sugar, please? Sure, would you like that for here or to go? To go, please. Also, do you accept QR payment? Yes, feel free to scan right here.",
+        "bodyKh": "អរុណសួស្តី! តើខ្ញុំអាចសុំកាហ្វេឡាតេទឹកកកផ្អែមតិចមួយកែវបានទេ? បាទ/ចាស តើបងញ៉ាំនៅទីនេះ ឬយកទៅជាមួយ? យកទៅជាមួយ។ ហើយតើហាងទទួលស្កេន QR ទេ? ចាស សូមស្កេនត្រង់នេះបាន។",
+        "noteKh": "ឃ្លាជីវិតពិត៖ 'for here or to go?' (ញ៉ាំនៅហាង ឬយកទៅ?) និង 'feel free to...' (សូមតាមសប្បាយ/អាចធ្វើបាន)។",
+        "vocab": [
+          { "en": "to go", "ipa": "/tuː ɡoʊ/", "kh": "ខ្ចប់យកទៅ" },
+          { "en": "accept", "ipa": "/əkˈsept/", "kh": "ទទួលយក" }
+        ]
+      },
+      {
+        "chapter": "Scene 2",
+        "headingEn": "Small Talk with a Colleague",
+        "headingKh": "ការជជែកសួរសុខទុក្ខមិត្តរួមការងារ",
+        "bodyEn": "Hey, how was your weekend? It was really relaxing! I visited my hometown and spent time with my parents. That sounds wonderful. By the way, are you ready for our afternoon meeting? Almost ready, just finishing two slides.",
+        "bodyKh": "ហេ ចុងសប្តាហ៍របស់អ្នកយ៉ាងណាដែរ? សម្រាកបានស្រួលណាស់! ខ្ញុំបានទៅលេងស្រុកកំណើត និងនៅជាមួយប៉ាម៉ាក់។ ស្តាប់ទៅល្អណាស់។ និយាយអីចឹង តើអ្នករួចរាល់សម្រាប់ប្រជុំរសៀលនេះនៅ? ជិតរួចហើយ នៅតែ ២ ស្លាយទៀត។",
+        "noteKh": "ឃ្លាប្តូរប្រធានបទធម្មជាតិ៖ 'By the way...' (និយាយអីចឹង...) ប្រើបានរាល់ថ្ងៃ!។",
+        "vocab": [
+          { "en": "hometown", "ipa": "/ˈhoʊmtaʊn/", "kh": "ស្រុកកំណើត" },
+          { "en": "by the way", "ipa": "/baɪ ðə weɪ/", "kh": "និយាយអីចឹង" }
+        ]
+      },
+      {
+        "chapter": "Scene 3",
+        "headingEn": "Making Plans with Friends",
+        "headingKh": "ការណាត់ជួបជាមួយមិត្តភក្តិ",
+        "bodyEn": "Are you free this Saturday evening? I was thinking of trying that new noodle place downtown. Count me in! What time works best for you? Let us meet around six thirty so we avoid the rush.",
+        "bodyKh": "តើល្ងាចថ្ងៃសៅរ៍នេះអ្នកទំនេរទេ? ខ្ញុំគិតចង់សាកហាងគុយទាវថ្មីនៅកណ្តាលក្រុង។ ដាក់ឈ្មោះខ្ញុំផង! តើម៉ោងប៉ុន្មានស្រួលសម្រាប់អ្នក? តោះជួបគ្នាម៉ោង ៦ កន្លះ ដើម្បីកុំឲ្យប៉ះពេលមនុស្សច្រើន។",
+        "noteKh": "ឃ្លាជនជាតិដើម៖ 'Count me in!' (ខ្ញុំទៅដែរ/ចូលរួមដែរ!) និង 'What time works best?' (ម៉ោងណាស្រួលបំផុត?)។",
+        "vocab": [
+          { "en": "count me in", "ipa": "/kaʊnt miː ɪn/", "kh": "ដាក់ខ្ញុំចូលរួមដែរ" },
+          { "en": "avoid", "ipa": "/əˈvɔɪd/", "kh": "ជៀសវាង" }
+        ]
+      },
+      {
+        "chapter": "Scene 4",
+        "headingEn": "Handling Misunderstandings Politely",
+        "headingKh": "ការដោះស្រាយពេលស្តាប់មិនច្បាស់ដោយសុភាព",
+        "bodyEn": "Sorry, I did not quite catch that last part. Could you say it again a bit more slowly? No problem at all! I meant that we should confirm the address before leaving. Got it, thanks for clarifying!",
+        "bodyKh": "សុំទោស ខ្ញុំស្តាប់ផ្នែកចុងក្រោយមិនសូវច្បាស់ទេ។ តើអ្នកអាចនិយាយម្តងទៀតយឺតជាងនេះបន្តិចបានទេ? គ្មានបញ្ហាទេ! ខ្ញុំចង់មានន័យថាយើងគួរពិនិត្យអាសយដ្ឋានមុនចេញដំណើរ។ យល់ហើយ អរគុណដែលបញ្ជាក់!",
+        "noteKh": "ឃ្លាជួយសង្គ្រោះពេលសន្ទនា៖ 'I did not quite catch that' (ខ្ញុំស្តាប់មិនសូវទាន់) និង 'Thanks for clarifying'។",
+        "vocab": [
+          { "en": "clarify", "ipa": "/ˈklærəfaɪ/", "kh": "បញ្ជាក់ឲ្យច្បាស់" },
+          { "en": "confirm", "ipa": "/kənˈfɜːrm/", "kh": "បញ្ជាក់ឡើងវិញ" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-6",
+    "num": 6,
+    "category": "conversation",
+    "level": "B1–C1",
+    "color": "var(--chart-6)",
+    "titleEn": "Speak Like a Native",
+    "titleKh": "ឃ្លាធម្មជាតិ Idioms និង Phrasal Verbs ប្រើរាល់ថ្ងៃ",
+    "subtitleKh": "និយាយឲ្យស្តាប់ទៅធម្មជាតិដូចជនជាតិដើម",
+    "pages": [
+      {
+        "chapter": "Chapter 1",
+        "headingEn": "Everyday Idioms That Actually Matter",
+        "headingKh": "សុភាសិតខ្លីៗ (Idioms) ដែលប្រើពិតរាល់ថ្ងៃ",
+        "bodyEn": "When something is very easy, native speakers say it is a piece of cake. If you are feeling slightly sick, you might say you are under the weather. And when you decide to stop working for the night, simply say let us call it a day.",
+        "bodyKh": "ពេលអ្វីមួយងាយស្រួលណាស់ ជនជាតិដើមនិយាយថា 'a piece of cake'។ បើមិនសូវស្រួលខ្លួន គេថា 'under the weather'។ ហើយពេលឈប់ធ្វើការសម្រាកសម្រាប់ថ្ងៃនេះ គេថា 'let us call it a day'។",
+        "noteKh": "កុំបកប្រែ Idioms តាមន័យត្រង់ — ត្រូវចាំអត្ថន័យទាំងឃ្លា!",
+        "vocab": [
+          { "en": "piece of cake", "ipa": "/piːs əv keɪk/", "kh": "ងាយស្រួលណាស់" },
+          { "en": "call it a day", "ipa": "/kɔːl ɪt ə deɪ/", "kh": "បញ្ចប់ការងារថ្ងៃនេះ" }
+        ]
+      },
+      {
+        "chapter": "Chapter 2",
+        "headingEn": "Essential Phrasal Verbs for Daily Life",
+        "headingKh": "កិរិយាសព្ទផ្សំសំខាន់ៗប្រចាំថ្ងៃ",
+        "bodyEn": "Native speakers rarely say postpone; they say put off. Instead of saying discover a solution, they say figure it out. If a friend visits unexpectedly, they drop by. Mastering these short verb pairs makes your speech flow naturally.",
+        "bodyKh": "ជនជាតិដើមកម្រនិយាយ postpone ណាស់ គេប្រើ 'put off' (ពន្យារពេល)។ ជំនួស discover a solution គេប្រើ 'figure it out' (រកដំណោះស្រាយឃើញ)។ ហើយ 'drop by' មានន័យថាឆៀងចូលលេង។",
+        "noteKh": "Phrasal Verb + Pronoun៖ ដាក់ 'it/them' នៅកណ្តាល → 'figure it out', 'put it off'។",
+        "vocab": [
+          { "en": "figure out", "ipa": "/ˈfɪɡjər aʊt/", "kh": "រកដំណោះស្រាយ/យល់" },
+          { "en": "drop by", "ipa": "/drɑːp baɪ/", "kh": "ឆៀងចូលលេង" }
+        ]
+      },
+      {
+        "chapter": "Chapter 3",
+        "headingEn": "Natural Fillers & Thinking Time",
+        "headingKh": "ពាក្យទុកពេលគិតពេលនិយាយកុំឲ្យគាំង",
+        "bodyEn": "Everyone needs a second to think while speaking. Instead of staying silent, use natural bridges like That is a great question, Well honestly, or Let me think about that for a moment. These phrases buy you time smoothly.",
+        "bodyKh": "គ្រប់គ្នាត្រូវការពេល ១–២ វិនាទីដើម្បីគិតពេលនិយាយ។ ជំនួសការស្ងៀមឈឹង សូមប្រើឃ្លាភ្ជាប់ដូចជា 'That is a great question', 'Well honestly', ឬ 'Let me think about that for a moment'។",
+        "noteKh": "គន្លឹះនិយាយស្ទាត់៖ ប្រើឃ្លាទាំងនេះជួយឲ្យការសន្ទនាមិនដាច់ចង្វាក់។",
+        "vocab": [
+          { "en": "honestly", "ipa": "/ˈɑːnɪstli/", "kh": "និយាយដោយត្រង់" },
+          { "en": "smoothly", "ipa": "/ˈsmuːðli/", "kh": "យ៉ាងរលូន" }
+        ]
+      },
+      {
+        "chapter": "Chapter 4",
+        "headingEn": "Connected Speech & Linking Sounds",
+        "headingKh": "ការភ្ជាប់សូរសំឡេងពេលនិយាយលឿន",
+        "bodyEn": "In fast spoken English, words link together like music. For example, kind of often sounds like kinda, and going to becomes gonna in casual talk. Practice linking final consonants to starting vowels, such as pick it up.",
+        "bodyKh": "ក្នុងការនិយាយអង់គ្លេសលឿន ពាក្យភ្ជាប់គ្នាដូចតន្ត្រី។ ឧទាហរណ៍ kind of អានលឿនដូច kinda ហើយ going to ដូច gonna ក្នុងការនិយាយធម្មតា។ ហ្វឹកហាត់ភ្ជាប់ព្យញ្ជនៈចុងទៅស្រៈដើម ដូចជា pick-it-up។",
+        "noteKh": "ចំណាំ៖ ប្រើ gonna/kinda តែពេលនិយាយស្និទ្ធស្នាល — ពេលសរសេរផ្លូវការត្រូវសរសេរពេញ going to / kind of។",
+        "vocab": [
+          { "en": "casual", "ipa": "/ˈkæʒuəl/", "kh": "សាមញ្ញ/មិនផ្លូវការ" },
+          { "en": "consonant", "ipa": "/ˈkɑːnsənənt/", "kh": "ព្យញ្ជនៈ" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-7",
+    "num": 7,
+    "category": "conversation",
+    "level": "B1–C2",
+    "color": "var(--chart-1)",
+    "titleEn": "Art of Confident Speaking",
+    "titleKh": "សិល្បៈនៃការនិយាយប្រកបដោយទំនុកចិត្ត",
+    "subtitleKh": "ទ្រឹស្ដីជំនះភាពភ័យខ្លាច ការរៀបគំនិត និងការស្តាប់យល់លឿន",
+    "pages": [
+      {
+        "chapter": "Principle 1",
+        "headingEn": "Overcoming the Fear of Mistakes",
+        "headingKh": "ការជំនះភាពភ័យខ្លាចនិយាយខុស",
+        "bodyEn": "Fluency is not perfection; fluency is communication. Native listeners care about your ideas, not a missing article or a tiny grammar slip. Speak clearly, keep eye contact, and treat every conversation as friendly practice.",
+        "bodyKh": "ភាពស្ទាត់មិនមែនជាភាពឥតខ្ចោះទេ តែជាការទំនាក់ទំនងឲ្យយល់គ្នា។ អ្នកស្តាប់ជនជាតិដើមចាប់អារម្មណ៍លើគំនិតរបស់អ្នក មិនមែនកំហុសវេយ្យាករណ៍តូចតាចទេ។ និយាយឲ្យច្បាស់ មើលភ្នែកគ្នា និងចាត់ទុករាល់ការសន្ទនាជាការហ្វឹកហាត់។",
+        "noteKh": "ទ្រឹស្ដីសំខាន់៖ និយាយឲ្យបានច្រើនសិន → ទើបកែលម្អឲ្យស្អាតតាមក្រោយ!",
+        "vocab": [
+          { "en": "perfection", "ipa": "/pərˈfekʃən/", "kh": "ភាពឥតខ្ចោះ" },
+          { "en": "slip", "ipa": "/slɪp/", "kh": "កំហុសភ្លាត់តូច" }
+        ]
+      },
+      {
+        "chapter": "Principle 2",
+        "headingEn": "The PREP Speaking Framework",
+        "headingKh": "រូបមន្ត PREP សម្រាប់និយាយឲ្យមានរបៀប",
+        "bodyEn": "Whenever you answer a hard question, use PREP: Point, Reason, Example, and Point again. State your main opinion first, explain why, share one short example, and wrap up clearly. This four-step theory keeps your speech sharp.",
+        "bodyKh": "រាល់ពេលឆ្លើយសំណួរពិបាក សូមប្រើរូបមន្ត PREP៖ ចំណុចគោល (Point) → ហេតុផល (Reason) → ឧទាហរណ៍ (Example) → សង្ខេបចំណុចគោលវិញ (Point)។ ទ្រឹស្ដី ៤ ជំហាននេះធ្វើឲ្យសម្តីអ្នកមុតស្រួច និងមានទម្ងន់។",
+        "noteKh": "ប្រើរូបមន្ត PREP ទាំងក្នុងសម្ភាសន៍ការងារ ប្រឡង IELTS Speaking និងកិច្ចប្រជុំ!",
+        "vocab": [
+          { "en": "framework", "ipa": "/ˈfreɪmwɜːrk/", "kh": "ក្របខណ្ឌ/រូបមន្ត" },
+          { "en": "wrap up", "ipa": "/ræp ʌp/", "kh": "សង្ខេបបញ្ចប់" }
+        ]
+      },
+      {
+        "chapter": "Principle 3",
+        "headingEn": "Voice Rhythm, Stress, and Pauses",
+        "headingKh": "ចង្វាក់សំឡេង ការសង្កត់ពាក្យ និងការឈប់ដកដង្ហើម",
+        "bodyEn": "Great speakers do not rush. Pausing for half a second before an important word gives your listener time to absorb your message. Stress key nouns and verbs, and let your tone drop slightly at the end of a statement.",
+        "bodyKh": "អ្នកនិយាយពូកែមិនប្រញាប់ប្រញាល់ទេ។ ការឈប់កន្លះវិនាទីមុនពាក្យសំខាន់ ផ្តល់ពេលឲ្យអ្នកស្តាប់ជ្រាបសាររបស់អ្នក។ សង្កត់សំឡេងលើនាម និងកិរិយាសព្ទសំខាន់ៗ ហើយបន្ទាបសំឡេងបន្តិចនៅចុងប្រយោគ។",
+        "noteKh": "ហ្វឹកហាត់ក្នុងផ្ទាំង Shadowing ដោយចាប់ផ្តើមពីល្បឿន 0.85x ដើម្បីចាប់ចង្វាក់សង្កត់សំឡេង។",
+        "vocab": [
+          { "en": "absorb", "ipa": "/əbˈzɔːrb/", "kh": "ស្រូបយក/ជ្រាបយល់" },
+          { "en": "rhythm", "ipa": "/ˈrɪðəm/", "kh": "ចង្វាក់" }
+        ]
+      },
+      {
+        "chapter": "Principle 4",
+        "headingEn": "Active Listening Builds Better Replies",
+        "headingKh": "ការស្តាប់យ៉ាងយកចិត្តទុកដាក់បង្កើតចម្លើយល្អ",
+        "bodyEn": "Half of great speaking is active listening. Focus on keywords instead of translating every syllable. Paraphrase what you heard by saying So if I understand correctly, you mean... This confirms clarity and shows respect.",
+        "bodyKh": "ពាក់កណ្តាលនៃការនិយាយពូកែគឺការស្តាប់ដោយយកចិត្តទុកដាក់។ ផ្តោតលើពាក្យគន្លឹះជំនួសការបកប្រែគ្រប់ព្យាង្គ។ និយាយសង្ខេបឡើងវិញថា 'So if I understand correctly, you mean...' ដើម្បីបញ្ជាក់ភាពច្បាស់លាស់ និងការគោរព។",
+        "noteKh": "ឃ្លាមាស៖ 'So if I understand correctly...' ប្រើបានទាំងក្នុងសន្ទនា និងធុរកិច្ច។",
+        "vocab": [
+          { "en": "paraphrase", "ipa": "/ˈpærəfreɪz/", "kh": "និយាយឡើងវិញតាមពាក្យខ្លួនឯង" },
+          { "en": "syllable", "ipa": "/ˈsɪləbəl/", "kh": "ព្យាង្គ" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-8",
+    "num": 8,
+    "category": "trading",
+    "level": "B1–B2",
+    "color": "var(--chart-2)",
+    "titleEn": "Trading English & Market Basics",
+    "titleKh": "ភាសាអង់គ្លេស Trading និងគ្រឹះទីផ្សារហិរញ្ញវត្ថុ",
+    "subtitleKh": "វាក្យស័ព្ទស្នូល ទ្រឹស្ដីទីផ្សារ Trend, Support & Resistance",
+    "pages": [
+      {
+        "chapter": "Lesson 1",
+        "headingEn": "Core Trading Vocabulary",
+        "headingKh": "វាក្យស័ព្ទស្នូលដែល Trader គ្រប់រូបត្រូវចេះ",
+        "bodyEn": "In financial markets, buyers are called bulls because they push prices up, while sellers are called bears because they drive prices down. Liquidity measures how easily you can buy or sell an asset without moving the price sharply.",
+        "bodyKh": "ក្នុងទីផ្សារហិរញ្ញវត្ថុ អ្នកទិញត្រូវបានហៅថា Bulls (គោ) ព្រោះរុញតម្លៃឡើង ឯអ្នកលក់ហៅថា Bears (ខ្លាឃ្មុំ) ព្រោះរុញតម្លៃចុះ។ Liquidity (សន្ទនីយភាព) វាស់ថាតើអ្នកអាចទិញឬលក់ទ្រព្យបានងាយប៉ុណ្ណាដោយមិនធ្វើឲ្យតម្លៃប្រែប្រួលខ្លាំង។",
+        "noteKh": "ពាក្យ Trading ប្រើញឹក៖ Bullish (ទិសដៅឡើង), Bearish (ទិសដៅចុះ), Liquidity (សន្ទនីយភាព)។",
+        "vocab": [
+          { "en": "bullish", "ipa": "/ˈbʊlɪʃ/", "kh": "និន្នាការឡើង" },
+          { "en": "liquidity", "ipa": "/lɪˈkwɪdəti/", "kh": "សន្ទនីយភាពទីផ្សារ" }
+        ]
+      },
+      {
+        "chapter": "Lesson 2",
+        "headingEn": "Understanding Market Trends",
+        "headingKh": "ការយល់ដឹងអំពីនិន្នាការទីផ្សារ (Market Trend)",
+        "bodyEn": "An uptrend forms higher highs and higher lows, showing strong buyer control. A downtrend creates lower highs and lower lows. When price moves sideways between two levels, the market is ranging. Always identify the trend before planning any trade.",
+        "bodyKh": "និន្នាការឡើង (Uptrend) បង្កើតកំពូលខ្ពស់ជាងមុន (Higher Highs) និងបាតខ្ពស់ជាងមុន (Higher Lows)។ និន្នាការចុះ (Downtrend) បង្កើតកំពូលទាបជាងមុន និងបាតទាបជាងមុន។ ពេលតម្លៃដើរទ្រឹងចន្លោះកម្រិតពីរ ហៅថា Ranging។",
+        "noteKh": "ឃ្លាទ្រឹស្ដីល្បី៖ 'The trend is your friend' — កុំប្រឆាំងនិន្នាការធំដោយគ្មានហេតុផលច្បាស់។",
+        "vocab": [
+          { "en": "uptrend", "ipa": "/ˈʌptrend/", "kh": "និន្នាការឡើង" },
+          { "en": "ranging", "ipa": "/ˈreɪndʒɪŋ/", "kh": "ដើរទ្រឹងក្នុងចន្លោះ" }
+        ]
+      },
+      {
+        "chapter": "Lesson 3",
+        "headingEn": "Support, Resistance, and Breakouts",
+        "headingKh": "តំបន់ទ្រ (Support), តំបន់ទប់ (Resistance) និង Breakout",
+        "bodyEn": "Support is a price zone where buying demand often stops a decline, like a floor. Resistance acts like a ceiling where selling pressure appears. When price breaks decisively above resistance, that old ceiling frequently becomes new support.",
+        "bodyKh": "Support គឺជាតំបន់តម្លៃដែលតម្រូវការទិញតែងទ្រមិនឲ្យចុះបន្ត (ដូចកម្រាលឥដ្ឋ)។ Resistance ដូចពិដានដែលមានសម្ពាធលក់។ ពេលតម្លៃទម្លុះឡើងផុត Resistance យ៉ាងដាច់ខាត ពិដានចាស់នោះតែងក្លាយជា Support ថ្មី។",
+        "noteKh": "វេយ្យាករណ៍៖ 'acts like a ceiling' (ដើរតួដូចពិដាន) និង 'breaks decisively' (ទម្លុះយ៉ាងដាច់ខាត)។",
+        "vocab": [
+          { "en": "resistance", "ipa": "/rɪˈzɪstəns/", "kh": "តំបន់ទប់តម្លៃ" },
+          { "en": "breakout", "ipa": "/ˈbreɪkaʊt/", "kh": "ការទម្លុះចេញពីតំបន់" }
+        ]
+      },
+      {
+        "chapter": "Lesson 4",
+        "headingEn": "Reading Candlesticks in Plain English",
+        "headingKh": "ការអានទៀន (Candlesticks) ជាភាសាអង់គ្លេស",
+        "bodyEn": "Each candlestick tells a four-part story: open, high, low, and close. A long lower wick reveals that sellers pushed price down, yet buyers stepped in strongly to reject lower levels. Never read one candle in isolation; check the context.",
+        "bodyKh": "ទៀននីមួយៗប្រាប់រឿង ៤ ផ្នែក៖ តម្លៃបើក (Open), ខ្ពស់បំផុត (High), ទាបបំផុត (Low) និងតម្លៃបិទ (Close)។ ជើងទៀនក្រោមវែង (Long Lower Wick) បង្ហាញថាអ្នកទិញបានចូលមករុញបដិសេធតម្លៃទាបយ៉ាងខ្លាំង។ កុំមើលតែទៀនមួយដើមដាច់ដោយឡែក ត្រូវមើលបរិបទរួម។",
+        "noteKh": "ពាក្យសំខាន់៖ Wick/Shadow (ជើង/ស្រមោលទៀន), Reject (បដិសេធតម្លៃ), Context (បរិបទទីផ្សារ)។",
+        "vocab": [
+          { "en": "candlestick", "ipa": "/ˈkændəlstɪk/", "kh": "ក្រាហ្វទៀន" },
+          { "en": "reject", "ipa": "/rɪˈdʒekt/", "kh": "បដិសេធ/រុញច្រាន" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-9",
+    "num": 9,
+    "category": "trading",
+    "level": "B2–C1",
+    "color": "var(--chart-3)",
+    "titleEn": "Price Action & Risk Management",
+    "titleKh": "ទ្រឹស្ដី Price Action និងការគ្រប់គ្រងហានិភ័យ",
+    "subtitleKh": "Market Structure, Risk/Reward, Position Sizing និង Trading Plan",
+    "pages": [
+      {
+        "chapter": "Chapter 1",
+        "headingEn": "Market Structure & Pullbacks",
+        "headingKh": "រចនាសម្ព័ន្ធទីផ្សារ និងការថយចុះ (Pullback)",
+        "bodyEn": "Markets rarely move in a straight line; they breathe through impulses and pullbacks. Patient traders wait for price to pull back into a key value zone instead of chasing green candles. Waiting for confirmation dramatically reduces false entries.",
+        "bodyKh": "ទីផ្សារកម្រដើរជាបន្ទាត់ត្រង់ណាស់ វាដកដង្ហើមតាមចលនារុញ (Impulse) និងការថយក្រោយ (Pullback)។ Trader អត់ធ្មត់តែងរង់ចាំតម្លៃថយមកតំបន់មានតម្លៃ ជំនួសការដេញតាមទៀនបៃតង។ ការរង់ចាំការបញ្ជាក់កាត់បន្ថយការចូលខុសយ៉ាងខ្លាំង។",
+        "noteKh": "ឃ្លា Trading៖ 'chasing candles' = ដេញតាមទៀន (កំហុសញឹកញាប់) | 'confirmation' = សញ្ញាបញ្ជាក់។",
+        "vocab": [
+          { "en": "pullback", "ipa": "/ˈpʊlbæk/", "kh": "ការថយតម្លៃបណ្តោះអាសន្ន" },
+          { "en": "confirmation", "ipa": "/ˌkɑːnfərˈmeɪʃən/", "kh": "ការបញ្ជាក់សញ្ញា" }
+        ]
+      },
+      {
+        "chapter": "Chapter 2",
+        "headingEn": "The Golden Rule of Risk Management",
+        "headingKh": "ច្បាប់មាសនៃការគ្រប់គ្រងហានិភ័យ",
+        "bodyEn": "Capital preservation comes before profit. Professional traders typically risk only one to two percent of their account on any single trade. If you lose five trades in a row with one percent risk, you still keep ninety-five percent of your capital.",
+        "bodyKh": "ការការពារដើមទុនមកមុនការរកប្រាក់ចំណេញ។ Trader អាជីពជាទូទៅហ៊ានប្រថុយតែ ១% ទៅ ២% នៃគណនីប៉ុណ្ណោះក្នុងមួយប្រតិបត្តិការ។ បើខាត ៥ ដងជាប់គ្នាដោយប្រថុយ ១% អ្នកនៅសល់ដើមទុនដល់ទៅ ៩៥%។",
+        "noteKh": "ទ្រឹស្ដីសំខាន់៖ Capital Preservation (ការថែរក្សាដើមទុន) គឺជាជីវិតរបស់ Trader។",
+        "vocab": [
+          { "en": "preservation", "ipa": "/ˌprezərˈveɪʃən/", "kh": "ការថែរក្សាការពារ" },
+          { "en": "capital", "ipa": "/ˈkæpɪtəl/", "kh": "ដើមទុន" }
+        ]
+      },
+      {
+        "chapter": "Chapter 3",
+        "headingEn": "Risk-to-Reward & Expectancy",
+        "headingKh": "សមាមាត្រ Risk-to-Reward និងគណិតវិទ្យានៃជ័យជម្នះ",
+        "bodyEn": "You do not need to win eighty percent of your trades to be profitable. With a one-to-two risk-to-reward ratio, winning just forty percent of the time still generates a positive mathematical edge. Always define your stop loss before entering.",
+        "bodyKh": "អ្នកមិនចាំបាច់ឈ្នះ ៨០% ដើម្បីចំណេញទេ។ ជាមួយសមាមាត្រ Risk-to-Reward 1:2 (ខាត ១ ចំណេញ ២) សូម្បីឈ្នះតែ ៤០% ក៏នៅតែមានប្រៀបគណិតវិទ្យាវិជ្ជមានដែរ។ ត្រូវកំណត់ Stop Loss ជានិច្ចមុនចុចចូលប្រតិបត្តិការ។",
+        "noteKh": "ពាក្យគន្លឹះ៖ Risk-to-Reward Ratio (សមាមាត្រខាតទល់ចំណេញ), Mathematical Edge (ប្រៀបគណិតវិទ្យា)។",
+        "vocab": [
+          { "en": "profitable", "ipa": "/ˈprɑːfɪtəbəl/", "kh": "ដែលមានប្រាក់ចំណេញ" },
+          { "en": "edge", "ipa": "/edʒ/", "kh": "ឧត្តមភាព/ប្រៀបឈ្នះ" }
+        ]
+      },
+      {
+        "chapter": "Chapter 4",
+        "headingEn": "Writing a Clear Trading Plan",
+        "headingKh": "ការសរសេរផែនការជួញដូរ (Trading Plan)",
+        "bodyEn": "A written trading plan answers four questions: what markets you trade, when you enter, where you exit if wrong, and how you review results. Keeping a trade journal turns every mistake into valuable data rather than wasted money.",
+        "bodyKh": "Trading Plan ជាលាយលក្ខណ៍អក្សរឆ្លើយ ៤ សំណួរ៖ ជួញដូរទីផ្សារណា, ចូលពេលណា, ចេញត្រង់ណាបើខុស, និងពិនិត្យលទ្ធផលរបៀបណា។ ការកត់ត្រា Trade Journal បំប្លែងកំហុសទៅជាទិន្នន័យមានតម្លៃ។",
+        "noteKh": "ទម្លាប់អាជីព៖ Plan your trade, and trade your plan! (រៀបផែនការមុន ហើយធ្វើតាមផែនការ)។",
+        "vocab": [
+          { "en": "journal", "ipa": "/ˈdʒɜːrnəl/", "kh": "សៀវភៅកត់ត្រា" },
+          { "en": "exit", "ipa": "/ˈeɡzɪt/", "kh": "ចំណុចចេញ" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-10",
+    "num": 10,
+    "category": "trading",
+    "level": "B2–C2",
+    "color": "var(--chart-4)",
+    "titleEn": "Trading Psychology & Discipline",
+    "titleKh": "ចិត្តសាស្ត្រអ្នកជួញដូរ និងវិន័យជោគជ័យ",
+    "subtitleKh": "គ្រប់គ្រង FOMO, ភាពភ័យខ្លាច, ភាពលោភលន់ និងគិតបែបប្រូបាប៊ីលីតេ",
+    "pages": [
+      {
+        "chapter": "Mindset 1",
+        "headingEn": "Thinking in Probabilities",
+        "headingKh": "ការគិតតាមទ្រឹស្ដីប្រូបាប៊ីលីតេ",
+        "bodyEn": "Any single trade outcome is uncertain, even when your setup looks textbook perfect. Thinking in probabilities means judging your strategy across fifty trades, not one. When you accept uncertainty, emotional stress fades away.",
+        "bodyKh": "លទ្ធផលនៃប្រតិបត្តិការតែមួយគឺមិនប្រាកដប្រជាឡើយ ទោះរូបភាពស្អាតឥតខ្ចោះក៏ដោយ។ ការគិតតាមប្រូបាប៊ីលីតេមានន័យថាវាយតម្លៃយុទ្ធសាស្ត្រលើ ៥០ ប្រតិបត្តិការ មិនមែនតែ ១ ទេ។ ពេលអ្នកទទួលស្គាល់ភាពមិនប្រាកដប្រជា សម្ពាធអារម្មណ៍នឹងរសាយបាត់។",
+        "noteKh": "ទ្រឹស្ដីចិត្តសាស្ត្រ៖ កុំវាយតម្លៃខ្លួនឯងលើការឈ្នះឬចាញ់តែ ១ ដង — ផ្តោតលើដំណើរការត្រឹមត្រូវ!",
+        "vocab": [
+          { "en": "probability", "ipa": "/ˌprɑːbəˈbɪləti/", "kh": "ប្រូបាប៊ីលីតេ/លទ្ធភាព" },
+          { "en": "uncertainty", "ipa": "/ʌnˈsɜːrtənti/", "kh": "ភាពមិនប្រាកដប្រជា" }
+        ]
+      },
+      {
+        "chapter": "Mindset 2",
+        "headingEn": "Defeating FOMO and Revenge Trading",
+        "headingKh": "ការយកឈ្នះ FOMO និងការជួញដូរសងសឹក",
+        "bodyEn": "Fear of missing out tricks traders into entering late at terrible prices. Revenge trading happens when anger after a loss pushes you to double your risk. Remember: the market will always offer another opportunity tomorrow.",
+        "bodyKh": "FOMO (ខ្លាចខកខានឱកាស) បញ្ឆោតឲ្យចូលយឺតនៅតម្លៃមិនល្អ។ Revenge Trading (ការជួញដូរសងសឹក) កើតឡើងពេលកំហឹងក្រោយខាតជំរុញឲ្យបង្កើនហានិភ័យទ្វេដង។ ចាំថា៖ ទីផ្សារតែងមានឱកាសថ្មីជានិច្ចនៅថ្ងៃស្អែក។",
+        "noteKh": "វាក្យស័ព្ទចិត្តសាស្ត្រ៖ FOMO (Fear Of Missing Out), Revenge Trading (ជួញដូរសងសឹក)។",
+        "vocab": [
+          { "en": "revenge", "ipa": "/rɪˈvendʒ/", "kh": "ការសងសឹក" },
+          { "en": "opportunity", "ipa": "/ˌɑːpərˈtuːnəti/", "kh": "ឱកាស" }
+        ]
+      },
+      {
+        "chapter": "Mindset 3",
+        "headingEn": "Discipline Beats Intelligence",
+        "headingKh": "វិន័យឈ្នះលើភាពឆ្លាតវៃ",
+        "bodyEn": "Many brilliant people struggle in trading because they cannot follow their own rules. True discipline means doing nothing when no clear setup exists. Sitting on your hands is often the most profitable position you can take.",
+        "bodyKh": "មនុស្សឆ្លាតជាច្រើនជួបការលំបាកក្នុង Trading ព្រោះមិនអាចគោរពច្បាប់ខ្លួនឯងបាន។ វិន័យពិតប្រាកដគឺការមិនធ្វើអ្វីសោះពេលគ្មានសញ្ញាច្បាស់លាស់។ ការអង្គុយស្ងៀមរង់ចាំជារឿយៗគឺជាជំហរដែលចំណេញបំផុត។",
+        "noteKh": "សំនួនវោហារ Trading៖ 'Sitting on your hands' = អង្គុយស្ងៀមរង់ចាំដោយអត់ធ្មត់ មិនចុចចូលផ្តេសផ្តាស។",
+        "vocab": [
+          { "en": "discipline", "ipa": "/ˈdɪsəplɪn/", "kh": "វិន័យ" },
+          { "en": "brilliant", "ipa": "/ˈbrɪljənt/", "kh": "ឆ្លាតវៃខ្លាំង" }
+        ]
+      },
+      {
+        "chapter": "Mindset 4",
+        "headingEn": "Building Long-Term Consistency",
+        "headingKh": "ការកសាងភាពជាប់លាប់រយៈពេលវែង",
+        "bodyEn": "Sustainable trading is quiet, repetitive, and calm. Review your weekly journal, protect your mental energy, and never trade when exhausted. Just like mastering English, steady small habits compound into lasting mastery.",
+        "bodyKh": "Trading ដែលមាននិរន្តរភាពគឺស្ងប់ស្ងាត់ ដដែលៗ និងមានស្មារតីនឹងនរ។ ពិនិត្យកំណត់ត្រាប្រចាំសប្តាហ៍ ថែរក្សាថាមពលផ្លូវចិត្ត និងកុំជួញដូរពេលអស់កម្លាំង។ ដូចការរៀនភាសាអង់គ្លេសដែរ ទម្លាប់តូចៗជាប់លាប់បូកបន្តគ្នាទៅជាភាពស្ទាត់ជំនាញយូរអង្វែង។",
+        "noteKh": "សារចុងក្រោយ៖ Compounding (ការកើនឡើងបូកបន្ត) ប្រើបានទាំងសម្រាប់ចំណេះដឹង និងហិរញ្ញវត្ថុ!",
+        "vocab": [
+          { "en": "sustainable", "ipa": "/səˈsteɪnəbəl/", "kh": "មាននិរន្តរភាព" },
+          { "en": "compound", "ipa": "/kəmˈpaʊnd/", "kh": "កើនឡើងបូកបន្ត" }
+        ]
+      }
+    ]
+  }
+]
