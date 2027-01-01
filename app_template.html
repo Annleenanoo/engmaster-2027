@@ -313,7 +313,7 @@
         flashcards: STARTER_FLASHCARDS.map(c => ({ ...c })),
         chatHistory: defaultWelcome,
         geminiApiKey: "",
-        geminiModel: "gemini-2.5-flash",
+        geminiModel: "gemini-3.5-flash-lite",
         accent: "en-US",
         speed: 1.0,
         streak: 1,
@@ -321,6 +321,16 @@
         daily: { day: todayKey(), lessonsDone: 0, cardsReviewed: 0, shadowsDone: 0 },
         ...(base || {})
       };
+      try {
+        const gCfg = JSON.parse(localStorage.getItem("engmaster_2027_gemini_cfg") || "null");
+        if (gCfg && typeof gCfg === "object") {
+          if (gCfg.apiKey && !s.geminiApiKey) s.geminiApiKey = gCfg.apiKey;
+          if (gCfg.model) s.geminiModel = gCfg.model;
+        }
+      } catch (e) {}
+      if (!s.geminiModel || s.geminiModel === "gemini-2.5-flash" || s.geminiModel === "gemini-2.0-flash") {
+        s.geminiModel = "gemini-3.5-flash-lite";
+      }
       if (!Array.isArray(s.flashcards) || s.flashcards.length === 0) {
         s.flashcards = STARTER_FLASHCARDS.map(c => ({ ...c }));
       }
@@ -2912,8 +2922,13 @@
 
     async function callRealGeminiApi(userText) {
       const key = (state.geminiApiKey || "").trim();
-      const model = state.geminiModel || "gemini-2.5-flash";
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const preferred = state.geminiModel || "gemini-3.5-flash-lite";
+      const candidatesToTry = Array.from(new Set([
+        preferred,
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-flash-latest"
+      ]));
       const shownList = Array.from(getShownChatSentences()).slice(-18);
       const avoidClause = shownList.length
         ? ` NEVER repeat any of these previously shown sentences: ${shownList.map(s => '"' + s + '"').join(", ")}.`
@@ -2930,39 +2945,60 @@
         parts: [{ text: m.role === "user" ? m.text : (m.introKh || "OK") }]
       }));
       const contents = [...recentTurns, { role: "user", parts: [{ text: userText }] }];
+      const bodyStr = JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
+        generationConfig: { responseMimeType: "application/json", temperature: 0.9 }
+      });
 
-      let resp;
-      try {
-        resp = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents,
-            generationConfig: { responseMimeType: "application/json", temperature: 0.9 }
-          })
-        });
-      } catch (netErr) {
-        const err = new Error("SANDBOX_BLOCKED");
-        err.code = "SANDBOX_BLOCKED";
-        throw err;
-      }
+      let lastErr = null;
+      for (const model of candidatesToTry) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        let resp;
+        try {
+          resp = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": key
+            },
+            body: bodyStr
+          });
+        } catch (netErr) {
+          const err = new Error("SANDBOX_BLOCKED");
+          err.code = "SANDBOX_BLOCKED";
+          throw err;
+        }
 
-      if (!resp.ok) {
-        const err = new Error(`HTTP ${resp.status}`);
-        err.code = resp.status === 400 || resp.status === 401 || resp.status === 403 ? "AUTH_ERROR" : (resp.status === 429 ? "QUOTA_ERROR" : "HTTP_ERROR");
-        err.status = resp.status;
-        throw err;
+        if (resp.status === 404) {
+          lastErr = Object.assign(new Error(`HTTP 404 (${model})`), { code: "HTTP_ERROR", status: 404 });
+          continue;
+        }
+        if (!resp.ok) {
+          const err = new Error(`HTTP ${resp.status}`);
+          err.code = resp.status === 400 || resp.status === 401 || resp.status === 403 ? "AUTH_ERROR" : (resp.status === 429 ? "QUOTA_ERROR" : "HTTP_ERROR");
+          err.status = resp.status;
+          throw err;
+        }
+
+        const data = await resp.json();
+        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const textPart = parts.find(p => p && typeof p.text === "string" && !p.thought) || parts.find(p => p && typeof p.text === "string");
+        let rawText = textPart ? textPart.text.trim() : "";
+        if (!rawText) throw new Error("Empty Gemini response");
+        rawText = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(rawText);
+        if (model !== state.geminiModel) {
+          state.geminiModel = model;
+          try { localStorage.setItem("engmaster_2027_gemini_cfg", JSON.stringify({ apiKey: key, model })); } catch (e) {}
+        }
+        return {
+          mode: "gemini",
+          introKh: parsed.introKh || "នេះជាចម្លើយថ្មីពី Gemini Live៖",
+          items: Array.isArray(parsed.items) ? parsed.items : []
+        };
       }
-      const data = await resp.json();
-      const rawText = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-      if (!rawText) throw new Error("Empty Gemini response");
-      const parsed = JSON.parse(rawText);
-      return {
-        mode: "gemini",
-        introKh: parsed.introKh || "នេះជាចម្លើយថ្មីពី Gemini Live៖",
-        items: Array.isArray(parsed.items) ? parsed.items : []
-      };
+      throw lastErr || new Error("No available Gemini model");
     }
 
     async function sendChatMessage(overrideText = null) {
@@ -2985,7 +3021,7 @@
           const fallback = generateOfflineTutorReply(text);
           if (err && err.code === "SANDBOX_BLOCKED") {
             chatLastApiStatus = "blocked";
-            fallback.introKh = "⚠️ ផ្ទាំង Antigravity Preview បិទការភ្ជាប់អ៊ីនធឺណិតទៅ Gemini API — ប្អូនបានបង្ហាញប្រយោគថ្មីៗពី Smart Offline Tutor (១០០+ ប្រយោគ) ជំនួសវិញ (បើក index.html ក្នុង Chrome ដើម្បីប្រើ Gemini Live)៖\n" + fallback.introKh;
+            fallback.introKh = "⚠️ ផ្ទាំង Antigravity Preview បិទការភ្ជាប់អ៊ីនធឺណិតទៅ Gemini API — ប្អូនបានបង្ហាញប្រយោគថ្មីៗពី Smart Offline Tutor (១០០+ ប្រយោគ) ជំនួសវិញ (បើកក្នុង Chrome ដើម្បីប្រើ Gemini Live)៖\n" + fallback.introKh;
           } else if (err && err.code === "AUTH_ERROR") {
             chatLastApiStatus = `error:HTTP ${err.status}`;
             fallback.introKh = `⚠️ Gemini API Key មិនត្រឹមត្រូវ ឬត្រូវបានកំណត់សិទ្ធិ (HTTP ${err.status}) — សូមពិនិត្យ API Key ម្តងទៀត។ ខាងក្រោមជាប្រយោគថ្មីពី Smart Offline Tutor៖\n` + fallback.introKh;
@@ -3022,7 +3058,13 @@
       ev.preventDefault();
       const f = ev.target;
       state.geminiApiKey = (f.apiKey.value || "").trim();
-      state.geminiModel = f.model.value || "gemini-2.5-flash";
+      state.geminiModel = f.model.value || "gemini-3.5-flash-lite";
+      try {
+        localStorage.setItem("engmaster_2027_gemini_cfg", JSON.stringify({
+          apiKey: state.geminiApiKey,
+          model: state.geminiModel
+        }));
+      } catch (e) {}
       chatLastApiStatus = "";
       showGeminiSettings = false;
       saveState();
@@ -3097,17 +3139,17 @@
 
             ${showGeminiSettings ? `
               <form onsubmit="saveGeminiSettings(event)" class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] space-y-2.5 fade-in">
-                <div class="text-xs font-bold">ភ្ជាប់ Gemini API ពិតប្រាកដ (សម្រាប់ Chrome / Live Cloud)</div>
+                <div class="text-xs font-bold">ភ្ជាប់ Gemini API ពិតប្រាកដ (Google AI Studio)</div>
                 <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                  • ក្នុងផ្ទាំង Antigravity Preview នេះ៖ ប្រព័ន្ធសុវត្ថិភាពបិទអ៊ីនធឺណិតខាងក្រៅ ដូច្នេះកម្មវិធីប្រើ <b>Smart Offline Tutor (១០០+ ប្រយោគ HD មិនជាន់គ្នា)</b> ដោយស្វ័យប្រវត្តិ។<br/>
-                  • ពេលបើក <code>index.html</code> ក្នុង <b>Chrome</b> ឬលើ Cloud៖ ដាក់ <b>Gemini API Key</b> ដើម្បីឆាតជាមួយ Gemini Live ពិតប្រាកដគ្មានដែនកំណត់!
+                  • ដាក់ <b>Gemini API Key</b> (គាំទ្រទាំងកូដថ្មី <code>AQ...</code> និង <code>AIza...</code>) ដើម្បីឆាតជាមួយ <b>Gemini 3.5</b> ផ្ទាល់គ្មានដែនកំណត់!
                 </p>
                 <input name="apiKey" type="password" value="${escapeHtml(state.geminiApiKey || '')}" placeholder="បិទភ្ជាប់ Gemini API Key (ទុកទទេដើម្បីប្រើ Offline)"
                   class="w-full p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-mono" />
                 <div class="flex gap-2">
                   <select name="model" class="flex-1 p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold">
-                    <option value="gemini-2.5-flash" ${state.geminiModel === "gemini-2.5-flash" ? "selected" : ""}>gemini-2.5-flash (ណែនាំ)</option>
-                    <option value="gemini-2.0-flash" ${state.geminiModel === "gemini-2.0-flash" ? "selected" : ""}>gemini-2.0-flash</option>
+                    <option value="gemini-3.5-flash-lite" ${state.geminiModel === "gemini-3.5-flash-lite" ? "selected" : ""}>gemini-3.5-flash-lite (ណែនាំ • លឿន)</option>
+                    <option value="gemini-3.5-flash" ${state.geminiModel === "gemini-3.5-flash" ? "selected" : ""}>gemini-3.5-flash (ឆ្លាតវៃខ្ពស់)</option>
+                    <option value="gemini-flash-latest" ${state.geminiModel === "gemini-flash-latest" ? "selected" : ""}>gemini-flash-latest (អាប់ដេតស្វ័យប្រវត្តិ)</option>
                   </select>
                   <button type="submit" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">រក្សាទុក</button>
                 </div>
