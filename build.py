@@ -34,6 +34,8 @@ tpl = (ROOT / "app_template.html").read_text(encoding="utf-8")
 curriculum = (ROOT / "data" / "curriculum.json").read_text(encoding="utf-8").strip()
 topic_packs = (ROOT / "data" / "topic_packs.json").read_text(encoding="utf-8").strip()
 phonics_data = json.dumps(json.loads((ROOT / "data" / "phonics.json").read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))
+zh_ko_path = ROOT / "data" / "zh_ko.json"
+zh_ko_data = json.dumps(json.loads(zh_ko_path.read_text(encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) if zh_ko_path.exists() else '{"zh":{},"ko":{}}'
 books_list = json.loads((ROOT / "data" / "books.json").read_text(encoding="utf-8"))
 books = json.dumps(books_list, ensure_ascii=False, separators=(",", ":"))
 
@@ -68,6 +70,7 @@ base = (
     tpl.replace("__CURRICULUM_JSON__", curriculum, 1)
        .replace("__TOPIC_PACKS_JSON__", topic_packs, 1)
        .replace("__PHONICS_JSON__", phonics_data, 1)
+       .replace("__ZH_KO_JSON__", zh_ko_data, 1)
        .replace("__BOOKS_JSON__", books, 1)
        .replace("__FREE_BOOKS_GZ_B64__", free_books_b64, 1)
        .replace("__AUDIO_BANK_JSON__", audio_bank, 1)

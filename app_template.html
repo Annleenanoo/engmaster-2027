@@ -184,10 +184,31 @@
     const CURRICULUM = __CURRICULUM_JSON__;
     const TOPIC_PACKS = __TOPIC_PACKS_JSON__;
     const PHONICS = __PHONICS_JSON__;
+    const ZH_KO = __ZH_KO_JSON__;
     const DEFAULT_BOOKS = __BOOKS_JSON__;
     const FREE_BOOKS_GZ_B64 = "__FREE_BOOKS_GZ_B64__";
     let EXTRA_CLASSIC_BOOKS = [];
     const AUDIO_BANK = __AUDIO_BANK_JSON__;
+    let EXTRA_AUDIO_BANK = { zh: {}, ko: {} };
+    let extraAudioPromise = null;
+
+    function loadExtraAudioBank() {
+      if (extraAudioPromise) return extraAudioPromise;
+      if (typeof fetch !== "function" || !location || !/^https?:$/i.test(location.protocol)) {
+        extraAudioPromise = Promise.resolve(EXTRA_AUDIO_BANK);
+        return extraAudioPromise;
+      }
+      extraAudioPromise = fetch("./audio-zh-ko.json")
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+          if (d && typeof d === "object") {
+            EXTRA_AUDIO_BANK = { zh: d.zh || {}, ko: d.ko || {} };
+          }
+          return EXTRA_AUDIO_BANK;
+        })
+        .catch(() => EXTRA_AUDIO_BANK);
+      return extraAudioPromise;
+    }
 
     async function loadFreeClassicBooks() {
       if (!FREE_BOOKS_GZ_B64 || FREE_BOOKS_GZ_B64 === "__FREE_BOOKS_GZ_B64__") return;
@@ -463,7 +484,25 @@
 
     // ===== UI Navigation State =====
     let activeTab = "learn";           // learn | books | chat | practice | more
+    let learnLang = "en";              // en | zh | ko
+    let chatLang = "en";               // en | zh | ko
     let learnSubtab = "lessons";       // lessons | phonics | grammar
+    let zhSubtab = "py";               // py | blend | kids | daily | game
+    let zhPyFilter = "all";            // all | initial | final | tone
+    let zhBlendIdx = 0;
+    let zhKidsCat = "ALL";
+    let zhDailyTopic = "ALL";
+    let zhGameIdx = 0;
+    let zhGameStatus = null;           // null | ok | wrong
+    let koSubtab = "hangul";           // hangul | blend | kids | daily | game
+    let koHangulFilter = "all";        // all | consonant | vowel
+    let koBlendC = 0;                  // 0..18 Hangul initial consonant index
+    let koBlendV = 0;                  // 0..20 Hangul medial vowel index
+    let koBlendF = 0;                  // 0 | 1 | 4 | 8 | 16 | 17 | 21 Hangul batchim index
+    let koKidsCat = "ALL";
+    let koDailyTopic = "ALL";
+    let koGameIdx = 0;
+    let koGameStatus = null;           // null | ok | wrong
     let phonicsSubtab = "az";          // az | blend | combos | endings | games
     let phonicsLetter = "A";
     let phonicsAlphaFilter = "ALL";    // ALL | vowel | consonant
@@ -596,16 +635,64 @@
       return !!lookupExactAudio(cleaned, state.accent === "en-GB" ? "en-GB" : "en-US");
     }
 
-    function speakText(text, customRate = null, onDone = null, silentToast = false) {
+    function detectSpeechLang(text, langHint = null) {
+      if (langHint === "zh" || langHint === "ko" || langHint === "en") return langHint;
+      if (/[\uac00-\ud7af\u3130-\u318f]/.test(text)) return "ko";
+      if (/[\u4e00-\u9fff\u3100-\u312f]/.test(text)) return "zh";
+      return "en";
+    }
+
+    function speakText(text, customRate = null, onDone = null, silentToast = false, langHint = null) {
       const cleaned = (text || "").trim();
       if (!cleaned) { if (onDone) onDone(); return; }
       const rate = customRate !== null ? customRate : state.speed;
-      const accent = state.accent === "en-GB" ? "en-GB" : "en-US";
+      const detectedLang = detectSpeechLang(cleaned, langHint);
       playQueueToken++;
       const myToken = playQueueToken;
 
       if (audioPlayer) { try { audioPlayer.pause(); } catch (e) {} }
 
+      if (detectedLang === "zh" || detectedLang === "ko") {
+        const playMultiLang = () => {
+          if (myToken !== playQueueToken) return;
+          const bank = (EXTRA_AUDIO_BANK && EXTRA_AUDIO_BANK[detectedLang]) || {};
+          const trimmed = cleaned.replace(/[.!?。！？]+$/, "");
+          const hit = bank[cleaned] || bank[trimmed];
+          const label = detectedLang === "zh" ? "中文" : "한국어";
+          if (hit && playBase64Mp3(hit, rate, onDone)) {
+            if (!silentToast) showToast(`កំពុងអាន (${label} HD • ${rate}x): ${cleaned.slice(0, 22)}${cleaned.length > 22 ? "…" : ""}`, "volume_up");
+            return;
+          }
+          if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(cleaned);
+              const bcp = detectedLang === "zh" ? "zh-CN" : "ko-KR";
+              u.lang = bcp;
+              u.rate = rate;
+              if (onDone) u.onend = onDone;
+              const voices = window.speechSynthesis.getVoices();
+              const matched = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(bcp.toLowerCase()))
+                || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(detectedLang));
+              if (matched) u.voice = matched;
+              window.speechSynthesis.speak(u);
+              if (!silentToast) showToast(`កំពុងអាន (${label} • ${rate}x): ${cleaned.slice(0, 22)}…`, "volume_up");
+              return;
+            } catch (e) {}
+          }
+          if (!silentToast) showToast(`សំឡេង ${label} HD ដំណើរការពេញលេញលើ https://engmaster-kh.cloud.run`, "hearing");
+          if (onDone) setTimeout(onDone, 500);
+        };
+        const bankReady = EXTRA_AUDIO_BANK && EXTRA_AUDIO_BANK[detectedLang] && Object.keys(EXTRA_AUDIO_BANK[detectedLang]).length > 0;
+        if (bankReady) {
+          playMultiLang();
+        } else {
+          loadExtraAudioBank().then(playMultiLang);
+        }
+        return;
+      }
+
+      const accent = state.accent === "en-GB" ? "en-GB" : "en-US";
       const exact = lookupExactAudio(cleaned, accent);
       if (exact && playBase64Mp3(exact.b64, rate, onDone)) {
         const usedLabel = exact.usedAccent === "en-US" ? "US HD" : "UK HD";
@@ -663,10 +750,15 @@
       if (onDone) setTimeout(onDone, 600);
     }
 
+    function speakLang(text, lang, rate = null) {
+      stopShadowLoop(true);
+      speakText(text, rate, null, false, lang);
+    }
+
     function speakBtn(el, rate = null) {
       if (!el) return;
       stopShadowLoop(true);
-      speakText(el.dataset.speak || "", rate);
+      speakText(el.dataset.speak || "", rate, null, false, el.dataset.lang || null);
     }
 
     function toggleAccent() {
@@ -2084,7 +2176,743 @@
       `;
     }
 
+    // ===== Multi-Language: Chinese (中文) & Korean (한국어) Helpers =====
+    const KO_CHO_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    const KO_CHO_ROM  = ["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+    const KO_CHO_KH   = ["ក","ក់","ន","ត","ត់","រ","ម","ប","ប៉","ស","ស៊","","ច","ច់","ឆ","ខ","ថ","ផ","ហ"];
+    const KO_JUNG_LIST = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+    const KO_JUNG_ROM  = ["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+    const KO_JUNG_KH   = ["អា","អែ","យ៉ា","យ៉ែ","អ៊័រ","អេ","យ៉័រ","យ៉េ","អូ","វ៉ា","វ៉ែ","វ៉េ","យ៉ូ","អ៊ូ","វ័រ","វ៉េ","វី","យូ","អឺ","អឺយ","អ៊ី"];
+    const KO_BATCHIM_OPTS = [
+      { idx: 0, jamo: "គ្មាន", rom: "", kh: "" },
+      { idx: 1, jamo: "ㄱ", rom: "k", kh: "ក" },
+      { idx: 4, jamo: "ㄴ", rom: "n", kh: "ន" },
+      { idx: 8, jamo: "ㄹ", rom: "l", kh: "ល" },
+      { idx: 16, jamo: "ㅁ", rom: "m", kh: "ម" },
+      { idx: 17, jamo: "ㅂ", rom: "p", kh: "ប" },
+      { idx: 21, jamo: "ㅇ", rom: "ng", kh: "ង" }
+    ];
+
+    function composeHangul(cIdx, vIdx, fIdx = 0) {
+      return String.fromCharCode(0xAC00 + (cIdx * 21 + vIdx) * 28 + fIdx);
+    }
+
+    function setLearnLang(lang) {
+      learnLang = lang;
+      if (lang === "zh" || lang === "ko") {
+        loadExtraAudioBank();
+      }
+      render();
+    }
+
+    function getZhGamePool() {
+      const z = (ZH_KO && ZH_KO.zh) || {};
+      const items = [
+        ...(z.blends || []).map(b => ({ key: b.hanzi, main: b.hanzi, sub: `${b.py} (${b.init}+${b.final})`, kh: b.meaning })),
+        ...(z.kidsWords || []).slice(0, 16).map(w => ({ key: w.hanzi, main: w.hanzi, sub: w.py, kh: w.kh }))
+      ];
+      return items;
+    }
+
+    function getKoGamePool() {
+      const k = (ZH_KO && ZH_KO.ko) || {};
+      return [
+        ...(k.kidsWords || []).map(w => ({ key: w.hangul, main: w.hangul, sub: w.rom, kh: w.kh }))
+      ];
+    }
+
+    function getLangGameChoices(pool, idx) {
+      if (!pool.length) return [];
+      const target = pool[idx % pool.length];
+      const out = [target];
+      let step = 3;
+      while (out.length < 4 && out.length < pool.length) {
+        const cand = pool[(idx + step) % pool.length];
+        if (!out.some(x => x.key === cand.key)) out.push(cand);
+        step += 5;
+      }
+      // Deterministic shuffle by idx
+      return out.sort((a, b) => ((a.key.charCodeAt(0) + idx * 7) % 13) - ((b.key.charCodeAt(0) + idx * 7) % 13));
+    }
+
+    function answerZhGame(chosenKey) {
+      const pool = getZhGamePool();
+      const target = pool[zhGameIdx % pool.length];
+      if (!target) return;
+      if (chosenKey === target.key) {
+        zhGameStatus = "ok";
+        kidStars += 1;
+        state.xp += 5;
+        saveState();
+        showToast("ត្រឹមត្រូវ! ⭐ +5 XP", "star");
+        speakLang(target.main, "zh");
+      } else {
+        zhGameStatus = "wrong";
+        showToast("មិនទាន់ត្រូវទេ សាកស្តាប់ម្តងទៀត!", "hearing");
+      }
+      render();
+    }
+
+    function answerKoGame(chosenKey) {
+      const pool = getKoGamePool();
+      const target = pool[koGameIdx % pool.length];
+      if (!target) return;
+      if (chosenKey === target.key) {
+        koGameStatus = "ok";
+        kidStars += 1;
+        state.xp += 5;
+        saveState();
+        showToast("ត្រឹមត្រូវ! ⭐ +5 XP", "star");
+        speakLang(target.main, "ko");
+      } else {
+        koGameStatus = "wrong";
+        showToast("មិនទាន់ត្រូវទេ សាកស្តាប់ម្តងទៀត!", "hearing");
+      }
+      render();
+    }
+
+    function renderChineseTab() {
+      const z = (ZH_KO && ZH_KO.zh) || { initials: [], finals: [], tones: [], blends: [], kidsWords: [], daily: [] };
+      const subNav = `
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${[
+            ["py", "声母 & 韵母 (ព្យញ្ជនៈ/ស្រះ)"],
+            ["blend", "ផ្សំសំឡេង + ៤ ថ្នាក់"],
+            ["kids", "ពាក្យកូន (" + z.kidsWords.length + ")"],
+            ["daily", "សន្ទនាប្រចាំថ្ងៃ (" + z.daily.length + ")"],
+            ["game", "ហ្គេម ⭐"]
+          ].map(([id, label]) => `
+            <button onclick="zhSubtab='${id}'; render();" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${zhSubtab === id ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] border-[var(--border)] text-[var(--foreground)]"}">
+              ${label}
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      let body = "";
+      if (zhSubtab === "py") {
+        const simpleFinals = z.finals.filter(f => f.group === "simple");
+        const compFinals = z.finals.filter(f => f.group === "compound");
+        const nasalFinals = z.finals.filter(f => f.group === "nasal");
+
+        const renderFinalCard = (f) => `
+          <button data-speak="${escapeHtml(f.speak)}" data-lang="zh" onclick="speakBtn(this)"
+            class="p-2.5 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left space-y-1 transition active:scale-95">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-lg font-extrabold" style="color:var(--chart-5)">${escapeHtml(f.py)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-xs font-bold" style="background:color-mix(in srgb, var(--chart-5) 14%, transparent); color:var(--chart-5)">${escapeHtml(f.zy)}</span>
+            </div>
+            <div class="text-xs font-bold">អាន៖ ${escapeHtml(f.kh)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug">ឧ. <b class="text-[var(--foreground)] text-sm">${escapeHtml(f.ex)}</b> (${escapeHtml(f.exPy)}) • ${escapeHtml(f.exKh)}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${escapeHtml(f.tip)}</div>
+          </button>
+        `;
+
+        body = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
+            <div class="space-y-1">
+              <div class="text-sm font-extrabold">ចំណាំសំខាន់៖ ព្យញ្ជនៈចិន (声母) vs ស្រះចិន (韵母)</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                ភាសាចិនប្រើ <b style="color:var(--primary)">声母 (Shēngmǔ • ព្យញ្ជនៈដើម ២៣ តួ)</b> ផ្សំជាមួយ <b style="color:var(--chart-5)">韵母 (Yùnmǔ • ស្រះ ២៤ តួ)</b> និង <b style="color:var(--warning)">声调 (ថ្នាក់សំឡេង ៤)</b>។ មានភ្ជាប់អក្សរសំឡេងចិន <b>注音 (ㄅㄆㄇ)</b> + អក្សរចិន <b>汉字</b> + សំឡេងមនុស្សពិត! ចុចកាតណាមួយដើម្បីស្តាប់។
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${[
+                ["all", "ទាំងអស់"],
+                ["initial", "声母 ព្យញ្ជនៈ (23)"],
+                ["final", "韵母 ស្រះ (24)"],
+                ["tone", "声调 ៤ សំឡេង"]
+              ].map(([id, lbl]) => `
+                <button onclick="zhPyFilter='${id}'; render();" class="px-3 py-1 rounded-full text-xs font-bold border ${zhPyFilter === id ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)]"}">
+                  ${lbl}
+                </button>
+              `).join("")}
+            </div>
+          </section>
+
+          ${(zhPyFilter === "all" || zhPyFilter === "initial") ? `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--primary) 14%, transparent); color:var(--primary)">声母 Shēngmǔ</span>
+                  <h3 class="text-sm font-extrabold pt-1">ព្យញ្ជនៈដើមភាសាចិន (២៣ តួ)</h3>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)]">ចុចដើម្បីស្តាប់ 🔊</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${z.initials.map(c => `
+                  <button data-speak="${escapeHtml(c.speak)}" data-lang="zh" onclick="speakBtn(this)"
+                    class="p-2.5 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left space-y-1 transition active:scale-95">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-lg font-extrabold text-[var(--primary)]">${escapeHtml(c.py)}</span>
+                      <span class="px-1.5 py-0.5 rounded-md text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(c.zy)}</span>
+                    </div>
+                    <div class="text-xs font-bold">អាន៖ ${escapeHtml(c.kh)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] leading-snug">ឧ. <b class="text-[var(--foreground)] text-sm">${escapeHtml(c.ex)}</b> (${escapeHtml(c.exPy)}) • ${escapeHtml(c.exKh)}</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${escapeHtml(c.tip)}</div>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+          ` : ""}
+
+          ${(zhPyFilter === "all" || zhPyFilter === "final") ? `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--chart-5) 14%, transparent); color:var(--chart-5)">单韵母 • ស្រះទោល (៦ តួ)</span>
+                <h3 class="text-sm font-extrabold pt-1">ស្រះមូលដ្ឋានភាសាចិន (a, o, e, i, u, ü)</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${simpleFinals.map(renderFinalCard).join("")}
+              </div>
+
+              <div class="pt-2">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--chart-5) 14%, transparent); color:var(--chart-5)">复韵母 • ស្រះផ្សំ (៩ តួ)</span>
+                <h3 class="text-sm font-extrabold pt-1">ស្រះផ្សំភាសាចិន</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${compFinals.map(renderFinalCard).join("")}
+              </div>
+
+              <div class="pt-2">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--chart-5) 14%, transparent); color:var(--chart-5)">鼻韵母 • ស្រះច្រមុះ (៩ តួ)</span>
+                <h3 class="text-sm font-extrabold pt-1">ស្រះច្រមុះ (ប្រកប -n និង -ng)</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${nasalFinals.map(renderFinalCard).join("")}
+              </div>
+            </section>
+          ` : ""}
+
+          ${(zhPyFilter === "all" || zhPyFilter === "tone") ? `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--warning) 16%, transparent); color:var(--warning)">声调 Shēngdiào</span>
+                <h3 class="text-sm font-extrabold pt-1">សញ្ញាសំឡេង ៤ ថ្នាក់ (សំខាន់បំផុតក្នុងភាសាចិន!)</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${z.tones.map(t => `
+                  <button data-speak="${escapeHtml(t.ex)}" data-lang="zh" onclick="speakBtn(this)"
+                    class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left space-y-1.5 transition active:scale-95">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold" style="color:var(--warning)">${escapeHtml(t.nameZh)} • ${escapeHtml(t.curve)}</span>
+                      <span class="text-xl font-extrabold">${escapeHtml(t.ex)} <span class="text-sm text-[var(--primary)]">${escapeHtml(t.exPy)}</span></span>
+                    </div>
+                    <div class="text-xs font-bold">${escapeHtml(t.nameKh)} — ន័យ៖ ${escapeHtml(t.exKh)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] leading-snug">${escapeHtml(t.desc)}</div>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+          ` : ""}
+        `;
+      } else if (zhSubtab === "blend") {
+        const b = z.blends[zhBlendIdx % Math.max(1, z.blends.length)] || z.blends[0];
+        body = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3.5">
+            <div class="text-sm font-extrabold">ផ្សំ 声母 (ព្យញ្ជនៈ) + 韵母 (ស្រះ) + 声调 (ថ្នាក់សំឡេង)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">ជ្រើសពាក្យខាងក្រោម ដើម្បីឃើញច្បាស់ថាអក្សរណាជា <b>ព្យញ្ជនៈ (ពណ៌ខៀវ)</b> និងអក្សរណាជា <b>ស្រះ (ពណ៌ផ្កាឈូក)</b> រួចចុចស្តាប់!</p>
+            ${b ? `
+              <div class="p-4 rounded-3xl bg-[var(--background)] border border-[var(--card-border)] text-center space-y-3">
+                <div class="flex flex-wrap items-center justify-center gap-2 text-sm font-extrabold">
+                  <span class="px-3 py-1.5 rounded-2xl" style="background:color-mix(in srgb, var(--primary) 15%, transparent); color:var(--primary)">声母 ព្យញ្ជនៈ: ${escapeHtml(b.init)}</span>
+                  <span>+</span>
+                  <span class="px-3 py-1.5 rounded-2xl" style="background:color-mix(in srgb, var(--chart-5) 15%, transparent); color:var(--chart-5)">韵母 ស្រះ: ${escapeHtml(b.final)}</span>
+                  <span>+</span>
+                  <span class="px-3 py-1.5 rounded-2xl" style="background:color-mix(in srgb, var(--warning) 18%, transparent); color:var(--warning)">ថ្នាក់ទី ${b.tone}</span>
+                </div>
+                <div class="text-5xl font-black tracking-wide py-1">${escapeHtml(b.hanzi)}</div>
+                <div class="text-xl font-extrabold text-[var(--primary)]">${escapeHtml(b.py)} <span class="text-sm text-[var(--muted-foreground)] font-semibold">(${escapeHtml(b.kh)})</span></div>
+                <div class="text-sm font-bold">ន័យខ្មែរ៖ ${escapeHtml(b.meaning)}</div>
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button data-speak="${escapeHtml(b.hanzi)}" data-lang="zh" onclick="speakBtn(this)" class="px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center gap-1.5">
+                    ${mIcon("volume_up", "w-4 h-4")} ស្តាប់សំឡេងពិត
+                  </button>
+                  <button data-speak="${escapeHtml(b.hanzi)}" data-lang="zh" onclick="speakBtn(this, 0.7)" class="px-3.5 py-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold inline-flex items-center gap-1">
+                    ${mIcon("speed", "w-4 h-4")} អានយឺត
+                  </button>
+                  <button data-en="${escapeHtml(b.hanzi)}" data-kh="${escapeHtml(b.meaning)}" data-ipa="${escapeHtml(b.py + ' • ' + b.kh)}" data-note="${escapeHtml('声母 ' + b.init + ' + 韵母 ' + b.final + ' (ថ្នាក់ទី ' + b.tone + ')')}" data-level="ZH-Kids"
+                    onclick="saveCardFromBtn(this)" class="px-3.5 py-2 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-bold inline-flex items-center gap-1">
+                    ${mIcon("add_circle", "w-4 h-4")} រក្សាទុក
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+            <div class="grid grid-cols-4 sm:grid-cols-5 gap-1.5">
+              ${z.blends.map((item, idx) => `
+                <button onclick="zhBlendIdx=${idx}; render(); speakLang('${escapeHtml(item.hanzi)}', 'zh');"
+                  class="p-2 rounded-2xl border text-center transition ${zhBlendIdx === idx ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--card-border)]"}">
+                  <div class="text-lg font-extrabold">${escapeHtml(item.hanzi)}</div>
+                  <div class="text-[11px] font-bold opacity-90">${escapeHtml(item.py)}</div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      } else if (zhSubtab === "kids") {
+        const cats = ["ALL", ...Array.from(new Set(z.kidsWords.map(w => w.cat)))];
+        const list = zhKidsCat === "ALL" ? z.kidsWords : z.kidsWords.filter(w => w.cat === zhKidsCat);
+        body = `
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${cats.map(c => `
+              <button onclick="zhKidsCat='${escapeHtml(c)}'; render();" class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap border ${zhKidsCat === c ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] border-[var(--border)]"}">
+                ${c === "ALL" ? "ទាំងអស់" : escapeHtml(c)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${list.map(w => {
+              const saved = isSavedFlashcard(w.hanzi);
+              return `
+                <div class="p-3.5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="space-y-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(w.cat)}</span>
+                      <div class="flex items-baseline gap-2 pt-1">
+                        <span class="text-2xl font-black">${escapeHtml(w.hanzi)}</span>
+                        <span class="text-sm font-extrabold text-[var(--primary)]">${escapeHtml(w.py)}</span>
+                      </div>
+                      <div class="text-xs font-bold">អានខ្មែរ៖ ${escapeHtml(w.khRead)} • <span class="text-[var(--muted-foreground)] font-normal">${escapeHtml(w.parts)}</span></div>
+                      <div class="text-xs font-semibold">${escapeHtml(w.kh)}</div>
+                    </div>
+                    <div class="flex flex-col gap-1 shrink-0">
+                      <button data-speak="${escapeHtml(w.hanzi)}" data-lang="zh" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេងចិន">
+                        ${mIcon("volume_up", "w-4 h-4")}
+                      </button>
+                      <button data-en="${escapeHtml(w.hanzi)}" data-kh="${escapeHtml(w.kh)}" data-ipa="${escapeHtml(w.py + ' (' + w.khRead + ')')}" data-note="${escapeHtml('បំបែកសំឡេង៖ ' + w.parts)}" data-level="ZH-Kids"
+                        onclick="saveCardFromBtn(this)" class="p-2 rounded-full border border-[var(--border)] ${saved ? "bg-[var(--secondary)] text-[var(--primary)]" : "bg-[var(--background)]"}" title="រក្សាទុក Flashcard">
+                        ${mIcon(saved ? "check_circle" : "add_circle", "w-4 h-4")}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (zhSubtab === "daily") {
+        const topics = ["ALL", ...Array.from(new Set(z.daily.map(d => d.topic)))];
+        const list = zhDailyTopic === "ALL" ? z.daily : z.daily.filter(d => d.topic === zhDailyTopic);
+        body = `
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${topics.map(t => `
+              <button onclick="zhDailyTopic='${escapeHtml(t)}'; render();" class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap border ${zhDailyTopic === t ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] border-[var(--border)]"}">
+                ${t === "ALL" ? "ប្រធានបទទាំងអស់" : escapeHtml(t)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="space-y-2.5">
+            ${list.map(d => {
+              const saved = isSavedFlashcard(d.hanzi);
+              return `
+                <div class="p-3.5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="space-y-0.5 min-w-0">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(d.topic)}</span>
+                      <div class="text-lg font-extrabold leading-snug pt-1">${escapeHtml(d.hanzi)}</div>
+                      <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(d.py)} <span class="text-[var(--muted-foreground)] font-normal">• អានខ្មែរ៖ ${escapeHtml(d.khRead)}</span></div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button data-speak="${escapeHtml(d.hanzi)}" data-lang="zh" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេងចិន">
+                        ${mIcon("volume_up", "w-4 h-4")}
+                      </button>
+                      <button data-speak="${escapeHtml(d.hanzi)}" data-lang="zh" onclick="speakBtn(this, 0.7)" class="p-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]" title="អានយឺត">
+                        ${mIcon("speed", "w-4 h-4")}
+                      </button>
+                    </div>
+                  </div>
+                  <div class="text-sm font-bold">${escapeHtml(d.kh)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(d.grammar)}</div>
+                  <div class="flex flex-wrap gap-1.5 pt-0.5">
+                    <button data-en="${escapeHtml(d.hanzi)}" data-kh="${escapeHtml(d.kh)}" data-ipa="${escapeHtml(d.py + ' • ' + d.khRead)}" data-note="${escapeHtml(d.grammar)}" data-level="ZH-A1"
+                      onclick="saveCardFromBtn(this)" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] inline-flex items-center gap-1 ${saved ? "bg-[var(--secondary)] text-[var(--primary)]" : "bg-[var(--background)]"}">
+                      ${mIcon(saved ? "check_circle" : "add_circle", "w-3.5 h-3.5")} ${saved ? "រក្សាទុករួច" : "រក្សាទុក Flashcard"}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const pool = getZhGamePool();
+        const target = pool[zhGameIdx % Math.max(1, pool.length)];
+        const choices = getLangGameChoices(pool, zhGameIdx);
+        body = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-4 text-center">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold">ហ្គេមស្តាប់សំឡេងចិនសម្រាប់កូន</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--warning) 18%, transparent); color:var(--warning)">⭐ ${kidStars} ផ្កាយ</span>
+            </div>
+            ${target ? `
+              <div class="p-4 rounded-3xl bg-[var(--background)] border border-[var(--card-border)] space-y-3">
+                <p class="text-xs text-[var(--muted-foreground)]">ចុចស្តាប់សំឡេង រួចជ្រើសរើសអក្សរចិនដែលត្រូវនឹងន័យ៖ <b class="text-[var(--foreground)] text-sm">${escapeHtml(target.kh)}</b></p>
+                <button data-speak="${escapeHtml(target.main)}" data-lang="zh" onclick="speakBtn(this)" class="px-5 py-3 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-extrabold inline-flex items-center gap-2">
+                  ${mIcon("volume_up", "w-5 h-5")} ស្តាប់សំឡេងចិន
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${choices.map(ch => `
+                  <button onclick="answerZhGame('${escapeHtml(ch.key)}')" class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] space-y-1 transition active:scale-95">
+                    <div class="text-2xl font-black">${escapeHtml(ch.main)}</div>
+                    <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(ch.sub)}</div>
+                  </button>
+                `).join("")}
+              </div>
+              ${zhGameStatus === "ok" ? `
+                <button onclick="zhGameIdx++; zhGameStatus=null; render();" class="w-full py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+                  ពូកែណាស់! ទៅសំណួរបន្ទាប់ →
+                </button>
+              ` : ""}
+            ` : ""}
+          </section>
+        `;
+      }
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold">🇨🇳 ភាសាចិន (中文 • Mandarin)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">声母 ២៣ • 韵母 ២៤ • ៤ សំឡេង • ពាក្យកូន & សន្ទនា</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">HD 中文</span>
+        </section>
+        ${subNav}
+        ${body}
+      `;
+    }
+
+    function renderKoreanTab() {
+      const k = (ZH_KO && ZH_KO.ko) || { consonants: [], vowels: [], kidsWords: [], daily: [] };
+      const subNav = `
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${[
+            ["hangul", "자음 & 모음 (ព្យញ្ជនៈ/ស្រះ)"],
+            ["blend", "ផ្សំអក្សរកូរ៉េ Hangul"],
+            ["kids", "ពាក្យកូន (" + k.kidsWords.length + ")"],
+            ["daily", "សន្ទនាប្រចាំថ្ងៃ (" + k.daily.length + ")"],
+            ["game", "ហ្គេម ⭐"]
+          ].map(([id, label]) => `
+            <button onclick="koSubtab='${id}'; render();" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${koSubtab === id ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] border-[var(--border)] text-[var(--foreground)]"}">
+              ${label}
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      let body = "";
+      if (koSubtab === "hangul") {
+        const basicC = k.consonants.filter(c => c.group === "basic");
+        const doubleC = k.consonants.filter(c => c.group === "double");
+        const basicV = k.vowels.filter(v => v.group === "basic");
+        const compV = k.vowels.filter(v => v.group === "compound");
+
+        const renderCCard = (c) => `
+          <button data-speak="${escapeHtml(c.speak)}" data-lang="ko" onclick="speakBtn(this)"
+            class="p-2.5 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left space-y-1 transition active:scale-95">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-2xl font-black text-[var(--primary)]">${escapeHtml(c.jamo)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(c.name)}</span>
+            </div>
+            <div class="text-xs font-bold">${escapeHtml(c.rom)} • អាន៖ ${escapeHtml(c.kh)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug">ឧ. <b class="text-[var(--foreground)]">${escapeHtml(c.ex)}</b> (${escapeHtml(c.exRom)}) • ${escapeHtml(c.exKh)}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${escapeHtml(c.tip)}</div>
+          </button>
+        `;
+
+        const renderVCard = (v) => `
+          <button data-speak="${escapeHtml(v.speak)}" data-lang="ko" onclick="speakBtn(this)"
+            class="p-2.5 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left space-y-1 transition active:scale-95">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-2xl font-black" style="color:var(--chart-5)">${escapeHtml(v.jamo)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-xs font-bold" style="background:color-mix(in srgb, var(--chart-5) 14%, transparent); color:var(--chart-5)">${escapeHtml(v.syl)}</span>
+            </div>
+            <div class="text-xs font-bold">${escapeHtml(v.rom)} • អាន៖ ${escapeHtml(v.kh)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug">ឧ. <b class="text-[var(--foreground)]">${escapeHtml(v.ex)}</b> (${escapeHtml(v.exRom)}) • ${escapeHtml(v.exKh)}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">${escapeHtml(v.tip)}</div>
+          </button>
+        `;
+
+        body = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
+            <div class="space-y-1">
+              <div class="text-sm font-extrabold">អក្សរកូរ៉េ Hangul៖ ព្យញ្ជនៈ (자음) vs ស្រះ (모음)</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                អក្សរកូរ៉េងាយរៀនណាស់! គ្រាន់តែផ្សំ <b style="color:var(--primary)">자음 (ព្យញ្ជនៈ ១៩ តួ)</b> ជាមួយ <b style="color:var(--chart-5)">모음 (ស្រះ ២១ តួ)</b> ជាប្រអប់ព្យាង្គតែមួយ (ឧ. ㄱ + ㅏ = 가)។ ចុចកាតណាមួយដើម្បីស្តាប់សំឡេងពិត!
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${[
+                ["all", "ទាំងអស់ (40)"],
+                ["consonant", "자음 ព្យញ្ជនៈ (19)"],
+                ["vowel", "모음 ស្រះ (21)"]
+              ].map(([id, lbl]) => `
+                <button onclick="koHangulFilter='${id}'; render();" class="px-3 py-1 rounded-full text-xs font-bold border ${koHangulFilter === id ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)]"}">
+                  ${lbl}
+                </button>
+              `).join("")}
+            </div>
+          </section>
+
+          ${(koHangulFilter === "all" || koHangulFilter === "consonant") ? `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--primary) 14%, transparent); color:var(--primary)">기본 자음 • ព្យញ្ជនៈមូលដ្ឋាន (១៤ តួ)</span>
+                <h3 class="text-sm font-extrabold pt-1">ព្យញ្ជនៈកូរ៉េមូលដ្ឋាន</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${basicC.map(renderCCard).join("")}
+              </div>
+              <div class="pt-2">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--primary) 14%, transparent); color:var(--primary)">쌍자음 • ព្យញ្ជនៈទ្វេ (៥ តួ)</span>
+                <h3 class="text-sm font-extrabold pt-1">ព្យញ្ជនៈសំឡេងតឹង (Double Consonants)</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${doubleC.map(renderCCard).join("")}
+              </div>
+            </section>
+          ` : ""}
+
+          ${(koHangulFilter === "all" || koHangulFilter === "vowel") ? `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--chart-5) 14%, transparent); color:var(--chart-5)">기본 모음 • ស្រះមូលដ្ឋាន (១០ តួ)</span>
+                <h3 class="text-sm font-extrabold pt-1">ស្រះកូរ៉េមូលដ្ឋាន</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${basicV.map(renderVCard).join("")}
+              </div>
+              <div class="pt-2">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--chart-5) 14%, transparent); color:var(--chart-5)">복합 모음 • ស្រះផ្សំ (១១ តួ)</span>
+                <h3 class="text-sm font-extrabold pt-1">ស្រះផ្សំកូរ៉េ</h3>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${compV.map(renderVCard).join("")}
+              </div>
+            </section>
+          ` : ""}
+        `;
+      } else if (koSubtab === "blend") {
+        const syl = composeHangul(koBlendC, koBlendV, koBlendF);
+        const fOpt = KO_BATCHIM_OPTS.find(o => o.idx === koBlendF) || KO_BATCHIM_OPTS[0];
+        const romStr = `${KO_CHO_ROM[koBlendC]}${KO_JUNG_ROM[koBlendV]}${fOpt.rom}`;
+        const khStr = `${KO_CHO_KH[koBlendC] ? KO_CHO_KH[koBlendC] + " + " : ""}${KO_JUNG_KH[koBlendV]}${fOpt.kh ? " + ប្រកប " + fOpt.kh : ""}`;
+        body = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3.5">
+            <div class="text-sm font-extrabold">ប្រដាប់ផ្សំអក្សរកូរ៉េ (Interactive Hangul Blender)</div>
+            <p class="text-xs text-[var(--muted-foreground)]">ចុចជ្រើស <b style="color:var(--primary)">ព្យញ្ជនៈ</b> + <b style="color:var(--chart-5)">ស្រះ</b> (+ <b style="color:var(--success)">ជើងប្រកប</b> បើចង់) ដើម្បីផ្សំជាអក្សរកូរ៉េពិត និងស្តាប់សំឡេង!</p>
+
+            <div class="p-4 rounded-3xl bg-[var(--background)] border border-[var(--card-border)] text-center space-y-2.5">
+              <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-extrabold">
+                <span class="px-2.5 py-1 rounded-xl" style="background:color-mix(in srgb, var(--primary) 15%, transparent); color:var(--primary)">자음: ${KO_CHO_LIST[koBlendC]}</span>
+                <span>+</span>
+                <span class="px-2.5 py-1 rounded-xl" style="background:color-mix(in srgb, var(--chart-5) 15%, transparent); color:var(--chart-5)">모음: ${KO_JUNG_LIST[koBlendV]}</span>
+                ${fOpt.idx ? `<span>+</span><span class="px-2.5 py-1 rounded-xl" style="background:color-mix(in srgb, var(--success) 16%, transparent); color:var(--success)">받침: ${fOpt.jamo}</span>` : ""}
+              </div>
+              <div class="text-6xl font-black py-1">${syl}</div>
+              <div class="text-lg font-extrabold text-[var(--primary)]">${escapeHtml(romStr)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] font-semibold">ការផ្សំសំឡេង៖ ${escapeHtml(khStr)}</div>
+              <div class="flex items-center justify-center gap-2 pt-1">
+                <button data-speak="${syl}" data-lang="ko" onclick="speakBtn(this)" class="px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center gap-1.5">
+                  ${mIcon("volume_up", "w-4 h-4")} ស្តាប់សំឡេង "${syl}"
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold text-[var(--primary)]">១. ជ្រើសព្យញ្ជនៈ (자음)៖</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${KO_CHO_LIST.map((ch, idx) => `
+                  <button onclick="koBlendC=${idx}; render(); speakLang(composeHangul(${idx}, koBlendV, koBlendF), 'ko');"
+                    class="w-9 h-9 rounded-xl text-base font-extrabold border transition ${koBlendC === idx ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--card-border)]"}">
+                    ${ch}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold" style="color:var(--chart-5)">២. ជ្រើសស្រះ (모음)៖</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${KO_JUNG_LIST.map((v, idx) => `
+                  <button onclick="koBlendV=${idx}; render(); speakLang(composeHangul(koBlendC, ${idx}, koBlendF), 'ko');"
+                    class="w-9 h-9 rounded-xl text-base font-extrabold border transition ${koBlendV === idx ? "text-white border-transparent" : "bg-[var(--background)] border-[var(--card-border)]"}"
+                    style="${koBlendV === idx ? "background:var(--chart-5)" : ""}">
+                    ${v}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold" style="color:var(--success)">៣. ព្យញ្ជនៈប្រកបខាងក្រោម (받침 • ស្រេចចិត្ត)៖</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${KO_BATCHIM_OPTS.map(o => `
+                  <button onclick="koBlendF=${o.idx}; render(); speakLang(composeHangul(koBlendC, koBlendV, ${o.idx}), 'ko');"
+                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${koBlendF === o.idx ? "text-white border-transparent" : "bg-[var(--background)] border-[var(--card-border)]"}"
+                    style="${koBlendF === o.idx ? "background:var(--success)" : ""}">
+                    ${escapeHtml(o.jamo)}${o.rom ? " (-" + o.rom + ")" : ""}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+        `;
+      } else if (koSubtab === "kids") {
+        const cats = ["ALL", ...Array.from(new Set(k.kidsWords.map(w => w.cat)))];
+        const list = koKidsCat === "ALL" ? k.kidsWords : k.kidsWords.filter(w => w.cat === koKidsCat);
+        body = `
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${cats.map(c => `
+              <button onclick="koKidsCat='${escapeHtml(c)}'; render();" class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap border ${koKidsCat === c ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] border-[var(--border)]"}">
+                ${c === "ALL" ? "ទាំងអស់" : escapeHtml(c)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${list.map(w => {
+              const saved = isSavedFlashcard(w.hangul);
+              return `
+                <div class="p-3.5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="space-y-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(w.cat)}</span>
+                      <div class="flex items-baseline gap-2 pt-1">
+                        <span class="text-2xl font-black">${escapeHtml(w.hangul)}</span>
+                        <span class="text-sm font-extrabold text-[var(--primary)]">${escapeHtml(w.rom)}</span>
+                      </div>
+                      <div class="text-xs font-bold">អានខ្មែរ៖ ${escapeHtml(w.khRead)} • <span class="text-[var(--muted-foreground)] font-normal">${escapeHtml(w.parts)}</span></div>
+                      <div class="text-xs font-semibold">${escapeHtml(w.kh)}</div>
+                    </div>
+                    <div class="flex flex-col gap-1 shrink-0">
+                      <button data-speak="${escapeHtml(w.hangul)}" data-lang="ko" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេងកូរ៉េ">
+                        ${mIcon("volume_up", "w-4 h-4")}
+                      </button>
+                      <button data-en="${escapeHtml(w.hangul)}" data-kh="${escapeHtml(w.kh)}" data-ipa="${escapeHtml(w.rom + ' (' + w.khRead + ')')}" data-note="${escapeHtml('ផ្សំអក្សរ៖ ' + w.parts)}" data-level="KO-Kids"
+                        onclick="saveCardFromBtn(this)" class="p-2 rounded-full border border-[var(--border)] ${saved ? "bg-[var(--secondary)] text-[var(--primary)]" : "bg-[var(--background)]"}" title="រក្សាទុក Flashcard">
+                        ${mIcon(saved ? "check_circle" : "add_circle", "w-4 h-4")}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (koSubtab === "daily") {
+        const topics = ["ALL", ...Array.from(new Set(k.daily.map(d => d.topic)))];
+        const list = koDailyTopic === "ALL" ? k.daily : k.daily.filter(d => d.topic === koDailyTopic);
+        body = `
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${topics.map(t => `
+              <button onclick="koDailyTopic='${escapeHtml(t)}'; render();" class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap border ${koDailyTopic === t ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] border-[var(--border)]"}">
+                ${t === "ALL" ? "ប្រធានបទទាំងអស់" : escapeHtml(t)}
+              </button>
+            `).join("")}
+          </div>
+          <div class="space-y-2.5">
+            ${list.map(d => {
+              const saved = isSavedFlashcard(d.hangul);
+              return `
+                <div class="p-3.5 rounded-3xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="space-y-0.5 min-w-0">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(d.topic)}</span>
+                      <div class="text-lg font-extrabold leading-snug pt-1">${escapeHtml(d.hangul)}</div>
+                      <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(d.rom)} <span class="text-[var(--muted-foreground)] font-normal">• អានខ្មែរ៖ ${escapeHtml(d.khRead)}</span></div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button data-speak="${escapeHtml(d.hangul)}" data-lang="ko" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេងកូរ៉េ">
+                        ${mIcon("volume_up", "w-4 h-4")}
+                      </button>
+                      <button data-speak="${escapeHtml(d.hangul)}" data-lang="ko" onclick="speakBtn(this, 0.7)" class="p-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]" title="អានយឺត">
+                        ${mIcon("speed", "w-4 h-4")}
+                      </button>
+                    </div>
+                  </div>
+                  <div class="text-sm font-bold">${escapeHtml(d.kh)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(d.grammar)}</div>
+                  <div class="flex flex-wrap gap-1.5 pt-0.5">
+                    <button data-en="${escapeHtml(d.hangul)}" data-kh="${escapeHtml(d.kh)}" data-ipa="${escapeHtml(d.rom + ' • ' + d.khRead)}" data-note="${escapeHtml(d.grammar)}" data-level="KO-A1"
+                      onclick="saveCardFromBtn(this)" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] inline-flex items-center gap-1 ${saved ? "bg-[var(--secondary)] text-[var(--primary)]" : "bg-[var(--background)]"}">
+                      ${mIcon(saved ? "check_circle" : "add_circle", "w-3.5 h-3.5")} ${saved ? "រក្សាទុករួច" : "រក្សាទុក Flashcard"}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const pool = getKoGamePool();
+        const target = pool[koGameIdx % Math.max(1, pool.length)];
+        const choices = getLangGameChoices(pool, koGameIdx);
+        body = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-4 text-center">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold">ហ្គេមស្តាប់សំឡេងកូរ៉េសម្រាប់កូន</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:color-mix(in srgb, var(--warning) 18%, transparent); color:var(--warning)">⭐ ${kidStars} ផ្កាយ</span>
+            </div>
+            ${target ? `
+              <div class="p-4 rounded-3xl bg-[var(--background)] border border-[var(--card-border)] space-y-3">
+                <p class="text-xs text-[var(--muted-foreground)]">ចុចស្តាប់សំឡេង រួចជ្រើសរើសអក្សរកូរ៉េដែលត្រូវនឹងន័យ៖ <b class="text-[var(--foreground)] text-sm">${escapeHtml(target.kh)}</b></p>
+                <button data-speak="${escapeHtml(target.main)}" data-lang="ko" onclick="speakBtn(this)" class="px-5 py-3 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-extrabold inline-flex items-center gap-2">
+                  ${mIcon("volume_up", "w-5 h-5")} ស្តាប់សំឡេងកូរ៉េ
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${choices.map(ch => `
+                  <button onclick="answerKoGame('${escapeHtml(ch.key)}')" class="p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] space-y-1 transition active:scale-95">
+                    <div class="text-2xl font-black">${escapeHtml(ch.main)}</div>
+                    <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(ch.sub)}</div>
+                  </button>
+                `).join("")}
+              </div>
+              ${koGameStatus === "ok" ? `
+                <button onclick="koGameIdx++; koGameStatus=null; render();" class="w-full py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+                  ពូកែណាស់! ទៅសំណួរបន្ទាប់ →
+                </button>
+              ` : ""}
+            ` : ""}
+          </section>
+        `;
+      }
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold">🇰🇷 ភាសាកូរ៉េ (한국어 • Hangul)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">자음 ១៩ • 모음 ២១ • ផ្សំអក្សរ • ពាក្យកូន & សន្ទនា</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">HD 한국어</span>
+        </section>
+        ${subNav}
+        ${body}
+      `;
+    }
+
     function renderLearnTab() {
+      const langBar = `
+        <div class="grid grid-cols-3 gap-1.5 bg-[var(--card)] p-1.5 rounded-2xl border border-[var(--border)]">
+          <button onclick="setLearnLang('en')" class="py-2 px-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap transition ${learnLang === "en" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">
+            🇬🇧 អង់គ្លេស
+          </button>
+          <button onclick="setLearnLang('zh')" class="py-2 px-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap transition ${learnLang === "zh" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">
+            🇨🇳 ចិន 中文
+          </button>
+          <button onclick="setLearnLang('ko')" class="py-2 px-1 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap transition ${learnLang === "ko" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">
+            🇰🇷 កូរ៉េ 한국
+          </button>
+        </div>
+      `;
+
+      if (learnLang === "zh") {
+        return `<div class="fade-in space-y-3.5">${langBar}${renderChineseTab()}</div>`;
+      }
+      if (learnLang === "ko") {
+        return `<div class="fade-in space-y-3.5">${langBar}${renderKoreanTab()}</div>`;
+      }
+
       const all = getAllLessons();
       if (openLessonId) {
         const found = all.find(l => l.id === openLessonId);
@@ -2120,15 +2948,16 @@
       `;
 
       if (learnSubtab === "phonics") {
-        return `<div class="fade-in space-y-4">${switcher}${renderPhonicsTab()}</div>`;
+        return `<div class="fade-in space-y-4">${langBar}${switcher}${renderPhonicsTab()}</div>`;
       }
 
       if (learnSubtab === "grammar") {
-        return `<div class="fade-in space-y-4">${switcher}${renderGrammarTab()}</div>`;
+        return `<div class="fade-in space-y-4">${langBar}${switcher}${renderGrammarTab()}</div>`;
       }
 
       return `
         <div class="fade-in space-y-4">
+          ${langBar}
           ${switcher}
           <!-- Daily 5-Minute Mission & Streak Card -->
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
@@ -2680,6 +3509,30 @@
       "សុំប្រយោគកម្រិត C1–C2"
     ];
 
+    const CHAT_QUICK_PROMPTS_BY_LANG = {
+      en: CHAT_QUICK_PROMPTS,
+      zh: [
+        "សុំប្រយោគចិនប្រចាំថ្ងៃ ៣ ប្រយោគ",
+        "សុំពាក្យចិនសម្រាប់ក្មេង ៥ ពាក្យ",
+        "សុំប្រយោគចិនទិញឥវ៉ាន់",
+        "សុំប្រយោគចិនហូបបាយ",
+        "ពន្យល់ព្យញ្ជនៈ 声母 និងស្រះ 韵母 ចិន"
+      ],
+      ko: [
+        "សុំប្រយោគកូរ៉េប្រចាំថ្ងៃ ៣ ប្រយោគ",
+        "សុំពាក្យកូរ៉េសម្រាប់ក្មេង ៥ ពាក្យ",
+        "សុំប្រយោគកូរ៉េហូបអាហារ",
+        "សុំប្រយោគកូរ៉េគួរសម",
+        "ពន្យល់ព្យញ្ជនៈ 자음 និងស្រះ 모음 កូរ៉េ"
+      ]
+    };
+
+    function setChatLang(lang) {
+      chatLang = lang;
+      if (lang === "zh" || lang === "ko") loadExtraAudioBank();
+      render();
+    }
+
     function parseRequestedCount(q) {
       const khDigits = { "០":"0","១":"1","២":"2","៣":"3","៤":"4","៥":"5","៦":"6","៧":"7","៨":"8","៩":"9" };
       const normalized = q.replace(/[០-៩]/g, d => khDigits[d] || d);
@@ -2808,6 +3661,49 @@
       const lower = q.toLowerCase();
       const count = parseRequestedCount(q);
       const reqLvl = detectRequestedLevel(q);
+
+      const targetLang = (/កូរ៉េ|korean|한국|hangul|자음|모음/i.test(q)) ? "ko"
+        : (/ចិន|chinese|中文|pinyin|声母|韵母/i.test(q)) ? "zh"
+        : chatLang;
+
+      if (targetLang === "zh" && ZH_KO && ZH_KO.zh) {
+        const z = ZH_KO.zh;
+        const dailyPool = (z.daily || []).map(d => ({
+          level: "ZH-A1", en: d.hanzi, ipa: `${d.py} • ${d.khRead}`, kh: d.kh, grammar: d.grammar
+        }));
+        const kidsPool = (z.kidsWords || []).map(w => ({
+          level: "ZH-Kids", en: w.hanzi, ipa: `${w.py} • ${w.khRead}`, kh: w.kh, grammar: `បំបែកព្យញ្ជនៈ/ស្រះ៖ ${w.parts}`
+        }));
+        const preferKids = /កូន|ក្មេង|ពាក្យ|word|vocab|លេខ|គ្រួសារ|សត្វ/i.test(q);
+        const pref = preferKids ? kidsPool : dailyPool;
+        const fall = [...dailyPool, ...kidsPool];
+        const picked = pickFreshItems(pref, fall, count);
+        return {
+          mode: "offline",
+          introKh: `🇨🇳 នេះជា${preferKids ? "ពាក្យចិនសម្រាប់កូន" : "ប្រយោគចិនប្រចាំថ្ងៃ"}ថ្មីៗចំនួន ${picked.length} ធាតុ (មិនជាន់គ្នា • មានសំឡេង HD 中文)៖`,
+          items: picked
+        };
+      }
+
+      if (targetLang === "ko" && ZH_KO && ZH_KO.ko) {
+        const k = ZH_KO.ko;
+        const dailyPool = (k.daily || []).map(d => ({
+          level: "KO-A1", en: d.hangul, ipa: `${d.rom} • ${d.khRead}`, kh: d.kh, grammar: d.grammar
+        }));
+        const kidsPool = (k.kidsWords || []).map(w => ({
+          level: "KO-Kids", en: w.hangul, ipa: `${w.rom} • ${w.khRead}`, kh: w.kh, grammar: `ផ្សំអក្សរ Hangul៖ ${w.parts}`
+        }));
+        const preferKids = /កូន|ក្មេង|ពាក្យ|word|vocab|លេខ|គ្រួសារ|សត្វ/i.test(q);
+        const pref = preferKids ? kidsPool : dailyPool;
+        const fall = [...dailyPool, ...kidsPool];
+        const picked = pickFreshItems(pref, fall, count);
+        return {
+          mode: "offline",
+          introKh: `🇰🇷 នេះជា${preferKids ? "ពាក្យកូរ៉េសម្រាប់កូន" : "ប្រយោគកូរ៉េប្រចាំថ្ងៃ"}ថ្មីៗចំនួន ${picked.length} ធាតុ (មិនជាន់គ្នា • មានសំឡេង HD 한국어)៖`,
+          items: picked
+        };
+      }
+
       const masterPool = buildMasterOfflineSentencePool();
       const levelFilteredMaster = reqLvl
         ? masterPool.filter(it => it.level === reqLvl || (reqLvl === "C1" && it.level === "C2"))
@@ -2933,10 +3829,18 @@
       const avoidClause = shownList.length
         ? ` NEVER repeat any of these previously shown sentences: ${shownList.map(s => '"' + s + '"').join(", ")}.`
         : "";
+      const targetLang = (/កូរ៉េ|korean|한국|hangul|자음|모음/i.test(userText)) ? "ko"
+        : (/ចិន|chinese|中文|pinyin|声母|韵母/i.test(userText)) ? "zh"
+        : chatLang;
+      const langRule = targetLang === "zh"
+        ? 'You are EngMaster 2027, an expert Mandarin Chinese teacher for Cambodian learners and kids. Put natural Simplified Chinese (汉字) in the "en" field, Pinyin + Khmer pronunciation guide in "ipa", accurate Khmer translation in "kh", clear Khmer grammar and 声母(ព្យញ្ជនៈ)/韵母(ស្រះ) breakdown in "grammar", and "ZH-A1" or "ZH-Kids" in "level".'
+        : targetLang === "ko"
+        ? 'You are EngMaster 2027, an expert Korean (Hangul) teacher for Cambodian learners and kids. Put natural Korean (한글) in the "en" field, Romanization + Khmer pronunciation guide in "ipa", accurate Khmer translation in "kh", clear Khmer grammar and 자음(ព្យញ្ជនៈ)/모음(ស្រះ) notes in "grammar", and "KO-A1" or "KO-Kids" in "level".'
+        : 'You are EngMaster 2027, an expert English teacher for Cambodian learners. Put natural English in "en", /IPA/ in "ipa", accurate Khmer translation in "kh", clear Khmer grammar explanation in "grammar", and "A1|A2|B1|B2|C1|C2" in "level".';
       const systemPrompt = [
-        "You are EngMaster 2027, an expert English teacher for Cambodian learners.",
+        langRule,
         "Always reply in strict JSON matching this exact schema:",
-        '{"introKh":"Short friendly Khmer explanation","items":[{"level":"A1|A2|B1|B2|C1|C2","en":"Natural English sentence or word","ipa":"/IPA/","kh":"Accurate Khmer translation","grammar":"Clear Khmer grammar explanation"}]}',
+        '{"introKh":"Short friendly Khmer explanation","items":[{"level":"A1|ZH-A1|KO-A1","en":"Target language sentence or word","ipa":"Phonetic/Pinyin/Romanization","kh":"Accurate Khmer translation","grammar":"Clear Khmer explanation"}]}',
         "Provide 3 fresh, natural, practical items tailored to the user's request." + avoidClause
       ].join(" ");
 
@@ -3137,6 +4041,12 @@
               </div>
             </div>
 
+            <div class="grid grid-cols-3 gap-1.5 bg-[var(--background)] p-1 rounded-2xl border border-[var(--card-border)]">
+              <button onclick="setChatLang('en')" class="py-1.5 px-1 rounded-xl text-xs font-bold whitespace-nowrap transition ${chatLang === "en" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">🇬🇧 អង់គ្លេស</button>
+              <button onclick="setChatLang('zh')" class="py-1.5 px-1 rounded-xl text-xs font-bold whitespace-nowrap transition ${chatLang === "zh" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">🇨🇳 ចិន 中文</button>
+              <button onclick="setChatLang('ko')" class="py-1.5 px-1 rounded-xl text-xs font-bold whitespace-nowrap transition ${chatLang === "ko" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">🇰🇷 កូរ៉េ 한국</button>
+            </div>
+
             ${showGeminiSettings ? `
               <form onsubmit="saveGeminiSettings(event)" class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] space-y-2.5 fade-in">
                 <div class="text-xs font-bold">ភ្ជាប់ Gemini API ពិតប្រាកដ (Google AI Studio)</div>
@@ -3186,7 +4096,7 @@
                                 ${it.ipa ? `<p class="text-xs font-mono text-[var(--muted-foreground)]">${escapeHtml(it.ipa)}</p>` : ""}
                               </div>
                               <div class="flex items-center gap-1 shrink-0">
-                                <button data-speak="${escapeHtml(it.en)}" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេងអង់គ្លេស">
+                                <button data-speak="${escapeHtml(it.en)}" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេង">
                                   ${mIcon("volume_up", "w-4 h-4")}
                                 </button>
                                 <button data-speak="${escapeHtml(it.en)}" onclick="speakBtn(this, 0.6)" class="p-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]" title="អានយឺត 0.6x">
@@ -3226,7 +4136,7 @@
           <!-- Quick Prompts + Chat Input Composer -->
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-3 space-y-2.5">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-              ${CHAT_QUICK_PROMPTS.map(p => `
+              ${(CHAT_QUICK_PROMPTS_BY_LANG[chatLang] || CHAT_QUICK_PROMPTS).map(p => `
                 <button data-prompt="${escapeHtml(p)}" onclick="sendChatMessage(this.dataset.prompt)"
                   class="px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold whitespace-nowrap transition">
                   ${escapeHtml(p)}

@@ -24,3 +24,6 @@ data/topic_packs.json
 /firestore.rules
 /firebase-blueprint.json
 /eslint.config.js
+data/zh_ko.json
+scripts/
+/Google_Cloud_Firestore_Guide_KH.txt
