@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>EngMaster 2027 v3.4 — រៀនអង់គ្លេស • ប្រកប A–Z • សៀវភៅ ១៥ ក្បាល</title>
+  <title>EngMaster 2027 — អង់គ្លេស • ចិន • កូរ៉េ • AI Tutor</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <!-- __STANDALONE_HEAD__ -->
   <style>
@@ -86,12 +86,12 @@
     <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)] px-3.5 py-2.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <div class="w-9 h-9 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shadow-sm shrink-0">
-            <span id="brand-icon"></span>
+          <div class="w-9 h-9 rounded-2xl bg-white border border-[var(--border)] overflow-hidden flex items-center justify-center shadow-sm shrink-0">
+            <img src="__BRAND_LOGO_DATA_URI__" alt="EngMaster 2027" class="w-full h-full object-cover" />
           </div>
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-bold tracking-tight whitespace-nowrap">EngMaster 2027</h1>
-            <p class="text-xs text-[var(--muted-foreground)] whitespace-nowrap truncate">A1–C2 • SRS • Neural Voice</p>
+            <p class="text-xs text-[var(--muted-foreground)] whitespace-nowrap truncate">EN • 中文 • 한국 • AI</p>
           </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
@@ -5202,7 +5202,8 @@
     }
 
     function render() {
-      document.getElementById("brand-icon").innerHTML = mIcon("school", "w-5 h-5");
+      const brandEl = document.getElementById("brand-icon");
+      if (brandEl) brandEl.innerHTML = mIcon("school", "w-5 h-5");
       document.getElementById("xp-star").innerHTML = mIcon("star", "w-4 h-4");
       document.getElementById("xp-display").textContent = state.xp;
       document.getElementById("accent-label").textContent = state.accent === "en-US" ? "US" : "UK";

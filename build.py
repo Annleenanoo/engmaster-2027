@@ -6,6 +6,11 @@ ROOT = Path("/home/antigravity/engmaster-2027")
 ARTIFACT = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/98f6c907-295f-4b60-842e-a919ed9ffd4c/engmaster_2027.html")
 
 STANDALONE_HEAD = """<link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="EngMaster 2027" />
   <meta name="theme-color" content="#1a73e8" />
   <style>
     :root {
@@ -65,6 +70,11 @@ if free_books_path.exists():
     free_books_b64 = base64.b64encode(gz_bytes).decode("ascii")
 
 audio_bank = (ROOT / "data" / "audio_bank.json").read_text(encoding="utf-8").strip()
+favicon_path = ROOT / "public" / "favicon.png"
+brand_logo_uri = (
+    "data:image/png;base64," + base64.b64encode(favicon_path.read_bytes()).decode("ascii")
+    if favicon_path.exists() else ""
+)
 
 base = (
     tpl.replace("__CURRICULUM_JSON__", curriculum, 1)
@@ -74,6 +84,7 @@ base = (
        .replace("__BOOKS_JSON__", books, 1)
        .replace("__FREE_BOOKS_GZ_B64__", free_books_b64, 1)
        .replace("__AUDIO_BANK_JSON__", audio_bank, 1)
+       .replace("__BRAND_LOGO_DATA_URI__", brand_logo_uri, 1)
 )
 
 artifact_html = (
