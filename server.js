@@ -13,8 +13,13 @@ const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 app.disable('x-powered-by');
 app.use(compression());
 
-// Static assets from ./public (index.html, cloud-sync.js, manifest.json)
+// Static assets from ./public (index.html, cloud-sync.js, manifest.json, .well-known/assetlinks.json)
 const publicDir = path.join(__dirname, 'public');
+app.get('/.well-known/assetlinks.json', (_req, res) => {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.sendFile(path.join(publicDir, '.well-known', 'assetlinks.json'));
+});
 app.use(express.static(publicDir, {
   maxAge: '1h',
   setHeaders(res, filePath) {

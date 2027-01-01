@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">EngMaster 2027</string>
+    <string name="launcherName">EngMaster 2027</string>
+    <string name="hostName">engmaster-kh.cloud.run</string>
+    <string name="launchUrl">https://engmaster-kh.cloud.run/</string>
+    <string name="providerAuthority">run.cloud.engmasterkh.twa.fileprovider</string>
+    <string name="assetStatements" translatable="false">
+        [{
+            \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+            \"target\": {
+                \"namespace\": \"web\",
+                \"site\": \"https://engmaster-kh.cloud.run\"
+            }
+        }]
+    </string>
+</resources>

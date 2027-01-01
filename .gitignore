@@ -3,3 +3,11 @@ node_modules/
 .env.*
 .DS_Store
 *.log
+*.keystore
+*.jks
+android-twa/.gradle/
+android-twa/app/build/
+android-twa/build/
+android-twa/local.properties
+android-twa/dist/
+android-twa/build_direct/

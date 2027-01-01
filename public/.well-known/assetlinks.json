@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "run.cloud.engmasterkh.twa",
+      "sha256_cert_fingerprints": [
+        "3B:55:93:62:67:79:16:99:C5:36:D4:F6:DE:AE:75:41:AB:F1:FD:9E:08:D6:95:D9:B7:ED:D6:CF:2A:66:CD:57"
+      ]
+    }
+  }
+]
