@@ -581,15 +581,17 @@
     let zhBlendIdx = 0;
     let zhKidsCat = "ALL";
     let zhDailyTopic = "ALL";
+    let zhGrammarTier = "all";         // all | beginner | intermediate | fluent
     let zhGameIdx = 0;
     let zhGameStatus = null;           // null | ok | wrong
-    let koSubtab = "hangul";           // hangul | blend | kids | daily | game
+    let koSubtab = "hangul";           // hangul | blend | kids | daily | grammar | game
     let koHangulFilter = "all";        // all | consonant | vowel
     let koBlendC = 0;                  // 0..18 Hangul initial consonant index
     let koBlendV = 0;                  // 0..20 Hangul medial vowel index
     let koBlendF = 0;                  // 0 | 1 | 4 | 8 | 16 | 17 | 21 Hangul batchim index
     let koKidsCat = "ALL";
     let koDailyTopic = "ALL";
+    let koGrammarTier = "all";         // all | beginner | intermediate | fluent
     let koGameIdx = 0;
     let koGameStatus = null;           // null | ok | wrong
     let phonicsSubtab = "az";          // az | blend | combos | endings | games
@@ -2362,12 +2364,127 @@
       render();
     }
 
+    function toggleLangGrammarDone(id) {
+      const idx = state.completedIds.indexOf(id);
+      if (idx >= 0) {
+        state.completedIds.splice(idx, 1);
+      } else {
+        state.completedIds.push(id);
+        state.xp += 15;
+        showToast("រៀនចប់មេរៀនវេយ្យាករណ៍! +15 XP", "check_circle");
+      }
+      saveState();
+      render();
+    }
+
+    function renderMultiLangGrammarSection(lang, lessons, activeTier) {
+      const list = Array.isArray(lessons) ? lessons : [];
+      const doneCount = list.filter(g => state.completedIds.includes(g.id)).length;
+      const filtered = activeTier === "all" ? list : list.filter(g => g.tier === activeTier);
+      const setVar = lang === "zh" ? "zhGrammarTier" : "koGrammarTier";
+      const cardLevel = lang === "zh" ? "ZH-Grammar" : "KO-Grammar";
+      const tiers = [
+        ["all", `ទាំងអស់ (${list.length})`],
+        ["beginner", lang === "zh" ? "កម្រិតដំបូង (HSK 1)" : "កម្រិតដំបូង (TOPIK 1)"],
+        ["intermediate", lang === "zh" ? "កម្រិតមធ្យម (HSK 2)" : "កម្រិតមធ្យម (TOPIK 2)"],
+        ["fluent", "និយាយស្ទាត់"]
+      ];
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold">${lang === "zh" ? "🇨🇳 វេយ្យាករណ៍ភាសាចិន (中文语法)" : "🇰🇷 វេយ្យាករណ៍ភាសាកូរ៉េ (한국어 문법)"}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">រៀនចប់ ${doneCount}/${list.length} មេរៀន • ពីថ្នាក់ដំបូងដល់និយាយស្ទាត់ + សំឡេង HD</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${Math.round((doneCount / Math.max(1, list.length)) * 100)}%</span>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${tiers.map(([id, lbl]) => `
+              <button onclick="${setVar}='${id}'; render();" class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap border ${activeTier === id ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)]"}">
+                ${lbl}
+              </button>
+            `).join("")}
+          </div>
+        </section>
+
+        <div class="space-y-3">
+          ${filtered.map((g, i) => {
+            const done = state.completedIds.includes(g.id);
+            return `
+              <article class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-4 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(g.level)}</span>
+                      ${done ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:color-mix(in srgb, var(--success) 16%, transparent); color:var(--success)">✓ រៀនចប់</span>` : ""}
+                    </div>
+                    <h3 class="text-base font-extrabold leading-snug">${escapeHtml(g.titleNative)}</h3>
+                    <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(g.titleKh)}</div>
+                  </div>
+                  <button onclick="toggleLangGrammarDone('${escapeHtml(g.id)}')" class="px-2.5 py-1.5 rounded-full text-xs font-bold border shrink-0 inline-flex items-center gap-1 ${done ? "bg-[var(--secondary)] text-[var(--primary)] border-[var(--primary)]" : "bg-[var(--background)] border-[var(--border)]"}">
+                    ${mIcon("check_circle", "w-3.5 h-3.5")} ${done ? "ចប់ហើយ" : "ធីកចប់"}
+                  </button>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-[var(--secondary)]/60 border border-[var(--border)] space-y-1">
+                  <div class="text-[11px] font-extrabold text-[var(--primary)] uppercase tracking-wide">រូបមន្ត (Formula)</div>
+                  <div class="text-xs sm:text-sm font-extrabold leading-relaxed">${escapeHtml(g.formula)}</div>
+                </div>
+
+                <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${escapeHtml(g.explainKh)}</p>
+                ${g.tipKh ? `
+                  <div class="px-3 py-2 rounded-2xl text-xs font-semibold leading-relaxed" style="background:color-mix(in srgb, var(--warning) 13%, transparent); color:var(--foreground)">
+                    💡 ${escapeHtml(g.tipKh)}
+                  </div>
+                ` : ""}
+
+                <div class="space-y-2 pt-1">
+                  <div class="text-xs font-extrabold text-[var(--muted-foreground)]">ឧទាហរណ៍ប្រើប្រាស់ពិត (${(g.examples || []).length})៖</div>
+                  ${(g.examples || []).map(ex => {
+                    const saved = isSavedFlashcard(ex.native);
+                    return `
+                      <div class="p-3 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="space-y-0.5 min-w-0">
+                            <div class="text-sm sm:text-base font-extrabold leading-snug">${escapeHtml(ex.native)}</div>
+                            <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(ex.pron)} <span class="text-[var(--muted-foreground)] font-normal">• អានខ្មែរ៖ ${escapeHtml(ex.khRead)}</span></div>
+                          </div>
+                          <div class="flex items-center gap-1 shrink-0">
+                            <button data-speak="${escapeHtml(ex.native)}" data-lang="${lang}" onclick="speakBtn(this)" class="p-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]" title="ស្តាប់សំឡេង HD">
+                              ${mIcon("volume_up", "w-4 h-4")}
+                            </button>
+                            <button data-speak="${escapeHtml(ex.native)}" data-lang="${lang}" onclick="speakBtn(this, 0.7)" class="p-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]" title="អានយឺត">
+                              ${mIcon("speed", "w-4 h-4")}
+                            </button>
+                          </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                          <div class="text-xs font-bold">${escapeHtml(ex.kh)}</div>
+                          <button data-en="${escapeHtml(ex.native)}" data-kh="${escapeHtml(ex.kh)}" data-ipa="${escapeHtml(ex.pron + ' • ' + ex.khRead)}" data-note="${escapeHtml(g.titleNative + ' — ' + g.formula)}" data-level="${cardLevel}"
+                            onclick="saveCardFromBtn(this)" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[var(--border)] inline-flex items-center gap-1 ${saved ? "bg-[var(--secondary)] text-[var(--primary)]" : "bg-[var(--card)]"}">
+                            ${mIcon(saved ? "check_circle" : "add_circle", "w-3.5 h-3.5")} ${saved ? "រក្សាទុករួច" : "Flashcard"}
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
     function renderChineseTab() {
-      const z = (ZH_KO && ZH_KO.zh) || { initials: [], finals: [], tones: [], blends: [], kidsWords: [], daily: [] };
+      const z = (ZH_KO && ZH_KO.zh) || { initials: [], finals: [], tones: [], blends: [], kidsWords: [], daily: [], grammar: [] };
+      const zGram = z.grammar || [];
       const subNav = `
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           ${[
             ["py", "声母 & 韵母 (ព្យញ្ជនៈ/ស្រះ)"],
+            ["grammar", "វេយ្យាករណ៍ (" + zGram.length + ")"],
             ["blend", "ផ្សំសំឡេង + ៤ ថ្នាក់"],
             ["kids", "ពាក្យកូន (" + z.kidsWords.length + ")"],
             ["daily", "សន្ទនាប្រចាំថ្ងៃ (" + z.daily.length + ")"],
@@ -2625,6 +2742,8 @@
             }).join("")}
           </div>
         `;
+      } else if (zhSubtab === "grammar") {
+        body = renderMultiLangGrammarSection("zh", zGram, zhGrammarTier);
       } else {
         const pool = getZhGamePool();
         const target = pool[zhGameIdx % Math.max(1, pool.length)];
@@ -2664,7 +2783,7 @@
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-3.5 flex items-center justify-between gap-2">
           <div>
             <div class="text-sm font-extrabold">🇨🇳 ភាសាចិន (中文 • Mandarin)</div>
-            <div class="text-xs text-[var(--muted-foreground)]">声母 ២៣ • 韵母 ២៤ • ៤ សំឡេង • ពាក្យកូន & សន្ទនា</div>
+            <div class="text-xs text-[var(--muted-foreground)]">声母 ២៣ • 韵母 ២៤ • វេយ្យាករណ៍ ${zGram.length} • សន្ទនា</div>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">HD 中文</span>
         </section>
@@ -2674,11 +2793,13 @@
     }
 
     function renderKoreanTab() {
-      const k = (ZH_KO && ZH_KO.ko) || { consonants: [], vowels: [], kidsWords: [], daily: [] };
+      const k = (ZH_KO && ZH_KO.ko) || { consonants: [], vowels: [], kidsWords: [], daily: [], grammar: [] };
+      const kGram = k.grammar || [];
       const subNav = `
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           ${[
             ["hangul", "자음 & 모음 (ព្យញ្ជនៈ/ស្រះ)"],
+            ["grammar", "វេយ្យាករណ៍ (" + kGram.length + ")"],
             ["blend", "ផ្សំអក្សរកូរ៉េ Hangul"],
             ["kids", "ពាក្យកូន (" + k.kidsWords.length + ")"],
             ["daily", "សន្ទនាប្រចាំថ្ងៃ (" + k.daily.length + ")"],
@@ -2934,6 +3055,8 @@
             }).join("")}
           </div>
         `;
+      } else if (koSubtab === "grammar") {
+        body = renderMultiLangGrammarSection("ko", kGram, koGrammarTier);
       } else {
         const pool = getKoGamePool();
         const target = pool[koGameIdx % Math.max(1, pool.length)];
@@ -2973,7 +3096,7 @@
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-3.5 flex items-center justify-between gap-2">
           <div>
             <div class="text-sm font-extrabold">🇰🇷 ភាសាកូរ៉េ (한국어 • Hangul)</div>
-            <div class="text-xs text-[var(--muted-foreground)]">자음 ១៩ • 모음 ២១ • ផ្សំអក្សរ • ពាក្យកូន & សន្ទនា</div>
+            <div class="text-xs text-[var(--muted-foreground)]">자음 ១៩ • 모음 ២១ • វេយ្យាករណ៍ ${kGram.length} • សន្ទនា</div>
           </div>
           <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">HD 한국어</span>
         </section>
